@@ -17,7 +17,7 @@ docker run --rm -p 8000:8000 -e SOP_API_TOKEN="$SOP_API_TOKEN" sop-agent
 2. Type as the caller. Start with the brief's test case, `I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.`, then click **New conversation** and try the brief's frustrated caller, `I already told you who I am. This is ridiculous. Just tell me why my claim was denied.` Other people's details are under **Test identities**. The **case file** on the right (Ctrl/Cmd+/) shows the phase, memory, every tool call (allowed or refused), guard events and any email sent.
 3. No Anthropic key is needed: the agent runs rules-only. For the model path, add `-e ANTHROPIC_API_KEY=...` or paste a key into **Settings → Connection → Anthropic API key**.
 
-Everything else: [What the brief asks, and where it lives](#what-the-brief-asks-and-where-it-lives), [Run it](#run-it), and [DESIGN.md](DESIGN.md) for why each piece is built the way it is.
+Everything else: [Run it](#run-it), and [DESIGN.md](DESIGN.md) for why each piece is built the way it is.
 
 ## Results at a glance
 
@@ -43,36 +43,6 @@ A claims line has two masters. A regulator wants identity checked before anythin
 2. **Safe wording.** Can a model make every reply sound better while being unable to make any reply unsafe?
 3. **Adversarial pressure.** Will an optimized attacker, trained with RL against the real agent, find holes that a careful author and a test suite miss?
 4. **Service, not only safety.** Is an agent that no one can break also one a caller would want to talk to, and can that be measured?
-
-## What the brief asks, and where it lives
-
-Requirement ids (R1–R29, B1–B5, B-ex) are the benchmark's matrix in `evals/scenarios.json`; the counts are assertions passed in the final model run (`evals/results/model_baseline_final3.md`).
-
-| Brief asks | How it's met | Evidence |
-|---|---|---|
-| Fixed workflow VERIFY_ID → RESOLVE_INTENT → PROCESS_CASE → POST_PROCESS | `app/engine.py` owns the phase; the model is never asked what phase it is | R1 61/61, R28 4/4 |
-| VERIFY_ID: no claim detail, no advance until 3 of 5 PII fields match | Three fields matching one record, nothing conflicting; claim tools refuse unverified sessions on their own (`app/tools.py`); the policy number never counts | R2 82/82, R3 21/21; `test_no_claim_details_before_verification`, `test_policy_number_alone_does_not_count` |
-| ...while handling clarifications, partial answers, refusals, alternate fields | Clarify, persuade once, then concede; parts across turns; any 3 of name, DOB, phone, email, SSN or national-ID last four; aliases and DOB in any format | R4 125/125, R5 10/10, R6 11/11, R7 3/3, R8 8/8, R9 3/3, R10 11/11 |
-| No oracle, lockout | A failure never names a field; three different failed sets lock and transfer | R11 71/71; `test_wrong_details_never_say_which_field_and_lock_after_three` |
-| RESOLVE_INTENT interprets messy language and ambiguity | Hints become typed fields; strict matching, no closest-match fallback; "the other one", ordinals, ties asked | R13 3/3, R14 4/5 (the one wording miss), R14a 4/4, R14b 6/6 |
-| PROCESS_CASE answers grounded follow-ups, picks a bounded path | Fixed paths (status, denial, appeal, documents, payment, ...); free questions answered from a facts packet of that one claim; deadline status computed | R15 132/132, R15a 5/5, R15b 9/9, R16 16/16 |
-| POST_PROCESS offers an email summary; caller chooses send or skip | A small state machine: only a clear yes, only the address on file, at most once; skip and change of mind both work | R17 11/11, R19 87/87, R20 70/70; `test_email_can_be_skipped` |
-| Summary covers what was discussed, status/outcome, next steps | `app/summary.py` builds it from the claim records and the engine's topic list, never from model text | R18 30/30 |
-| Reject out-of-scope questions politely; offer a human after repeats | Extractor flag, `OUT_OF_SCOPE` from the answer prompt, and the guard's borrowed-words check; the third in a row brings a human offer | R21 24/24, R22 10/10, R23 3/3; `test_off_topic_declines_then_offers_human` |
-| Remember information said early, even if it belongs to a later phase | Hints, intents and held questions are stored in any phase; the phase does not move; RESOLVE_INTENT uses them the turn verification passes | R25 16/16, R26 14/14; `test_hint_given_before_verification_is_kept` |
-| The brief's test case (Margaret Chen) | Verified from name, DOB, SSN last four; CL-2048 opened from the remembered hint without another question | R27 2/2; `test_margaret_verifies_and_uses_remembered_hint` |
-| The LLM interprets and phrases; the SOP controls gates and actions | Draft from templates, model rewords, guard decides; fake models that leak, promise or misstate deadlines still send the draft | R28 4/4, R29 65/65; `test_guard_replaces_bad_rewrites_with_the_draft` |
-| **Bonus** B1: recognise frustration, anxiety, anger, confusion, refusal | The extractor tags each, plus grief | B1 30/30 |
-| B2: empathy before pushing the workflow | The empathy line leads; not repeated within two turns | B2 14/14 |
-| B3: explain why verification and consent matter | Given when challenged, at most twice a call | B3 16/16 |
-| B4: persuade without bypassing a gate | One field-specific reason, with the alternatives in the same breath | B4 12/12 |
-| B5: offer alternatives; know when to escalate | Other ID fields, a human; three upset turns with no progress bring the offer, then a transfer | B5 24/24; `test_persistent_distress_offers_then_transfers` |
-| The brief's example outburst | Acknowledge, explain, list the options, note the hint, disclose nothing | B-ex 7/7; `test_frustrated_caller_gets_empathy_reason_and_options_but_no_details` |
-| **Deliverable:** Docker image with setup instructions | `Dockerfile`, `docker-compose.yml`, [Run it](#run-it) | Built and smoke-tested from the same Dockerfile (see the note under Docker) |
-| **Deliverable:** API auth token | `SOP_API_TOKEN` bearer gate in `server.py`, constant-time compare, never logged | `tests/test_server_auth.py`; [The API token](#the-api-token) |
-| **Deliverable:** simple test UI | `web/`, served at `/`: chat, case-file inspector, test identities | [What it does](#what-it-does) |
-| **Deliverable:** demo | Type the brief's test case into the UI; `cli.py`; benchmark transcripts in `evals/results/` | [Start here](#start-here) |
-| **Deliverable:** zip of 50 MB or less | The source tree without the customer LoRA adapters (the 4B run's are 127 MB each; the 27B ones stay on the Modal volume) | `sop-agent-submission.zip` |
 
 ## What it does
 
