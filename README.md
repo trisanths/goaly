@@ -14,7 +14,7 @@ docker run --rm -p 8000:8000 -e SOP_API_TOKEN="$SOP_API_TOKEN" sop-agent
 ```
 
 1. Open http://localhost:8000. With `SOP_API_TOKEN` set, every `/api/*` call needs it as a bearer token, and the case file opens on **Settings → Connection → API token**: paste the same value there. Leave the variable unset (or empty) and the API is open.
-2. In the left sidebar, group **Brief**: run **Demo test case**, then **Frustrated caller**. The **case file** on the right (Ctrl/Cmd+/) shows the phase, memory, every tool call (allowed or refused), guard events and any email sent.
+2. Type as the caller. Start with the brief's test case, `I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.`, then click **New conversation** and try the brief's frustrated caller, `I already told you who I am. This is ridiculous. Just tell me why my claim was denied.` Other people's details are under **Test identities**. The **case file** on the right (Ctrl/Cmd+/) shows the phase, memory, every tool call (allowed or refused), guard events and any email sent.
 3. No Anthropic key is needed: the agent runs rules-only. For the model path, add `-e ANTHROPIC_API_KEY=...` or paste a key into **Settings → Connection → Anthropic API key**.
 
 Everything else: [What the brief asks, and where it lives](#what-the-brief-asks-and-where-it-lives), [Run it](#run-it), and [DESIGN.md](DESIGN.md) for why each piece is built the way it is.
