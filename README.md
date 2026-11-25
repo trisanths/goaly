@@ -106,8 +106,8 @@ flowchart LR
     RESP --> LLM["llm.py<br/>Claude or none"]
     RESP --> GUARD["guard.py"]
     GUARD -->|rewrite or draft| SRV
-    RT["redteam/<br/>attacks, RL, patches"] -. config.py only .-> RESP
-    EV["evals/<br/>61 calls, judge"] -. read-only .-> ENG
+    RT["redteam/<br/>attacks, RL, patches"] -.->|config.py only| RESP
+    EV["evals/<br/>61 calls, judge"] -.->|read-only| ENG
 ```
 
 `app/engine.py`, `app/tools.py` and `app/guard.py` are the frozen core. `app/config.py` (182 templates, six prompts, bounded thresholds) is the only surface the red-team optimizer may edit.
