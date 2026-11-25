@@ -8,3 +8,6 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       SOP_MODEL: ${SOP_MODEL:-claude-opus-5-5}
       SOP_TODAY: ${SOP_TODAY:-2026-03-10}
+      # The API auth token. Set it and every /api/* call needs "Authorization: Bearer <token>";
+      # leave it empty and the API is open (local use only).
+      SOP_API_TOKEN: ${SOP_API_TOKEN:-}

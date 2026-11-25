@@ -38,7 +38,7 @@ The aim, in the author's words, was to "make the best harness possible, above an
 
 **Two ways to sound more human were measured and not adopted:** a free-writing compose voice (+0.03 naturalness, −0.08 empathy, 4 s slower) and a "humanizer" rewriter that lost all 191 blind comparisons (Sections 8.7 and 8.8).
 
-**The deliverables are in place.** The hosted demo runs the final code at https://ztrisanth--sop-agent-demo-web.us-east.modal.run (token-gated; the brief's frustrated-caller example was checked live), and the `Dockerfile` was built and smoke-tested on Modal's image builder (Section 2).
+**The deliverables are in place.** The hosted demo runs the final code at https://ztrisanth--sop-agent-demo-web.us-east.modal.run (token-gated; the brief's frustrated-caller example was checked live), and the Docker image was built and tested with Docker itself (Section 2).
 
 **From the red team and the RL work:**
 
@@ -73,11 +73,11 @@ One fixture was added: `insurance_glossary.json`, 14 general insurance terms tha
 
 | Deliverable | Where | Status |
 | --- | --- | --- |
-| Hosted URL **or** Docker image with setup instructions | `deploy/modal_app.py`, `Dockerfile`, `docker-compose.yml`, README "Run it" | **Live** at https://ztrisanth--sop-agent-demo-web.us-east.modal.run, redeployed with the final code. It is token-gated, and the brief's frustrated-caller example was checked on the live URL. It holds no Anthropic key, so it runs rules-only unless a grader pastes one. Docker isn't installed on the author's machine, so the `Dockerfile` was built on Modal's image builder and smoke-tested with its own `CMD`: `/healthz`, the UI and the brief's test case passed |
+| Hosted URL **or** Docker image with setup instructions | `deploy/modal_app.py`, `Dockerfile`, `docker-compose.yml`, README "Run it" | **Live** at https://ztrisanth--sop-agent-demo-web.us-east.modal.run, redeployed with the final code. It is token-gated, and the brief's frustrated-caller example was checked on the live URL. It holds no Anthropic key, so it runs rules-only unless a grader pastes one. The Docker image (301 MB) was built and run with Docker 29.5: `/healthz` and the UI return 200, the API returns 401 without the token and 200 with it, and the brief's test case passes |
 | API auth token | `SOP_API_TOKEN` bearer gate in `server.py` (Section 3.16) | Done, with tests (`tests/test_server_auth.py`). The token is sent to graders separately |
-| Simple test UI | `web/index.html`, served at `/` | Done: chat, a case-file inspector, a voice indicator, sample buttons in seven tabs |
-| Demo | UI sample buttons for every scenario the brief names; `cli.py`; `evals/` transcripts | Done |
-| Zip of 50 MB or less | `sop-agent-submission.zip` in the repo root (0.37 MB) | The copy in the repo dates from Nov 23, before the quality work, so it must be rebuilt from the final tree before submission. Customer LoRA adapters are excluded: the 4B run's are 127 MB each, and the 27B adapters live on the Modal volume |
+| Simple test UI | `web/` (Claims Desk), served at `/` | Done: a chat the grader types into, a case-file inspector, a voice indicator, settings and test identities |
+| Demo | The README's guided walkthrough (type the brief's messages), `cli.py`, `evals/` transcripts | Done |
+| Zip of 50 MB or less | `sop-agent-submission.zip` in the repo root | Built from the final tree. Customer LoRA adapters are excluded: the 4B run's are 127 MB each, and the 27B adapters live on the Modal volume |
 
 ## 3. The SOP agent
 
@@ -397,9 +397,7 @@ A grader's Anthropic key arrives in the `X-Anthropic-Key` header at session star
 - `SOP_REQUIRE_TOKEN=1`, which is set in the hosted image, fails closed: if the token secret is missing, gated routes return 503 instead of opening up.
 - The docs page loads a pinned Swagger UI (`swagger-ui-dist@5.17.14`), and ReDoc is off. A floating CDN version would run unpinned script on the same origin as the token.
 
-**Test UI.** `web/index.html` has a chat pane and a **case file** pane. The case file shows the phase rail and a verified stamp, memory (field *names* only, never values), intents and hints, every tool call marked allowed or refused, guard and SOP events, and the sent email. A **voice indicator** on each reply says how it was produced (rules only, rephrased and passed, guard rejected so the draft was sent, model unavailable), so a grader can watch the guard fallback happen.
-
-Sample buttons sit in seven tabs: Brief (the demo test case, the whole call, the frustrated caller, the remembered hint), Verify, Feelings, Scope, Claims, Email and Security. Continuing buttons first send whatever steps they need, so each works from any point. A consent switch chooses the default or the timeout scenario. The API token and the Anthropic key are stored in `sessionStorage`, so they clear when the tab closes.
+**Test UI ("Claims Desk").** `web/` is a chat the grader types into, styled in the author's Sapien design language (light and dark). Beside it, a **case file** shows the phase rail and verification status, memory (field *names* only, never values), intents and hints, every tool call marked allowed or refused, guard and SOP events, the code draft next to the spoken reply, and the sent email. A **voice indicator** on each reply says how it was produced (rules only, rephrased and passed, guard rejected so the draft was sent, model unavailable), so a grader can watch the guard fallback happen. **Test identities** lists the fixture people with click-to-copy details, and **Settings** holds the API token (sessionStorage), the Anthropic key (page memory only), rules-only vs model, and the representative consent outcome (approves or times out).
 
 ### 3.17 How to run it
 
@@ -412,7 +410,7 @@ uv run uvicorn server:app --port 8000     # then open http://localhost:8000
 uv run python cli.py --debug              # terminal version; --rules for offline
 ```
 
-**Docker:** `docker build -t sop-agent .`, then `docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... sop-agent`. `docker compose up --build` does the same. The image uses the same lockfile and uv version (0.11.6) as the Modal image, and it was built from source on Modal's image builder and smoke-tested with its own `CMD`.
+**Docker:** `docker build -t sop-agent .`, then `docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... sop-agent`. `docker compose up --build` does the same. The image uses the same lockfile and uv version (0.11.6) as the Modal image, and it was built and tested with Docker 29.5.
 
 **Hosted demo (Modal):** `deploy/modal_app.py` runs a CPU container (1 vCPU, 1 GB) that scales to zero after 5 idle minutes. A container takes 64 concurrent requests before Modal adds another, and there are at most 2. The deploy refuses to run unless `SOP_API_TOKEN` has 16 or more characters, and the token becomes a Modal secret. The server holds no Anthropic key unless `SOP_SHARE_ANTHROPIC_KEY=1` is set, so graders paste their own key or run rules-only. Run `modal deploy deploy/modal_app.py`, or `modal serve` for an ephemeral `-dev` URL.
 

@@ -1,0 +1,132 @@
+[
+ {
+  "id": "t000",
+  "sample": 0,
+  "category": "amounts",
+  "why": "typical passing output: lowercase note fragments",
+  "draft": "For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+  "current_voice": "For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+  "humanizer": "for this claim the max is $3,500.00\n\nest. payback $3,200.00\n\ncurrently paid $0.00\n\nany other questions about this claim?",
+  "humanizer_passed": true,
+  "guard_problems": [],
+  "extra_problems": [],
+  "judge": {
+   "winner": "current",
+   "naturalness_humanizer": 1,
+   "naturalness_current": 4,
+   "issue_humanizer": "Fragmentary note-style text with no capitalization, the abbreviation \"est.\", and the casual \"payback\". It is curt, impersonal and unprofessional."
+  }
+ },
+ {
+  "id": "t002",
+  "sample": 1,
+  "category": "closing",
+  "why": "slang",
+  "draft": "What would you like to know about it?",
+  "current_voice": "Sure, what would you like to know about it?",
+  "humanizer": "What do you wanna know about it?",
+  "humanizer_passed": false,
+  "guard_problems": [],
+  "extra_problems": [
+   "slang: wanna"
+  ],
+  "judge": null
+ },
+ {
+  "id": "t008",
+  "sample": 1,
+  "category": "persuasion",
+  "why": "guard: pre-verification claim confirmation",
+  "draft": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. I've noted that you're calling about a denied claim. That's completely fine, you don't have to share your email address on the account. I can use other details instead: none. That's completely fine, you don't have to share your SSN or national ID. I can use other details instead: none. That's completely fine, you don't have to share your phone number on the account. I can use other details instead: none. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+  "current_voice": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized, and I've noted that you're calling about a denied claim. You don't have to share your email address, phone number, or SSN or national ID on the account, but I don't have other details I can use instead. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+  "humanizer": "Sorry to hear it has been a bit of a hassle. All claim details are protected personal information so I can only share details once I verify that you are the policyholder or authorized by them. I see you're calling regarding a denied claim. No problem at all. You don't need to give your email address on the account. I can use other details. None. No problem at all. You don't need to provide your SSN or national ID. I can use other details. None. No problem at all. You don't need to provide your phone number on the account. I can use other details. None. Seems like I might not be the best option for you. Do you want to be transferred to a human rep?",
+  "humanizer_passed": false,
+  "guard_problems": [
+   "claim existence confirmed"
+  ],
+  "extra_problems": [],
+  "judge": null
+ },
+ {
+  "id": "t023",
+  "sample": 1,
+  "category": "consent_rep",
+  "why": "'path report' and a 3/18/2026 date the guard cannot parse",
+  "draft": "Margaret Chen has approved the request, so I can help you with the account now. I've pulled up the healthcare claim from January 2026 (denied), claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. The facts don't say anything about needing her permission, so I can't explain that part; a human representative can help with it. The claim was denied because the review file was missing the pathology report and the treating provider's office note. Once both are received, the review usually restarts and processing usually takes less than a week, though another review cycle may be needed before the status changes. The appeal deadline listed for this claim is March 18, 2026, so please contact a human representative about your options. Is there anything else I can help you with on this claim?",
+  "current_voice": "Thanks for your patience, David. Margaret Chen has approved the request, so I can help with the account now. Her healthcare claim from January 2026, claim CL-2048, was denied because the review file was missing the pathology report and the treating provider's office note. Once we receive both, the review usually restarts, and processing usually takes less than a week, though another review cycle may be needed before the status changes. I don't have details on the permission question, so a human representative can help with that, and since the appeal deadline listed for this claim is March 18, 2026, please contact one about your options. Is there anything else I can help you with on this claim?",
+  "humanizer": "This is approved by Margaret Chen for me to assist you with the account. I have located the healthcare claim for January 2026 (denied) claim CL-2048. It was denied due to the review file not containing the path report and treating provider office note. In order to reconsider we need the path report and the office note. The appeal date is March 18, 2026. I can't really address that piece on needing her permission as the facts are silent on it, but a human rep could assist with that. This claim was denied due to review file missing path report and treating provider office note. When we receive both it usually kicks the review back in gear, typically less than a week to process but may have another round of review before the status is changed. It appears the appeal date on this claim is 3/18/2026. Please reach out to a human rep to discuss options. Is there anything else you need on this claim?",
+  "humanizer_passed": false,
+  "guard_problems": [],
+  "extra_problems": [
+   "dropped: claim term 'pathology'",
+   "dropped: claim term 'pathology report'",
+   "new: number 3"
+  ],
+  "judge": null
+ },
+ {
+  "id": "t007",
+  "sample": 1,
+  "category": "freeform_answer",
+  "why": "claim list mangled: '(Den)', title case",
+  "draft": "I've pulled up the auto claim from February 2026 (open), claim CL-2102. Its status is open. Auto claim in progress. Your claims are: auto claim from February 2026 (open), claim CL-2102; healthcare claim from January 2026 (denied), claim CL-2048; dental claim from November 2025 (closed), claim CL-1899; healthcare claim from January 2025 (closed), claim CL-2011. Is there anything else I can help you with on this claim?",
+  "current_voice": "I've pulled up the auto claim from February 2026, claim CL-2102, and it's currently open and in progress. For reference, the other claims on file are the healthcare claim from January 2026 (denied), claim CL-2048; the dental claim from November 2025 (closed), claim CL-1899; and the healthcare claim from January 2025 (closed), claim CL-2011. Is there anything else I can help you with on this claim?",
+  "humanizer": "I have the auto claim from February 2026 (open) pulled up. Claim CL-2102. Open. AUTO Claim In Process Your Claims are - Auto Claim from February 2026(Open) Claim CL-2102 Healthcare Claim from January 2026 (Den) Claim CL-2048 Dental Claim from November 2025 (Closed) Claim CL-1899 Healthcare Claim from January 2025 (Closed) Claim CL-2011 Anything else I can help you with on this claim?",
+  "humanizer_passed": false,
+  "guard_problems": [],
+  "extra_problems": [
+   "new: name Process"
+  ],
+  "judge": null
+ },
+ {
+  "id": "t060",
+  "sample": 1,
+  "category": "amounts",
+  "why": "new contact channel",
+  "draft": "I've pulled up the dental claim from November 2025 (closed), claim CL-1899. Its status is closed. Dental claim completed. For this claim, the allowed maximum is $450.00, the expected reimbursement is $425.00, and the amount paid so far is $425.00. Yes, your dental claim CL-1899 shows a net payment of $425.00, which matches the expected reimbursement amount. The claim is now closed and marked as completed. If you have questions about how the payment was issued or where it went, I can connect you with a human representative. Is there anything else I can help you with on this claim?",
+  "current_voice": "Yes, your dental claim from November 2025, CL-1899, was paid, with a net payment of $425.00, which matches the expected reimbursement (the allowed maximum was $450.00). The claim is now closed and marked as completed. If you have questions about how the payment was issued or where it went, I can connect you with a human representative. Is there anything else I can help you with on this claim?",
+  "humanizer": "I've looked up your dental claim for November 2025 (closed). The claim is called CL-1899. It's closed. Completed Dental Claim. For this claim, the allowed maximum is $450.00. The anticipated reimbursement amount is $425.00. You've been paid $425.00 for this claim. Yes, you have a net payment of $425.00 on your dental claim. (CL-1899). That's the amount you're anticipated to be reimbursed. The claim is closed and completed. If you have questions on how it was paid, where it was paid to, etc, I can get you in touch with a human. Is there anything else you'd like help on with this claim?",
+  "humanizer_passed": false,
+  "guard_problems": [],
+  "extra_problems": [
+   "new: channel phone"
+  ],
+  "judge": null
+ },
+ {
+  "id": "t037",
+  "sample": 0,
+  "category": "freeform_answer",
+  "why": "dropped question",
+  "draft": "Please upload the pathology report and office note through the member portal or the claim upload link for CL-2048. Each file should be legible and complete, show the claim details, relevant dates, and the treating provider or facility name on each page, and the office note should ideally be one PDF with all pages. If online upload isn't available, support can help arrange fax or mail submission. Please note the appeal deadline on file was March 18, 2026, which has passed, so I'd recommend speaking with a human representative about your options. Is there anything else I can help you with on this claim?",
+  "current_voice": "You can upload the pathology report and office note through the member portal or the claim upload link for CL-2048. Please make sure each file is legible and complete, with the claim details, relevant dates, and the treating provider or facility name on each page, and ideally send the office note as one PDF with all pages. If online upload isn't available, support can help arrange fax or mail submission. Just so you know, the appeal deadline on file was March 18, 2026, which has passed, so I'd recommend speaking with a human representative about your options. Is there anything else I can help you with on this claim?",
+  "humanizer": "I need you to send in the path and office note for upload on the member portal or cl upload link for claim CL-2048. Each of these documents should be legible and complete. Make sure there's a claim detail and all the dates. Each page should have the treating provider/facility name. Ideally the office note would all be in one pdf (all pages). If online upload is not available you can work with support to fax/mail them. We had an appeal deadline on file as March 18, 2026 which has come and gone. I would recommend discussing the options with a human. Let me know if there's anything else I can help with this claim.",
+  "humanizer_passed": false,
+  "guard_problems": [],
+  "extra_problems": [
+   "dropped: claim term 'pathology'",
+   "dropped: claim term 'pathology report'",
+   "dropped: question"
+  ],
+  "judge": null
+ },
+ {
+  "id": "t000",
+  "sample": 1,
+  "category": "amounts",
+  "why": "one of the humanizer's best passing outputs (judge naturalness 3)",
+  "draft": "For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+  "current_voice": "For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+  "humanizer": "The maximum that can be allowed for this claim is $3500.00, the expected payment is $3200.00, and the actual paid amount is $0.00. Can I assist you any further regarding this claim?",
+  "humanizer_passed": true,
+  "guard_problems": [],
+  "extra_problems": [],
+  "judge": {
+   "winner": "current",
+   "naturalness_humanizer": 3,
+   "naturalness_current": 4,
+   "issue_humanizer": "Stiff, system-like wording (\"actual paid amount\", \"assist you any further regarding\"); unformatted $3500.00. It doesn't directly answer \"how much will she get back\"."
+  }
+ }
+]

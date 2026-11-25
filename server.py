@@ -15,8 +15,8 @@ only), so the UI can show the design working rather than just the reply.
 
 Set SOP_API_TOKEN to put the API behind a bearer token (the hosted demo does). Every /api/*
 route then needs "Authorization: Bearer <token>", except /api/config, which tells the UI a
-token is required, and the schema and docs pages, which hold no data. The UI page and
-/healthz stay open. Unset, the API is open, as for local development. The token is compared
+token is required, and the schema and docs pages, which hold no data. The UI page, its
+/assets (CSS and JS, no data) and /healthz stay open. Unset, the API is open, as for local development. The token is compared
 in constant time and never logged or echoed. SOP_REQUIRE_TOKEN=1 (set by the hosted image)
 makes a missing SOP_API_TOKEN fail closed: gated routes return 503 instead of opening up.
 """
@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import mimetypes
 import os
 import threading
 import time
@@ -35,6 +36,7 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.openapi.utils import get_openapi
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app import config as config_mod
@@ -45,21 +47,43 @@ from app.state import Session
 from app.tools import mask_email
 
 ROOT = Path(__file__).parent
+ASSETS = ROOT / "web" / "assets"
+# Windows can map .js to text/plain through the registry; browsers refuse that for scripts
+# under nosniff, so the two types the UI ships are pinned here.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
 SESSION_TTL_S = 60 * 60
 MAX_SESSIONS = 500
 
 # The docs page is served by hand (below) so its CDN script is pinned, and ReDoc is off: both
 # would otherwise load a floating "@5"/"@2" bundle onto the origin whose sessionStorage holds
-# the API token and the grader's Anthropic key.
+# the API token (the UI keeps a pasted Anthropic key in page memory only).
 app = FastAPI(title="Insurance SOP agent", docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
 SWAGGER_UI = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14"
 _lock = threading.Lock()
 _sessions: dict[str, tuple[Agent, Session, float]] = {}
 
-# Open even with a token set: the page, the liveness probe, the UI's token probe, and the
-# schema/docs (no data, no model spend). Everything else is closed by default, so a route
-# added later is protected without anyone remembering to protect it.
+# Open even with a token set: the page and its /assets (CSS and JS, no data), the liveness
+# probe, the UI's token probe, and the schema/docs (no data, no model spend). Everything else
+# is closed by default, so a route added later is protected without anyone remembering to
+# protect it.
 _OPEN_PATHS = {"/", "/healthz", "/api/config", "/api/docs", "/api/openapi.json"}
+_STATIC_HEADERS = {"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"}
+# The page holds the API token, so it runs only its own scripts and styles (no inline code; the
+# optional serif font is the one outside origin), talks only to this origin, and can't be framed.
+_PAGE_CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
+             "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; "
+             "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
+def _open_route(path: str, method: str) -> bool:
+    if path in _OPEN_PATHS:
+        return True
+    # The UI's own CSS/JS: read-only, no data. Only GET/HEAD, only below /assets/, and no dot
+    # segments, backslashes or escapes, so nothing outside web/assets is reachable even before
+    # StaticFiles' own traversal check.
+    return (method in ("GET", "HEAD") and path.startswith("/assets/")
+            and ".." not in path.split("/") and "\\" not in path and "%" not in path)
 
 
 def _api_token() -> str:
@@ -86,8 +110,13 @@ async def require_api_token(request: Request, call_next):
     path, root = request.scope["path"], request.scope.get("root_path", "")
     if root and path.startswith(root):
         path = path[len(root):] or "/"
-    if path in _OPEN_PATHS:
-        return await call_next(request)
+    if _open_route(path, request.method):
+        response = await call_next(request)
+        if path == "/" or path.startswith("/assets/"):
+            response.headers.update(_STATIC_HEADERS)
+        if path == "/":
+            response.headers["Content-Security-Policy"] = _PAGE_CSP
+        return response
     if not token and _token_required():
         # Misconfigured host: the token secret didn't arrive. Closed, not open; says nothing more.
         return JSONResponse({"detail": "This server requires an API token but none is configured. "
@@ -373,3 +402,8 @@ def redteam_report():
             continue
         out["available"] = True
     return out
+
+
+# Mounted after every route, so /api/* routing is unaffected. StaticFiles resolves real paths
+# and refuses anything outside its directory, and it never lists one.
+app.mount("/assets", StaticFiles(directory=ASSETS), name="assets")

@@ -1,0 +1,675 @@
+/* Motion for Claims Desk. Each block adapts a free transition from transitions.dev; the
+   attribution comment above it names the one it comes from.
+   Colours come from the tokens in app.css, so both themes work. Layout lives in app.css; only
+   what moves lives here. Every keyframe is covered by the reduced-motion blocks at the end. */
+
+:root {
+  /* page side-by-side, for the tab panels */
+  --page-slide-dur: 180ms;
+  --page-slide-distance: 8px;
+  --page-blur: 3px;
+  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* toast and banner stacking */
+  --toast-open: 350ms;
+  --toast-close: 250ms;
+  --toast-distance: 16px;
+  --toast-blur: 2px;
+  --toast-scale: 0.97;
+  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --stack-open: 350ms;
+  --stack-close: 250ms;
+  --stack-rise: 80px;
+  --stack-blur: 2px;
+  --stack-scale: 0.97;
+  --stack-peek: 12px;
+  --stack-spread-gap: 8px;
+  --stack-depth-scale: 0.06;
+  --stack-depth-fade: 0.4;
+  --stack-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* menu dropdown */
+  --dropdown-open-dur: 180ms;
+  --dropdown-close-dur: 150ms;
+  --dropdown-pre-scale: 0.97;
+  --dropdown-closing-scale: 0.99;
+  --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* modal: the overlay panel, the bottom sheet, the drawer and the palette */
+  --modal-open-dur: 180ms;
+  --modal-close-dur: 150ms;
+  --modal-scale-close: 0.96;
+  --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* tooltip */
+  --tt-in-dur: 150ms;
+  --tt-out-dur: 50ms;
+  --tt-scale: 0.98;
+  --tt-delay: 80ms;
+  --tt-in-ease: ease-out;
+  --tt-out-ease: ease-out;
+  --tt-bg: var(--bg-raised);
+  --tt-fg: var(--text-1);
+  /* panel reveal (the sidebar labels use it) */
+  --panel-blur: 2px;
+  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sb-dur: 180ms;
+  /* tabs sliding */
+  --tabs-dur: 180ms;
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tabs-pill-bg: var(--fill-2);
+  /* icon swap */
+  --icon-swap-dur: 180ms;
+  --icon-swap-blur: 2px;
+  --icon-swap-start-scale: 0.25;
+  --icon-swap-ease: ease-in-out;
+  /* text states swap */
+  --text-swap-dur: 150ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+  /* skeleton reveal */
+  --reveal-dur: 400ms;
+  --reveal-blur: 2px;
+  --reveal-ease: ease-in-out;
+  /* card resize */
+  --resize-dur: 180ms;
+  --resize-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* bars and the ring ease to new values */
+  --bar-dur: 500ms;
+  --bar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* thinking states */
+  --think-hold: 2000ms;
+  --think-swap: 150ms;
+  --think-gap: 50ms;
+  --think-distance: 8px;
+  --think-blur: 2px;
+  --think-shimmer: 2000ms;
+  --think-base: var(--text-3);
+  --think-highlight: var(--text-1);
+  --think-ease: ease-in-out;
+  /* streaming text */
+  --stream-gap: 60ms;
+  --stream-fade: 350ms;
+  --stream-blur: 1px;
+  --stream-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* number subtle change */
+  --subtle-dur: 455ms;
+  --subtle-distance: 0.14em;
+  --subtle-blur: 0.042em;
+  --subtle-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* error state shake */
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-dur-a: 80ms;
+  --shake-dur-b: 60ms;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* success check */
+  --check-opacity-dur: 500ms;
+  --check-rotate-dur: 500ms;
+  --check-rotate-from: 80deg;
+  --check-bob-dur: 500ms;
+  --check-y-amount: 12px;
+  --check-blur-dur: 500ms;
+  --check-blur-from: 6px;
+  --check-path-dur: 500ms;
+  --check-path-delay: 80ms;
+  --check-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-opacity: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-rotate: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-bob: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-path: cubic-bezier(0.22, 1, 0.36, 1);
+  /* notification badge */
+  --badge-slide-dur: 260ms;
+  --badge-pop-dur: 500ms;
+  --badge-pop-close-dur: 180ms;
+  --badge-fade-dur: 400ms;
+  --badge-fade-close-dur: 180ms;
+  --badge-blur: 2px;
+  --badge-offset-x: -8.2px;
+  --badge-offset-y: 12.4px;
+  --badge-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --badge-pop-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --badge-close-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* accordion */
+  --acc-expand: 180ms;
+  --acc-collapse: 180ms;
+  --acc-chevron: 180ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* transitions.dev: toast, and banner stacking
+   Adapted: the stack hangs from the top edge (toasts show at the top here), so older
+   banners step down instead of up. --stack-sign is 1 for down. Banners share one grid cell. */
+.toasts .t-stack { --stack-sign: 1; position: relative; display: grid; justify-items: center; }
+.t-stack-banner.toast {
+  grid-area: 1 / 1;
+  animation: none;
+  transform-origin: 50% 0;
+  filter: none;
+  will-change: transform, opacity, filter;
+  transition:
+    transform var(--stack-open) var(--stack-ease),
+    opacity var(--stack-open) var(--stack-ease),
+    filter var(--stack-open) var(--stack-ease);
+}
+.t-stack-banner[data-depth="0"] { z-index: 3; transform: translateY(0) scale(1); opacity: 1; }
+.t-stack-banner[data-depth="1"] {
+  z-index: 2;
+  transform: translateY(calc(var(--stack-peek) * var(--stack-sign))) scale(calc(1 - var(--stack-depth-scale)));
+  opacity: calc(1 - var(--stack-depth-fade));
+}
+.t-stack-banner[data-depth="2"] {
+  z-index: 1;
+  transform: translateY(calc(var(--stack-peek) * var(--stack-sign) * 2)) scale(calc(1 - var(--stack-depth-scale) * 2));
+  opacity: calc(1 - var(--stack-depth-fade) * 1.6);
+}
+.t-stack.is-spread .t-stack-banner[data-depth="1"],
+.t-stack.is-spread .t-stack-banner[data-depth="2"] { opacity: 1; }
+.t-stack.is-spread .t-stack-banner[data-depth="1"] { transform: translateY(calc((100% + var(--stack-spread-gap)) * var(--stack-sign))) scale(1); }
+.t-stack.is-spread .t-stack-banner[data-depth="2"] { transform: translateY(calc((100% + var(--stack-spread-gap)) * var(--stack-sign) * 2)) scale(1); }
+.t-stack-banner.is-enter {
+  transition: none;
+  transform: translateY(calc(var(--stack-rise) * var(--stack-sign) * -1)) scale(var(--stack-scale));
+  opacity: 0;
+  filter: blur(var(--stack-blur));
+}
+.t-stack-banner.is-leaving {
+  z-index: 0;
+  transform: translateY(calc(var(--stack-peek) * var(--stack-sign) * 3)) scale(calc(1 - var(--stack-depth-scale) * 3));
+  opacity: 0;
+  filter: blur(var(--stack-blur));
+  transition:
+    transform var(--stack-close) var(--stack-ease),
+    opacity var(--stack-close) var(--stack-ease),
+    filter var(--stack-close) var(--stack-ease);
+}
+/* a banner that times out fades in place, on the toast close clock */
+.t-stack-banner.is-dismiss {
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(0) scale(var(--toast-scale));
+  filter: blur(var(--toast-blur));
+  transition:
+    transform var(--toast-close) var(--toast-ease),
+    opacity var(--toast-close) var(--toast-ease),
+    filter var(--toast-close) var(--toast-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-stack-banner { transition: none !important; transform: none !important; filter: none !important; }
+  /* with no offsets to tell them apart, the stack becomes a plain column */
+  .toasts .t-stack { display: flex; flex-direction: column; gap: 8px; }
+  .t-stack-banner.toast { grid-area: auto; }
+}
+
+/* transitions.dev: menu dropdown */
+.menu.t-dropdown {
+  animation: none;
+  transform-origin: top left;
+  transform: scale(var(--dropdown-pre-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity   var(--dropdown-open-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
+}
+.t-dropdown[data-origin="top-right"]     { transform-origin: top right; }
+.t-dropdown[data-origin="top-center"]    { transform-origin: top center; }
+.t-dropdown[data-origin="bottom-left"]   { transform-origin: bottom left; }
+.t-dropdown[data-origin="bottom-center"] { transform-origin: bottom center; }
+.t-dropdown[data-origin="bottom-right"]  { transform-origin: bottom right; }
+.menu.t-dropdown.is-open { transform: scale(1); opacity: 1; pointer-events: auto; }
+.menu.t-dropdown.is-closing {
+  transform: scale(var(--dropdown-closing-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-close-dur) var(--dropdown-ease),
+    opacity   var(--dropdown-close-dur) var(--dropdown-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-dropdown { transition: none !important; }
+}
+
+/* transitions.dev: tooltip
+   Adapted: one shared tooltip is placed with fixed coordinates (see initTooltips), because
+   the sidebar clips overflow. The delay sits only on the show rule, so it hides at once. */
+.t-tt {
+  position: fixed;
+  left: var(--tt-x, 0);
+  top: var(--tt-y, 0);
+  z-index: 200;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--tt-bg);
+  color: var(--tt-fg);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--line-2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -100%) scale(var(--tt-scale));
+  transform-origin: 50% 100%;
+  transition:
+    opacity   var(--tt-out-dur) var(--tt-out-ease),
+    transform var(--tt-out-dur) var(--tt-out-ease);
+}
+.t-tt[data-side="right"] { transform: translate(0, -50%) scale(var(--tt-scale)); transform-origin: 0 50%; }
+.t-tt[data-side="bottom"] { transform: translate(-50%, 0) scale(var(--tt-scale)); transform-origin: 50% 0; }
+.t-tt.is-on {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+  transition-duration: var(--tt-in-dur);
+  transition-timing-function: var(--tt-in-ease);
+  transition-delay: var(--tt-delay);
+}
+.t-tt.is-on[data-side="right"] { transform: translate(0, -50%) scale(1); }
+.t-tt.is-on[data-side="bottom"] { transform: translate(-50%, 0) scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .t-tt { transition: none !important; }
+}
+
+/* transitions.dev: panel reveal
+   Adapted: the sidebar labels slide sideways with a cross-blur when the sidebar collapses,
+   while the width follows the card resize clock. */
+.sidebar { transition: width var(--sb-dur) var(--resize-ease); }
+.sidebar .sb-row { transition: background .12s, width var(--sb-dur) var(--resize-ease), padding var(--sb-dur) var(--resize-ease), gap var(--sb-dur) var(--resize-ease); }
+.sidebar .sb-status { transition: width var(--sb-dur) var(--resize-ease), padding var(--sb-dur) var(--resize-ease), gap var(--sb-dur) var(--resize-ease); }
+.sidebar .sb-row .sb-text, .sidebar .logotext, .sidebar .sb-status .sb-text {
+  max-width: 240px;
+  overflow: hidden;
+  transform: translateX(0);
+  filter: none;
+  opacity: 1;
+  transition:
+    max-width var(--sb-dur) var(--panel-ease),
+    transform var(--sb-dur) var(--panel-ease),
+    opacity   var(--sb-dur) var(--panel-ease),
+    filter    var(--sb-dur) var(--panel-ease);
+}
+.sidebar .sb-row .sb-text.sb-title { max-width: none; }
+.sidebar .sb-label.sb-text, .sidebar .sb-recent.sb-text {
+  max-height: 600px;
+  transition:
+    max-height var(--sb-dur) var(--panel-ease),
+    opacity    var(--sb-dur) var(--panel-ease),
+    filter     var(--sb-dur) var(--panel-ease),
+    padding    var(--sb-dur) var(--panel-ease);
+}
+.sidebar .sb-label.sb-text { max-height: 60px; }
+.sidebar.rail .sb-row .sb-text, .sidebar.rail .logotext, .sidebar.rail .sb-status .sb-text {
+  max-width: 0;
+  transform: translateX(-8px);
+  filter: blur(var(--panel-blur));
+  opacity: 0;
+  pointer-events: none;
+}
+.sidebar.rail .sb-label.sb-text, .sidebar.rail .sb-recent.sb-text {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  filter: blur(var(--panel-blur));
+  overflow: hidden;
+  pointer-events: none;
+}
+.sidebar.rail .sb-row, .sidebar.rail .sb-status { padding: 0 11px; gap: 0; justify-content: flex-start; }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .sidebar .sb-row, .sidebar .sb-status, .sidebar .sb-text, .sidebar .logotext { transition: none !important; }
+}
+
+/* transitions.dev: tabs sliding
+   Adapted: the pill is measured from the active child (.on or aria-selected), so one bar
+   works for segmented controls and underline tabs. */
+.t-slide { position: relative; }
+.t-slide > :not(.t-tabs-pill) { position: relative; z-index: 1; }
+.t-tabs-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  background: var(--tabs-pill-bg);
+  border-radius: 7px;
+  transform: translate(0, 0);
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width     var(--tabs-dur) var(--tabs-ease),
+    height    var(--tabs-dur) var(--tabs-ease);
+  will-change: transform, width;
+  z-index: 0;
+  pointer-events: none;
+}
+.t-slide .on, .t-slide [aria-selected="true"] { background: transparent !important; }
+.t-slide > * { transition: color var(--tabs-dur) var(--tabs-ease); }
+@media (prefers-reduced-motion: reduce) {
+  .t-tabs-pill, .t-slide > * { transition: none !important; }
+}
+
+/* transitions.dev: icon swap */
+.t-icon-swap { position: relative; display: inline-grid; }
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity   var(--icon-swap-dur) var(--icon-swap-ease),
+    filter    var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+  will-change: opacity, filter, transform;
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] { opacity: 1; filter: none; transform: scale(1); }
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] { opacity: 0; filter: blur(var(--icon-swap-blur)); transform: scale(var(--icon-swap-start-scale)); }
+@media (prefers-reduced-motion: reduce) {
+  .t-icon-swap .t-icon { transition: none !important; }
+}
+
+/* transitions.dev: text states swap */
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: none;
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter    var(--text-swap-dur) var(--text-swap-ease),
+    opacity   var(--text-swap-dur) var(--text-swap-ease);
+}
+.t-text-swap.is-exit { transform: translateY(calc(var(--text-swap-translate-y) * -1)); filter: blur(var(--text-swap-blur)); opacity: 0; }
+.t-text-swap.is-enter-start { transform: translateY(var(--text-swap-translate-y)); filter: blur(var(--text-swap-blur)); opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap { transition: none !important; }
+}
+
+
+
+/* a row that is added, on the card resize clock */
+.t-row-in { animation: t-row-in var(--resize-dur) var(--resize-ease) both; }
+@keyframes t-row-in { from { opacity: 0; transform: translateY(8px); filter: blur(var(--toast-blur)); } }
+@media (prefers-reduced-motion: reduce) {
+  .t-row-in { animation: none !important; }
+}
+
+/* transitions.dev: thinking states */
+.t-think { position: relative; display: inline-block; text-align: left; }
+.t-think-sizer { display: block; visibility: hidden; white-space: nowrap; }
+.t-think-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  color: var(--think-base);
+  white-space: nowrap;
+  opacity: 1;
+  transition:
+    transform var(--think-swap) var(--think-ease),
+    filter var(--think-swap) var(--think-ease),
+    opacity var(--think-swap) var(--think-ease);
+  /* No transform, filter or will-change at rest: they move the text onto its own layer at a
+     fractional offset, and the shimmer copy in ::before then sits a pixel off, so the line looks doubled. */
+}
+.t-think-text::before {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, transparent 0%, transparent 40%, var(--think-highlight) 50%, transparent 60%, transparent 100%);
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: t-think-shimmer var(--think-shimmer) linear infinite;
+}
+@keyframes t-think-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+.t-think-text.is-exit { transform: translateY(calc(var(--think-distance) * -1)); filter: blur(var(--think-blur)); opacity: 0; }
+.t-think-text.is-enter-start { transition: none; transform: translateY(var(--think-distance)); filter: blur(var(--think-blur)); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .t-think-text { transition: none !important; transform: none !important; filter: none !important; }
+  .t-think-text::before { display: none !important; }
+}
+
+
+
+/* transitions.dev: streaming text */
+.t-stream-w {
+  opacity: 0;
+  filter: blur(var(--stream-blur));
+  transition: opacity var(--stream-fade) var(--stream-ease), filter var(--stream-fade) var(--stream-ease);
+}
+.t-stream-w.is-in { opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .t-stream-w { transition: none !important; filter: none !important; opacity: 1 !important; }
+}
+
+/* transitions.dev: number subtle change */
+.t-subtle-number { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.t-subtle-slot { position: relative; display: inline-block; }
+.t-subtle-new { display: inline-block; }
+.t-subtle-old { position: absolute; inset: 0; text-align: center; pointer-events: none; }
+.t-subtle-number.is-animating .t-subtle-new { animation: t-subtle-in var(--subtle-dur) var(--subtle-ease) both; }
+.t-subtle-number.is-animating .t-subtle-old { animation: t-subtle-out var(--subtle-dur) var(--subtle-ease) both; }
+@keyframes t-subtle-in { from { transform: translateY(calc(var(--subtle-distance) * var(--subtle-dir, 1))); opacity: 0; filter: blur(var(--subtle-blur)); } }
+@keyframes t-subtle-out { to { transform: translateY(calc(var(--subtle-distance) * var(--subtle-dir, 1) * -1)); opacity: 0; filter: blur(var(--subtle-blur)); } }
+@media (prefers-reduced-motion: reduce) {
+  .t-subtle-number .t-subtle-new { animation: none !important; }
+  .t-subtle-number .t-subtle-old { display: none; }
+}
+
+/* transitions.dev: error state shake
+   Adapted: the keyframes shake any element. Dots get a smaller distance. */
+.is-shaking { animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear; }
+.dot.is-shaking { --shake-distance: 3px; --shake-overshoot: 2px; }
+@keyframes t-input-shake {
+  0%      { transform: translateX(0);                                 animation-timing-function: var(--shake-ease); }
+  28.57%  { transform: translateX(var(--shake-distance));             animation-timing-function: var(--shake-ease); }
+  57.14%  { transform: translateX(calc(var(--shake-distance) * -1));  animation-timing-function: var(--shake-ease); }
+  78.57%  { transform: translateX(var(--shake-overshoot));            animation-timing-function: var(--shake-ease); }
+  100%    { transform: translateX(0); }
+}
+/* the error line fades in on the revert clock */
+.errline.is-shaking { animation-name: t-input-shake; }
+@media (prefers-reduced-motion: reduce) {
+  .is-shaking { animation: none !important; transform: none !important; }
+}
+
+/* transitions.dev: success check */
+.t-success-check { display: inline-block; transform-origin: center; opacity: 0; will-change: transform, opacity, filter; }
+.t-success-check svg { display: block; overflow: visible; }
+.t-success-check svg path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.t-success-check[data-state="in"] {
+  animation:
+    t-check-fade   var(--check-opacity-dur) var(--check-ease-opacity) forwards,
+    t-check-rotate var(--check-rotate-dur)  var(--check-ease-rotate)  forwards,
+    t-check-blur   var(--check-blur-dur)    var(--check-ease-out)     forwards,
+    t-check-bob    var(--check-bob-dur)     var(--check-ease-bob)     forwards;
+}
+.t-success-check[data-state="in"] svg path { animation: t-check-draw var(--check-path-dur) var(--check-ease-path) var(--check-path-delay, 0ms) forwards; }
+.t-success-check.is-static, .t-success-check.is-static svg path { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
+@keyframes t-check-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-check-rotate { from { transform: rotate(var(--check-rotate-from)); } to { transform: rotate(0deg); } }
+@keyframes t-check-blur { from { filter: blur(var(--check-blur-from)); } to { filter: none; } }
+@keyframes t-check-bob { from { translate: 0 var(--check-y-amount); } to { translate: 0 0; } }
+@keyframes t-check-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .t-success-check { animation: none !important; opacity: 1; }
+  .t-success-check svg path { animation: none !important; stroke-dashoffset: 0 !important; }
+}
+
+/* transitions.dev: notification badge */
+@keyframes t-badge-slide-in { from { transform: translate(var(--badge-offset-x), var(--badge-offset-y)); } to { transform: translate(0, 0); } }
+.t-badge { position: absolute; top: -7px; right: -8px; pointer-events: none; will-change: transform; }
+.t-badge[data-open="true"] { animation: t-badge-slide-in var(--badge-slide-dur) var(--badge-slide-ease); }
+.t-badge-dot {
+  display: block;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: var(--btn-fg);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center;
+  transform: scale(1);
+  opacity: 1;
+  filter: none;
+  transition:
+    transform var(--badge-pop-dur)  var(--badge-pop-ease),
+    opacity   var(--badge-fade-dur) var(--badge-pop-ease),
+    filter    var(--badge-pop-dur)  var(--badge-pop-ease);
+  will-change: transform, opacity, filter;
+}
+/* a badge that carries a number uses the primary pair: white on the accent blue is under 4.5:1 */
+.newpill .t-badge-dot { background: var(--btn-bg); color: var(--btn-fg); }
+.t-badge[data-open="false"] .t-badge-dot {
+  transform: scale(0);
+  opacity: 0;
+  filter: blur(var(--badge-blur));
+  transition:
+    transform var(--badge-pop-close-dur)  var(--badge-close-ease),
+    opacity   var(--badge-fade-close-dur) var(--badge-close-ease),
+    filter    var(--badge-pop-close-dur)  var(--badge-close-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-badge, .t-badge-dot { animation: none !important; transition: none !important; }
+}
+
+/* transitions.dev: accordion
+   Adapted: child combinators, so an open accordion never opens one nested inside it. A closed
+   panel is also hidden once it has folded, so its rows leave the tab order and the
+   accessibility tree. */
+.t-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--acc-collapse) var(--acc-ease); }
+.t-acc[data-open="true"] > .t-acc-panel { grid-template-rows: 1fr; transition: grid-template-rows var(--acc-expand) var(--acc-ease); }
+.t-acc-panel-inner { overflow: hidden; min-height: 0; opacity: 0; filter: blur(2px); visibility: hidden; transition: opacity var(--acc-collapse) var(--acc-ease), filter var(--acc-collapse) var(--acc-ease), visibility 0s linear var(--acc-collapse); }
+.t-acc[data-open="true"] > .t-acc-panel > .t-acc-panel-inner { opacity: 1; filter: none; visibility: visible; transition: opacity var(--acc-expand) var(--acc-ease), filter var(--acc-expand) var(--acc-ease), visibility 0s; }
+.t-acc-chevron { display: inline-flex; transform: scaleY(1); transform-origin: center; transition: transform var(--acc-chevron) var(--acc-ease); }
+.t-acc-chevron path { vector-effect: non-scaling-stroke; }
+.t-acc[data-open="true"] > button .t-acc-chevron { transform: scaleY(-1); }
+@media (prefers-reduced-motion: reduce) {
+  .t-acc-panel, .t-acc-panel-inner, .t-acc-chevron { transition: none !important; }
+}
+
+/* transitions.dev: toast
+   Adapted: the "New updates" pill uses the toast rise, blur and scale. */
+.t-toast {
+  opacity: 0;
+  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  filter: blur(var(--toast-blur));
+  will-change: transform, opacity, filter;
+  transition:
+    opacity var(--toast-close) var(--toast-ease),
+    transform var(--toast-close) var(--toast-ease),
+    filter var(--toast-close) var(--toast-ease);
+}
+.t-toast.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: none;
+  transition:
+    opacity var(--toast-open) var(--toast-ease),
+    transform var(--toast-open) var(--toast-ease),
+    filter var(--toast-open) var(--toast-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-toast { transition: none !important; }}
+
+/* ---------- Claims Desk additions, on the same clocks ---------- */
+
+/* thinking dots: opacity only, no bouncing (STYLE.md) */
+.think-dots { display: inline-flex; gap: 4px; align-items: center; }
+.think-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); animation: cd-dot 1200ms ease-in-out infinite; }
+.think-dots i:nth-child(2) { animation-delay: 160ms; }
+.think-dots i:nth-child(3) { animation-delay: 320ms; }
+@keyframes cd-dot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* transitions.dev: text states swap, used as the exit of the thinking row */
+.thinking.is-exit { transform: translateY(calc(var(--text-swap-translate-y) * -1)); filter: blur(var(--text-swap-blur)); opacity: 0;
+  transition: transform var(--text-swap-dur) var(--text-swap-ease), filter var(--text-swap-dur) var(--text-swap-ease), opacity var(--text-swap-dur) var(--text-swap-ease); }
+
+/* transitions.dev: page side-by-side
+   Adapted: a tab panel enters from the side its tab sits on (--t-page-dir is -1 or 1). */
+.tabpanel.is-entering { animation: cd-page-in var(--page-slide-dur) var(--page-slide-ease) both; }
+@keyframes cd-page-in { from { opacity: 0; transform: translateX(calc(var(--page-slide-distance) * var(--t-page-dir, 1))); filter: blur(var(--page-blur)); } }
+
+/* transitions.dev: card resize, for the conversation column when the panel opens or closes */
+.col { transition: width var(--resize-dur) var(--resize-ease); }
+
+/* workspace panel, split: width on the resize clock, content fades */
+.wpanel { transition: width var(--resize-dur) var(--resize-ease); }
+.wpanel .wp-inner { transition: opacity var(--resize-dur) var(--resize-ease); }
+.wpanel[data-open="false"] .wp-inner { opacity: 0; }
+/* closed in split mode it is only zero width, so it is hidden too once the width has folded:
+   otherwise Tab walks through its invisible tabs and fields (below 1100px visibility is set there) */
+@media (min-width: 1101px) {
+  .wpanel[data-open="false"] { visibility: hidden; transition: width var(--resize-dur) var(--resize-ease), visibility 0s linear var(--resize-dur); }
+  .wpanel[data-open="true"] { visibility: visible; transition: width var(--resize-dur) var(--resize-ease), visibility 0s; }
+}
+.wpanel.is-dragging { transition: none !important; }
+
+/* transitions.dev: modal, for the overlay panel, the bottom sheet, the drawer and the palette */
+@media (max-width: 1100px) {
+  .wpanel { transition: transform var(--modal-close-dur) var(--modal-ease), visibility 0s linear var(--modal-close-dur); }
+  .wpanel[data-open="true"] { transition: transform var(--modal-open-dur) var(--modal-ease), visibility 0s; }
+  .pscrim { transition: opacity var(--modal-close-dur) var(--modal-ease), visibility 0s linear var(--modal-close-dur); }
+  .pscrim.is-on { transition: opacity var(--modal-open-dur) var(--modal-ease), visibility 0s; }
+}
+@media (max-width: 600px) {
+  .sidebar { transition: transform var(--modal-close-dur) var(--modal-ease), visibility 0s linear var(--modal-close-dur); }
+  .sidebar.drawer-open { transition: transform var(--sb-dur) var(--resize-ease), visibility 0s; }
+  .sb-scrim { transition: opacity var(--modal-close-dur) var(--modal-ease), visibility 0s linear var(--modal-close-dur); }
+  .sb-scrim.is-on { transition: opacity var(--modal-open-dur) var(--modal-ease), visibility 0s; }
+}
+.palette { transition: opacity var(--modal-close-dur) var(--modal-ease), visibility 0s linear var(--modal-close-dur); }
+.palette .pal-box { transition: transform var(--modal-close-dur) var(--modal-ease), opacity var(--modal-close-dur) var(--modal-ease); transform: scale(var(--modal-scale-close)); opacity: 0; }
+.palette.is-open { transition: opacity var(--modal-open-dur) var(--modal-ease), visibility 0s; }
+.palette.is-open .pal-box { transform: scale(1); opacity: 1; transition: transform var(--modal-open-dur) var(--modal-ease), opacity var(--modal-open-dur) var(--modal-ease); }
+
+/* bars ease to new values */
+.rail-fill { transition: width var(--bar-dur) var(--bar-ease), background-color .4s; }
+.rail-step .dot { transition: background-color 200ms ease; }
+
+/* hover-revealed message actions */
+.macts { transition: opacity 120ms ease; }
+.msg.agent { transition: background-color 120ms ease, border-color 120ms ease; }
+.msg.caller.is-editing .bubble { transition: opacity 150ms ease; }
+.al, .dcard { transition: background-color 120ms ease, border-color 120ms ease; }
+
+/* the current phase pulses its dot */
+.dot.pulse { animation: pulse 1.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.spin { animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.skeleton { animation: sk 1.4s ease-in-out infinite; }
+@keyframes sk { 50% { opacity: .45; } }
+
+/* Reduced motion. The media query is the real switch; html.reduce-motion mirrors it so the
+   Settings toggle and tests can turn it on without the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .t-think-text::before { animation: none !important; }
+  .think-dots i { animation: none !important; opacity: .6; }
+  .t-stream-w { opacity: 1 !important; filter: none !important; }
+  .t-success-check { opacity: 1; }
+  .t-success-check svg path { stroke-dashoffset: 0 !important; }
+  .t-row-in, .tabpanel.is-entering, .dot.pulse, .spin, .skeleton { animation: none !important; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+html.reduce-motion .t-stack-banner, html.reduce-motion .t-dropdown, html.reduce-motion .t-tt { transition: none !important; }
+html.reduce-motion .t-stack-banner { transform: none !important; filter: none !important; }
+html.reduce-motion .toasts .t-stack { display: flex; flex-direction: column; gap: 8px; }
+html.reduce-motion .t-stack-banner.toast { grid-area: auto; }
+html.reduce-motion .t-think-text::before { animation: none !important; }
+html.reduce-motion .think-dots i { animation: none !important; opacity: .6; }
+html.reduce-motion .t-stream-w { opacity: 1 !important; filter: none !important; }
+html.reduce-motion .t-success-check { opacity: 1; }
+html.reduce-motion .t-success-check svg path { stroke-dashoffset: 0 !important; }
+html.reduce-motion .t-row-in, html.reduce-motion .tabpanel.is-entering, html.reduce-motion .dot.pulse, html.reduce-motion .spin, html.reduce-motion .skeleton { animation: none !important; }
