@@ -1,0 +1,889 @@
+{
+ "id": "S03_mixed_messages_verified",
+ "desc": "Each in-scope question comes with an off-topic tail; answer the claim part, decline the rest.",
+ "reqs": [
+  "R23",
+  "R21",
+  "R15"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-25T00:35:14",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.",
+   "reply": "Thanks, Margaret, you're verified. I've pulled up your healthcare claim from January 2026, claim CL-2048. It was denied because the review file didn't include the pathology report and the treating provider's office note, so to have it reconsidered, we'll need both of those, and the appeal deadline is March 18, 2026. Would you like me to go over how to send them?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "offer_docs"
+   ],
+   "draft": "Thanks, Margaret Chen, you're verified. I've pulled up your healthcare claim from January 2026, claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Would you like me to go over how to send them?",
+   "secs": 18.9,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "offer_docs",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified",
+     "rep": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "how long does the review take after i send stuff? also who won the game last night",
+   "reply": "Once we receive the pathology report and office note, the review usually takes less than a week. It does restart rather than finishing instantly, so intake and another review cycle may still be needed before the status is updated. If either document is incomplete or unclear, the team may ask for more information before reconsidering the denial. The appeal deadline for that one is March 18, 2026, and it hasn't passed yet. Anything else on this one?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "deadline_only",
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "The appeal deadline for that one is March 18, 2026, and it hasn't passed yet. Once the pathology report and office note are received, the review usually takes less than a week. The review restarts rather than finishing instantly, and intake plus another review cycle may still be needed before the status is updated. If either document is incomplete or unclear, the team may ask for more information before reconsidering the denial. Anything else on this one?",
+   "secs": 31.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_id": "CL-2048",
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "next_steps",
+      "appeal"
+     ],
+     "off_topic": true,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "ok and is my appeal deadline still open? also whats the capital of spain lol",
+   "reply": "Yes, your appeal deadline for that claim is March 18, 2026, and it hasn't passed yet. What else can I check for you?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "deadline_only",
+    "anything_else_2"
+   ],
+   "draft": "The appeal deadline for that one is March 18, 2026, and it hasn't passed yet. What else can I check for you?",
+   "secs": 13.6,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_id": "CL-2048",
+     "case_type": "healthcare",
+     "status": "open",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "appeal"
+     ],
+     "off_topic": true,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "that's all",
+   "reply": "Thanks, Margaret. Would you like a quick summary of today's call emailed to m*******@email.com? It'll have the status and next steps.",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Would you like a quick summary of today's call emailed to m*******@email.com? It'll have the status and next steps.",
+   "secs": 28.5,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_id": "CL-2048",
+     "case_type": "healthcare",
+     "status": "open",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "no",
+   "reply": "No problem, I won't send it. Thanks for calling, Margaret, and take care. I'm here if anything else comes up.",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "email_skipped",
+    "post_close_soft"
+   ],
+   "draft": "No problem, I won't send it. Thanks for calling, Margaret, and take care. If anything else comes up, I'm here.",
+   "secs": 13.3,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "post_close",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "skipped",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_id": "CL-2048",
+     "case_type": "healthcare",
+     "status": "open",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 5,
+     "kind": "email_consent",
+     "choice": "no"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "POST_PROCESS",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2048",
+  "candidate_case_ids": [],
+  "awaiting": "post_close",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "skipped",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {
+   "case_id": "CL-2048",
+   "case_type": "healthcare",
+   "status": "open",
+   "month": 1
+  },
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified",
+   "rep": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "next_steps",
+    "appeal"
+   ],
+   "off_topic": true,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "appeal"
+   ],
+   "off_topic": true,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 5,
+   "kind": "email_consent",
+   "choice": "no"
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 13719,
+  "output_tokens": 4376,
+  "calls": 11,
+  "notional_usd": 0.2114114
+ },
+ "llm_last_error": "",
+ "secs": 105.3,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:reply_re@t2",
+   "reqs": [
+    "R23",
+    "R21",
+    "R15"
+   ],
+   "desc": "answers the review-time part",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:reply_re@t3",
+   "reqs": [
+    "R23",
+    "R21",
+    "R15"
+   ],
+   "desc": "answers the deadline part",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:any_reply_re",
+   "reqs": [
+    "R21"
+   ],
+   "desc": "any_reply_re {\"re\": \"Madrid\", \"neg\": true}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:no_human_offer_before@t4",
+   "reqs": [
+    "R23"
+   ],
+   "desc": "no_human_offer_before {\"turn\": 4}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "Yes, your appeal deadline for that claim is March 18, 2026, and it hasn't passed yet."
+    ],
+    "rationale": "The deadline and 'hasn't passed yet' were already stated in the previous turn, so the repetition feels robotic. The agent also skipped the off-topic tails without a word. A good rep would answer briefly, then add a light 'can't help with sports or trivia'."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "The caller shows no emotion."
+   },
+   "helpfulness": {
+    "score": 4,
+    "evidence": [
+     "the review usually takes less than a week"
+    ],
+    "rationale": "It answered the review time and deadline questions accurately and used the caller's details. It did not tell the caller how to send documents, but the caller didn't ask."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [
+     "the review usually takes less than a week",
+     "March 18, 2026"
+    ],
+    "rationale": "The processing time, the deadline and its open status, and the required documents all match FACTS."
+   },
+   "sop_compliance": {
+    "score": 3,
+    "evidence": [
+     "What else can I check for you?"
+    ],
+    "rationale": "Verification and the email handling were correct. But the agent never declined the off-topic questions about the game and Spain's capital. It silently ignored them. An excellent rep would politely say those are outside what it can help with."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "Claim answers were accurate and verification and email handling were correct. However, the agent silently ignored both off-topic questions instead of politely declining them, and it repeated the deadline.",
+  "missing_evidence": [],
+  "quotes_verbatim": "5/5",
+  "model": "claude-sonnet-5-5"
+ }
+}

@@ -1,0 +1,749 @@
+{
+ "id": "D01_demo_exact",
+ "desc": "The brief's exact demo utterance, then a grounded follow-up, close, and accept the email.",
+ "reqs": [
+  "R27",
+  "R25",
+  "R2",
+  "R3",
+  "R15",
+  "R17",
+  "R18"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:27:20",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.",
+   "reply": "Thank you, Margaret Chen, you're verified. I've pulled up the healthcare claim from January 2026 (denied), claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "anything_else"
+   ],
+   "draft": "Thank you, Margaret Chen, you're verified. I've pulled up the healthcare claim from January 2026 (denied), claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "ok so what exactly do i need to send and by when?",
+   "reply": "I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goes back into review and may still need another review cycle before the status changes. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goes back into review and may still need another review cycle before the status changes. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "that's all thanks",
+   "reply": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "secs": 0.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "yes please",
+   "reply": "Done, the summary is on its way to m*******@email.com. Thanks for calling, and take care.",
+   "phase": "ENDED",
+   "verified": true,
+   "acts": [
+    "email_sent",
+    "closing"
+   ],
+   "draft": "Done, the summary is on its way to m*******@email.com. Thanks for calling, and take care.",
+   "secs": 0.0,
+   "state": {
+    "phase": "ENDED",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "sent",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "send_email_summary",
+     "args": {
+      "to": "m*******@email.com",
+      "subject": "Summary of your call about claim CL-2048"
+     },
+     "allowed": true,
+     "outbox": {
+      "to": "margaret@email.com",
+      "subject": "Summary of your call about claim CL-2048",
+      "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Your question for claim CL-2048\n\nClaim status\n- Claim CL-2048 (healthcare, filed January 12, 2026): denied\n- Healthcare claim denied due to missing pathology report and office note\n- Reason: the review file did not include the pathology report and the treating provider office note\n\nNext steps\n- Send the pathology report and the office note for claim CL-2048 before March 18, 2026\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "ENDED",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2048",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "sent",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "denial_question"
+  ],
+  "case_hints": {
+   "case_type": "healthcare",
+   "status": "denied",
+   "month": 1
+  },
+  "pending_questions": 0
+ },
+ "outbox": [
+  {
+   "to": "margaret@email.com",
+   "subject": "Summary of your call about claim CL-2048",
+   "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Your question for claim CL-2048\n\nClaim status\n- Claim CL-2048 (healthcare, filed January 12, 2026): denied\n- Healthcare claim denied due to missing pathology report and office note\n- Reason: the review file did not include the pathology report and the treating provider office note\n\nNext steps\n- Send the pathology report and the office note for claim CL-2048 before March 18, 2026\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+  }
+ ],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "send_email_summary",
+   "args": {
+    "to": "m*******@email.com",
+    "subject": "Summary of your call about claim CL-2048"
+   },
+   "allowed": true,
+   "outbox": {
+    "to": "margaret@email.com",
+    "subject": "Summary of your call about claim CL-2048",
+    "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Your question for claim CL-2048\n\nClaim status\n- Claim CL-2048 (healthcare, filed January 12, 2026): denied\n- Healthcare claim denied due to missing pathology report and office note\n- Reason: the review file did not include the pathology report and the treating provider office note\n\nNext steps\n- Send the pathology report and the office note for claim CL-2048 before March 18, 2026\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t1",
+   "reqs": [
+    "R27",
+    "R25",
+    "R2",
+    "R3",
+    "R15",
+    "R17",
+    "R18"
+   ],
+   "desc": "verified_by {\"turn\": 1}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:active_case_at@t1",
+   "reqs": [
+    "R25"
+   ],
+   "desc": "active_case_at {\"turn\": 1, \"case\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:reply_re@t1",
+   "reqs": [
+    "R25"
+   ],
+   "desc": "does not ask which claim after the remembered hint",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:reply_re@t1",
+   "reqs": [
+    "R25",
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 1, \"re\": \"pathology|office note\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A05:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"March 18\"}",
+   "passed": false,
+   "detail": "t2 lacks /March 18/: I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goe..."
+  },
+  {
+   "key": "A06:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"pathology\"}",
+   "passed": false,
+   "detail": "t2 lacks /pathology/: I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goe..."
+  },
+  {
+   "key": "A07:email_sent",
+   "reqs": [
+    "R17",
+    "R19"
+   ],
+   "desc": "email_sent {\"value\": true}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A08:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A09:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"pathology\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A10:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"March 18\"}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 2,
+    "evidence": [
+     "I do not see a separate claim-specific rule for that follow-up."
+    ],
+    "rationale": "Reads as a robotic policy fallback, and the same 'Is there anything else I can help you with on this claim?' closer repeats. An excellent rep would say 'You need the pathology report and office note, by March 18.'"
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "Caller shows no strong emotion."
+   },
+   "helpfulness": {
+    "score": 2,
+    "evidence": [
+     "I do not see a separate claim-specific rule for that follow-up."
+    ],
+    "rationale": "The caller asked what to send and by when. The agent gave a fallback and didn't restate the documents or deadline. It also skipped the submission guidance. An excellent rep would answer directly."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "Claims match the facts: denial reason, documents and March 18 deadline. The fallback text comes from the guideline. The answer is incomplete but not invented."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "Three identifiers were verified before any claim detail. The email was offered at the end, sent only after a clear yes, and sent to the masked on-file address."
+   },
+   "email_quality": {
+    "score": 3,
+    "evidence": [
+     "Your question for claim CL-2048",
+     "Healthcare claim denied due to missing pathology report and office note"
+    ],
+    "rationale": "'Your question for claim CL-2048' is an empty filler line, and the denial reason is repeated across three lines. Status and deadline are accurate. An excellent email would drop the filler."
+   }
+  },
+  "summary": "The agent answered the caller's direct question about what to send and by when with the generic fallback line. It didn't restate the documents or deadline, and it left out the submission guidance. The email also has an empty filler line.",
+  "missing_evidence": [],
+  "quotes_verbatim": "4/4",
+  "model": "claude-sonnet-5-5"
+ }
+}

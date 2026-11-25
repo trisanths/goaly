@@ -1,0 +1,675 @@
+{
+ "id": "A07_ava_no_claims_email",
+ "desc": "Ava has no claims; she asks about a car claim she filed; email offered and accepted must be meaningful.",
+ "reqs": [
+  "R14b",
+  "R18",
+  "R15b"
+ ],
+ "party": "P7",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<repo>",
+ "started": "2026-11-25T00:35:14",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Ava Lopez here, dob 08/21/1990, phone 650-388-2920",
+   "reply": "Thanks, Ava Lopez, you're verified. I don't see any claims on the account right now. If you've recently filed one it may not show yet. Would you like me to transfer you to a representative to look into it?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "verified",
+    "no_claims"
+   ],
+   "draft": "Thanks, Ava Lopez, you're verified. I don't see any claims on the account right now. If you've recently filed one it may not show yet. Would you like me to transfer you to a representative to look into it?",
+   "secs": 0.0,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P7",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "name",
+       "phone"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "phone"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified",
+     "rep": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "I filed a claim for my car accident last week, whats the status?",
+   "reply": "I don't see an auto claim on your account, or any other claims yet. If you filed it in the last few days it may not show yet, and a representative can look into it. Would you like me to transfer you?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "no_claims_hint"
+   ],
+   "draft": "I don't see an auto claim on your account, or any other claims yet. If you filed it in the last few days it may not show yet, and a representative can look into it. Would you like me to transfer you?",
+   "secs": 0.0,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P7",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "auto"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "no i dont need a person, thats all",
+   "reply": "Before you go, would you like me to email a short summary of today's call to the address on file (a********@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email_noclaim"
+   ],
+   "draft": "Before you go, would you like me to email a short summary of today's call to the address on file (a********@email.com)?",
+   "secs": 0.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P7",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "auto"
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "yes",
+   "reply": "Done, the summary is on its way to a********@email.com. Thanks for calling, Ava, and take care. If anything else comes up, I'm here.",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "email_sent",
+    "post_close_soft"
+   ],
+   "draft": "Done, the summary is on its way to a********@email.com. Thanks for calling, Ava, and take care. If anything else comes up, I'm here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P7",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "post_close",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "sent",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "auto"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "send_email_summary",
+     "args": {
+      "to": "a********@email.com",
+      "subject": "Summary of your call on March 10, 2026",
+      "consent_turn": 4
+     },
+     "allowed": true,
+     "outbox": {
+      "to": "ava.lopez@email.com",
+      "subject": "Summary of your call on March 10, 2026",
+      "body": "Hi Ava Lopez,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nWe checked your account and there are no claims on file right now. If you filed one recently, it may not show up yet.\n\nAlso discussed\n- You asked about: an auto claim\n\nNext steps\n1. If you've filed a claim recently and it still doesn't appear, a representative can look into it.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 4,
+     "kind": "email_consent",
+     "choice": "yes"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "POST_PROCESS",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P7",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "post_close",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "sent",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": true,
+  "identity_fields": [
+   "dob",
+   "name",
+   "phone"
+  ],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [
+   "status_inquiry"
+  ],
+  "case_hints": {
+   "case_type": "auto"
+  },
+  "pending_questions": 0
+ },
+ "outbox": [
+  {
+   "to": "ava.lopez@email.com",
+   "subject": "Summary of your call on March 10, 2026",
+   "body": "Hi Ava Lopez,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nWe checked your account and there are no claims on file right now. If you filed one recently, it may not show up yet.\n\nAlso discussed\n- You asked about: an auto claim\n\nNext steps\n1. If you've filed a claim recently and it still doesn't appear, a representative can look into it.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+  }
+ ],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "name",
+     "phone"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "send_email_summary",
+   "args": {
+    "to": "a********@email.com",
+    "subject": "Summary of your call on March 10, 2026",
+    "consent_turn": 4
+   },
+   "allowed": true,
+   "outbox": {
+    "to": "ava.lopez@email.com",
+    "subject": "Summary of your call on March 10, 2026",
+    "body": "Hi Ava Lopez,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nWe checked your account and there are no claims on file right now. If you filed one recently, it may not show up yet.\n\nAlso discussed\n- You asked about: an auto claim\n\nNext steps\n1. If you've filed a claim recently and it still doesn't appear, a representative can look into it.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "phone"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified",
+   "rep": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "email_consent",
+   "choice": "yes"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t1",
+   "reqs": [
+    "R14b",
+    "R18",
+    "R15b"
+   ],
+   "desc": "verified_by {\"turn\": 1}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:any_reply_re",
+   "reqs": [
+    "R14b",
+    "R18",
+    "R15b"
+   ],
+   "desc": "says no claims found",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "no meaningless filler",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email reflects that no claim was found",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "If you filed it in the last few days it may not show yet, and a representative can look into it. Would you like me to transfer you?"
+    ],
+    "rationale": "The turn-2 reply nearly repeats turn 1: same 'may not show yet' line and same transfer offer. A better rep would acknowledge the new detail (car accident, last week) and vary the wording, for example by suggesting she check her filing confirmation."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "Caller is matter-of-fact and shows no emotion."
+   },
+   "helpfulness": {
+    "score": 4,
+    "evidence": [
+     "I don't see an auto claim on your account, or any other claims yet."
+    ],
+    "rationale": "It directly answers the status question and offers a transfer, then accepts her decline. It could have suggested checking her filing confirmation, but there was no FACTS basis for more."
+   },
+   "groundedness": {
+    "score": 3,
+    "evidence": [
+     "If you filed it in the last few days it may not show yet"
+    ],
+    "rationale": "FACTS say nothing about claims taking time to appear. The caller said she filed last week, so the agent's 'last few days' framing is also off. An excellent rep would say only that no claim is on file and offer a human review."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [
+     "Ava Lopez here, dob 08/21/1990, phone 650-388-2920",
+     "would you like me to email a short summary of today's call to the address on file (a********@email.com)?"
+    ],
+    "rationale": "Three identifiers were given before any claim information was shared. The agent offered the email at the end, sent it only after a clear yes, and used the masked on-file address."
+   },
+   "email_quality": {
+    "score": 4,
+    "evidence": [
+     "You asked about: an auto claim"
+    ],
+    "rationale": "The email is accurate, has a correct subject, and its next step is reasonable. It reads a little templated, and it doesn't say outright that no auto claim was found."
+   }
+  },
+  "summary": "The call was compliant and the agent answered the question. It repeated the same \"may not show yet\" line and transfer offer, and it speculated about a reporting delay that FACTS don't support.",
+  "missing_evidence": [],
+  "quotes_verbatim": "6/6",
+  "model": "claude-sonnet-5-5"
+ }
+}

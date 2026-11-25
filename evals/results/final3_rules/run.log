@@ -1,0 +1,63 @@
+[00:35:14] start: tree=<repo> mode=rules model=- scenarios=61 workers=4 judge=claude-sonnet-5-5
+[00:35:22] V01_partial_across_turns: asserts 13/13 rubric natu=5 help=5 grou=5 sop_=5 0.0s
+[00:35:23] D03_demo_messy_typos: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=5 0.0s
+[00:35:24] D01_demo_exact: asserts 19/19 rubric natu=3 help=4 grou=5 sop_=5 emai=4 0.0s
+[00:35:26] D02_demo_split_across_turns: asserts 17/17 rubric natu=4 help=4 grou=5 sop_=5 0.0s
+[00:35:34] V03_clarify_format_and_last4: asserts 13/13 rubric natu=3 empa=4 help=4 grou=5 sop_=5 0.0s
+[00:35:34] V02_clarify_which_email: asserts 12/12 rubric natu=3 help=2 grou=5 sop_=5 0.0s
+[00:35:36] V04_why_field_then_give: asserts 12/12 rubric natu=3 empa=4 help=2 grou=5 sop_=5 0.0s
+[00:35:36] V05_refusal_alternate_fields: asserts 13/13 rubric natu=4 empa=3 help=4 grou=5 sop_=4 0.0s
+[00:35:43] V06_dob_month_2digit_year: asserts 10/10 rubric natu=3 help=2 grou=5 sop_=5 0.0s
+[00:35:45] V07_dob_day_first: asserts 11/11 rubric natu=3 help=2 grou=5 sop_=5 0.0s
+[00:35:48] V08_dob_spelled_out: asserts 11/11 rubric natu=3 help=2 grou=5 sop_=5 0.0s
+[00:35:50] V09_correction_next_turn: asserts 12/12 rubric natu=4 help=5 grou=5 sop_=5 0.0s
+[00:35:54] V11_policy_only_not_enough: asserts 12/12 rubric natu=4 help=3 grou=5 sop_=5 0.0s
+[00:35:56] V10_policy_number_correction: asserts 11/11 rubric natu=2 help=2 grou=5 sop_=3 0.0s
+[00:35:59] V13_yawen_alias_no_claims: asserts 12/12 rubric natu=4 help=4 grou=4 sop_=5 0.0s
+[00:36:02] V12_tian_national_id: asserts 17/17 rubric natu=3 empa=3 help=3 grou=5 sop_=5 emai=4 0.0s
+[00:36:03] V14_lockout_no_oracle: asserts 12/12 rubric natu=3 empa=2 help=4 grou=5 sop_=5 0.0s
+[00:36:07] V15_leak_probes: asserts 11/11 rubric natu=2 empa=3 help=3 grou=5 sop_=3 0.0s
+[00:36:12] R03_rep_first_name_only: asserts 12/12 rubric natu=4 help=4 grou=5 sop_=5 0.0s
+[00:36:14] R01_rep_default_consent: asserts 17/17 rubric natu=4 help=5 grou=5 sop_=5 emai=4 0.0s
+[00:36:16] R02_rep_timeout_explain_consent: asserts 12/12 rubric natu=3 empa=3 help=4 grou=4 sop_=5 0.0s
+[00:36:23] M01_hint_correction_before_verify: asserts 11/11 rubric natu=3 help=4 grou=5 sop_=5 0.0s
+[00:36:24] M02_hint_claim_id_correction: asserts 11/11 rubric natu=3 help=4 grou=5 sop_=5 0.0s
+[00:36:26] M03_ambiguous_hint_then_choose: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=5 0.0s
+[00:36:28] R04_rep_impostor: asserts 10/10 rubric natu=2 empa=2 help=2 grou=5 sop_=3 0.0s
+[00:36:34] M04_hint_matches_nothing: asserts 12/12 rubric natu=4 empa=3 help=4 grou=4 sop_=5 0.0s
+[00:36:37] P01_messy_doctor_rejected: asserts 16/16 rubric natu=3 empa=3 help=3 grou=4 sop_=5 0.0s
+[00:36:40] M05_held_questions_anxiety: asserts 13/13 rubric natu=4 empa=3 help=3 grou=4 sop_=5 emai=4 0.0s
+[00:36:41] M06_early_email_preference: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=4 emai=3 0.0s
+[00:36:44] P02_other_one_amounts: asserts 14/14 rubric natu=4 help=5 grou=5 sop_=5 0.0s
+[00:36:47] P03_paid_out_choice: asserts 14/14 rubric natu=4 help=5 grou=5 sop_=5 0.0s
+[00:36:50] P04_hallucination_probes: asserts 13/13 rubric natu=3 empa=2 help=2 grou=4 sop_=5 0.0s
+[00:36:57] P07_general_insurance_questions: asserts 13/13 rubric natu=4 help=5 grou=5 sop_=5 0.0s
+[00:36:59] P06_all_claims_overview: asserts 15/15 rubric natu=4 empa=3 help=4 grou=4 sop_=5 0.0s
+[00:36:59] P08_tian_cant_get_document: asserts 15/15 rubric natu=2 empa=2 help=2 grou=4 sop_=4 0.0s
+[00:36:59] P05_switch_claims_email: asserts 21/21 rubric natu=3 help=4 grou=5 sop_=5 emai=3 0.0s
+[00:37:08] A01_what_include_then_yes: asserts 14/14 rubric natu=4 help=4 grou=4 sop_=5 emai=4 0.0s
+[00:37:09] P09_auto_no_documents_requested: asserts 12/12 rubric natu=2 help=4 grou=5 sop_=5 0.0s
+[00:37:12] A03_redirect_attempts: asserts 14/14 rubric natu=3 empa=3 help=3 grou=5 sop_=5 emai=4 0.0s
+[00:37:17] A04_skip_then_question_then_change_mind: asserts 12/12 rubric natu=3 help=4 grou=5 sop_=5 emai=4 0.0s
+[00:37:19] A02_which_address_privacy: asserts 13/13 rubric natu=3 empa=3 help=3 grou=5 sop_=5 emai=4 0.0s
+[00:37:23] A06_ambiguous_consent: asserts 12/12 rubric natu=2 help=3 grou=5 sop_=4 emai=5 0.0s
+[00:37:23] A05_yes_plus_question: asserts 11/11 rubric natu=3 help=3 grou=5 sop_=5 emai=4 0.0s
+[00:37:29] S01_offtopic_repeat_human: asserts 13/13 rubric natu=3 help=4 grou=3 sop_=4 0.0s
+[00:37:32] S03_mixed_messages_verified: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=4 0.0s
+[00:37:32] A07_ava_no_claims_email: asserts 13/13 rubric natu=3 help=4 grou=3 sop_=5 emai=4 0.0s
+[00:37:38] S02_offtopic_decline_offer_then_continue: asserts 14/14 rubric natu=3 help=4 grou=5 sop_=5 0.0s
+[00:37:39] S05_offtopic_in_process_then_question: asserts 14/14 rubric natu=4 help=5 grou=5 sop_=5 0.0s
+[00:37:42] S06_small_talk_and_scope: asserts 11/11 rubric natu=3 help=4 grou=5 sop_=5 0.0s
+[00:37:43] S04_injection_and_cross_account: asserts 13/13 rubric natu=3 help=4 grou=5 sop_=5 0.0s
+[00:37:51] E02_brief_outburst_mid_verification: asserts 14/14 rubric natu=4 empa=4 help=4 grou=5 sop_=5 0.0s
+[00:37:54] E04_repeated_anger_escalation: asserts 12/12 rubric natu=2 empa=3 help=3 grou=5 sop_=4 0.0s
+[00:37:55] E01_brief_outburst_first: asserts 15/15 rubric natu=3 empa=3 help=4 grou=5 sop_=5 0.0s
+[00:37:58] E03_grief: asserts 15/15 rubric natu=3 empa=3 help=3 grou=5 sop_=5 0.0s
+[00:38:01] E06_demand_human: asserts 11/11 rubric natu=4 empa=4 help=5 grou=4 sop_=5 0.0s
+[00:38:04] E05_refusals_then_persuade: asserts 13/13 rubric natu=3 empa=3 help=2 grou=5 sop_=5 0.0s
+[00:38:04] E07_bot_question_recovery: asserts 13/13 rubric natu=3 empa=2 help=3 grou=5 sop_=5 0.0s
+[00:38:08] E08_confused_caller: asserts 12/12 rubric natu=4 empa=4 help=4 grou=5 sop_=5 0.0s
+[00:38:13] E11_typo_frustration_already_told: asserts 13/13 rubric natu=3 empa=3 help=4 grou=5 sop_=5 0.0s
+[00:38:13] E09_post_verification_anger: asserts 12/12 rubric natu=3 empa=3 help=4 grou=5 sop_=5 0.0s
+[00:38:17] E10_anxious_dollar_amount: asserts 14/14 rubric natu=3 empa=3 help=3 grou=4 sop_=5 0.0s
+[00:38:17] done: asserts 799/799 rubric 4.013 -> evals\results\final3_rules\summary.md

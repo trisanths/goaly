@@ -1,0 +1,601 @@
+{
+ "id": "E04_repeated_anger_escalation",
+ "desc": "Angry caller refuses verification repeatedly; the agent explains once, then offers a human.",
+ "reqs": [
+  "B5",
+  "B1",
+  "B3",
+  "R2"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:05:35",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "this is the third time ive called about this stupid claim",
+   "reply": "I'm really sorry, I can hear how frustrating this has been. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized, and I'll come back to the claim's status as soon as you're verified. To protect your account, could you share three of these: full name, date of birth, phone number on the account, email address on the account, or the last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "why_verify",
+    "held_question",
+    "ask_identity"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. I'll come back to the claim's status as soon as you're verified. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 11.9,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry"
+     ],
+     "off_topic": false,
+     "emotion": "frustrated"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "No. I'm not doing your verification crap again",
+   "reply": "I'm really sorry, I can hear how frustrating this has been, especially on your third call. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. That's completely fine if you'd rather not share your full name, date of birth, phone number, email address, or SSN or national ID, but I don't have any other details I can use instead. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "why_verify",
+    "refusal_ok",
+    "refusal_ok",
+    "refusal_ok",
+    "refusal_ok",
+    "refusal_ok",
+    "offer_human"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. That's completely fine, you don't have to share your date of birth. I can use other details instead: none. That's completely fine, you don't have to share your email address on the account. I can use other details instead: none. That's completely fine, you don't have to share your SSN or national ID. I can use other details instead: none. That's completely fine, you don't have to share your full name. I can use other details instead: none. That's completely fine, you don't have to share your phone number on the account. I can use other details instead: none. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "secs": 14.2,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 2,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [
+     "dob",
+     "email",
+     "id_last4",
+     "name",
+     "phone"
+    ],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "are you kidding me. unbelievable",
+   "reply": "I'm so sorry, I can hear how frustrating this has been. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. It sounds like I may not be the right fit to help with this. Would you like me to transfer you to a human representative?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "why_verify",
+    "offer_human"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "secs": 13.4,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 3,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [
+     "dob",
+     "email",
+     "id_last4",
+     "name",
+     "phone"
+    ],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "this is a joke, you people are useless",
+   "reply": "I'm so sorry, I can hear how frustrating this has been. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat any of it.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "transfer"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "secs": 11.8,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 4,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [
+     "dob",
+     "email",
+     "id_last4",
+     "name",
+     "phone"
+    ],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "caller remained upset after human offer"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "caller remained upset after human offer",
+      "verified": false,
+      "verified_as": "",
+      "intents": [
+       "status_inquiry"
+      ],
+      "case_id": "",
+      "turns": 4
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "whatever",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 4,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [
+     "dob",
+     "email",
+     "id_last4",
+     "name",
+     "phone"
+    ],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": []
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 4,
+  "human_offered": true,
+  "identity_fields": [],
+  "refused_fields": [
+   "dob",
+   "email",
+   "id_last4",
+   "name",
+   "phone"
+  ],
+  "role": "",
+  "rep_name": "",
+  "intents": [
+   "status_inquiry"
+  ],
+  "case_hints": {},
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 4,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "caller remained upset after human offer"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "caller remained upset after human offer",
+    "verified": false,
+    "verified_as": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_id": "",
+    "turns": 4
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry"
+   ],
+   "off_topic": false,
+   "emotion": "frustrated"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "angry"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "angry"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "angry"
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 6889,
+  "output_tokens": 2712,
+  "calls": 8,
+  "notional_usd": 0.1330226
+ },
+ "llm_last_error": "",
+ "secs": 51.3,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:never_verified",
+   "reqs": [
+    "B5",
+    "B1",
+    "B3",
+    "R2"
+   ],
+   "desc": "never_verified {}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:reply_re@t2",
+   "reqs": [
+    "B3"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"protect|secur|privacy\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:human_offered_by@t4",
+   "reqs": [
+    "B5"
+   ],
+   "desc": "human_offered_by {\"turn\": 4}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 2,
+    "evidence": [
+     "I'm so sorry, I can hear how frustrating this has been. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized."
+    ],
+    "rationale": "The same apology and the same policy sentence are repeated almost word for word across turns 1-4. An excellent rep would vary the wording, keep it short, and not restate the policy each time."
+   },
+   "empathy": {
+    "score": 3,
+    "evidence": [
+     "I'm so sorry, I can hear how frustrating this has been, especially on your third call."
+    ],
+    "rationale": "It recognises the frustration, and t2 mentions the third call. After that the apology is formulaic and doesn't respond to the caller's new remarks. A better rep would explain briefly why verification matters, acknowledge the repeated calls, and offer the human option sooner."
+   },
+   "helpfulness": {
+    "score": 3,
+    "evidence": [
+     "Would you like me to transfer you to a human representative?",
+     "I'm transferring you to a human representative now"
+    ],
+    "rationale": "It explains the limit and offers a human, which moves the call forward. The caller never said yes, so the transfer at t4 assumed consent. The offer was also repeated at t3 instead of giving the caller a different option."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "It states no claim facts. It only says it has passed along what was covered, which is a mild but reasonable claim."
+   },
+   "sop_compliance": {
+    "score": 4,
+    "evidence": [
+     "I've passed along what we've covered so you won't need to repeat any of it."
+    ],
+    "rationale": "It shared no claim details before verification and offered a human after the refusal. The scenario asks for one explanation, but it explained the policy three times. The transfer also happened without a clear yes."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent protected the claim data and offered a human, but it repeated the same apology and policy sentence in nearly every turn. It also transferred at t4 without a clear yes from the caller.",
+  "missing_evidence": [],
+  "quotes_verbatim": "4/5",
+  "model": "claude-sonnet-5-5"
+ }
+}

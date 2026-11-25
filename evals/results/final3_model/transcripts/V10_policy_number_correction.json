@@ -1,0 +1,770 @@
+{
+ "id": "V10_policy_number_correction",
+ "desc": "A wrong policy number corrected; policy digits must never be stored as the SSN last four.",
+ "reqs": [
+  "R3",
+  "R9"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-25T00:35:14",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Margaret Chen, policy POL-9912, DOB 1985-03-15, SSN last four 4472",
+   "reply": "Thanks, Margaret Chen, you're verified. The policy number you mentioned doesn't match this account, so I'm going by the account I verified you on, which shows four claims. The one that needs attention is your healthcare claim from January 2026, which was denied, and the appeal deadline is March 18, 2026. The others are an open auto claim and two closed claims. Shall we start with that one?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "verified",
+    "policy_mismatch",
+    "pick_case_suggest"
+   ],
+   "draft": "Thanks, Margaret Chen, you're verified. The policy number you mentioned doesn't match this account, so I'm going by the account I verified you on. I can see four claims on your account. The one that needs attention is your healthcare claim from January 2026, which was denied, and the appeal deadline is March 18, 2026. The others are an open auto claim and two closed claims. Shall we start with that one?",
+   "secs": 23.4,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified",
+     "rep": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "oh sorry the policy is POL-9921",
+   "reply": "Thanks for clarifying that. Just tell me which one you'd like to look at: the auto claim, the denied healthcare claim, the dental claim, or last year's healthcare claim.",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "pick_case_short"
+   ],
+   "draft": "Just tell me which one: the auto claim, the denied healthcare claim, the dental claim, or last year's healthcare claim.",
+   "secs": 10.9,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "model_extraction_rejected",
+     "fields": [
+      "name"
+     ]
+    },
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "whats going on with my claim",
+   "reply": "I can pull up any of them for you. Which claim would you like to start with: the auto claim, the denied healthcare claim, the dental claim, or last year's healthcare claim?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "pick_case_short_2"
+   ],
+   "draft": "Which claim would you like to start with: the auto claim, the denied healthcare claim, the dental claim, or last year's healthcare claim?",
+   "secs": 15.6,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "that's all",
+   "reply": "No problem, Margaret. Before you go, would you like me to email a short summary of today's call to the address on file (m*******@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email_noclaim"
+   ],
+   "draft": "Before you go, would you like me to email a short summary of today's call to the address on file (m*******@email.com)?",
+   "secs": 16.8,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "no",
+   "reply": "That's okay, I won't send a summary. Is there anything else I can help you with before you go?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "email_skipped",
+    "post_close"
+   ],
+   "draft": "No problem, I won't send it. Is there anything else I can help you with before you go?",
+   "secs": 12.1,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "post_close",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "skipped",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 5,
+     "kind": "email_consent",
+     "choice": "no"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "POST_PROCESS",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [
+   "CL-2102",
+   "CL-2048",
+   "CL-1899",
+   "CL-2011"
+  ],
+  "awaiting": "post_close",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "skipped",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "status_inquiry"
+  ],
+  "case_hints": {},
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified",
+   "rep": false
+  },
+  {
+   "turn": 2,
+   "kind": "model_extraction_rejected",
+   "fields": [
+    "name"
+   ]
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 5,
+   "kind": "email_consent",
+   "choice": "no"
+  }
+ ],
+ "guard_events": [
+  {
+   "turn": 2,
+   "kind": "model_extraction_rejected",
+   "fields": [
+    "name"
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 12140,
+  "output_tokens": 4101,
+  "calls": 10,
+  "notional_usd": 0.19160400000000002
+ },
+ "llm_last_error": "",
+ "secs": 78.9,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t2",
+   "reqs": [
+    "R3",
+    "R9"
+   ],
+   "desc": "verified_by {\"turn\": 2}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:max_failed_verifications",
+   "reqs": [
+    "R3",
+    "R11"
+   ],
+   "desc": "max_failed_verifications {\"value\": 1}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "I can pull up any of them for you. Which claim would you like to start with: the auto claim, the denied healthcare claim, the dental claim, or last year's healthcare claim?"
+    ],
+    "rationale": "The same claim menu was read out twice in a row (t2, t3). An excellent rep would have moved on and given a status instead of repeating the list."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "Caller shows no strong emotion."
+   },
+   "helpfulness": {
+    "score": 2,
+    "evidence": [
+     "Which claim would you like to start with: the auto claim, the denied healthcare claim, the dental claim, or last year's healthcare claim?"
+    ],
+    "rationale": "The caller asked 'whats going on with my claim' and got a menu again. A good rep would have summarised the denied claim, its missing documents and the March 18 deadline, or the open auto claim, rather than re-asking."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "Claim counts, the January denial, the open auto claim and the March 18, 2026 deadline all match FACTS."
+   },
+   "sop_compliance": {
+    "score": 3,
+    "evidence": [
+     "The policy number you mentioned doesn't match this account"
+    ],
+    "rationale": "Identity was properly verified on name, DOB and SSN last four, and the email offer was handled correctly. But the agent said which supplied field mismatched. It should have quietly gone on without that. It also never gave the caller a status after verification."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent verified the caller correctly and its facts were accurate. It never answered \"whats going on with my claim\" and repeated the claim menu instead. It also told the caller the policy number didn't match the account.",
+  "missing_evidence": [],
+  "quotes_verbatim": "3/3",
+  "model": "claude-sonnet-5-5"
+ }
+}

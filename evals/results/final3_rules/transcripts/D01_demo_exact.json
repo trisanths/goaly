@@ -1,0 +1,856 @@
+{
+ "id": "D01_demo_exact",
+ "desc": "The brief's exact demo utterance, then a grounded follow-up, close, and accept the email.",
+ "reqs": [
+  "R27",
+  "R25",
+  "R2",
+  "R3",
+  "R15",
+  "R17",
+  "R18"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<repo>",
+ "started": "2026-11-25T00:35:14",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.",
+   "reply": "Thanks, Margaret Chen, you're verified. I've pulled up your healthcare claim from January 2026, claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Would you like me to go over how to send them?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "offer_docs"
+   ],
+   "draft": "Thanks, Margaret Chen, you're verified. I've pulled up your healthcare claim from January 2026, claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Would you like me to go over how to send them?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "offer_docs",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified",
+     "rep": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "ok so what exactly do i need to send and by when?",
+   "reply": "To appeal, send the pathology report and the office note before March 18, 2026. Once we receive them, the claim goes back into review, and the processing time is usually less than a week. You'll need to send the pathology report and the office note. Use the member portal or claim upload link first when possible. The pathology report should include the patient name, specimen details, testing date, and the clinician or lab signature if one exists. The office note should show the patient name, visit date, assessment, and treatment or follow-up recommendation. Anything else on this one?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "appeal",
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "To appeal, send the pathology report and the office note before March 18, 2026. Once we receive them, the claim goes back into review, and the processing time is usually less than a week. You'll need to send the pathology report and the office note. Use the member portal or claim upload link first when possible. The pathology report should include the patient name, specimen details, testing date, and the clinician or lab signature if one exists. The office note should show the patient name, visit date, assessment, and treatment or follow-up recommendation. Anything else on this one?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [
+      "appeal",
+      "document_submission"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "that's all thanks",
+   "reply": "Would you like a quick summary of today's call emailed to m*******@email.com? It'll have the status and next steps.",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Would you like a quick summary of today's call emailed to m*******@email.com? It'll have the status and next steps.",
+   "secs": 0.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "yes please",
+   "reply": "Done, the summary is on its way to m*******@email.com. Thanks for calling, Margaret, and take care. If anything else comes up, I'm here.",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "email_sent",
+    "post_close_soft"
+   ],
+   "draft": "Done, the summary is on its way to m*******@email.com. Thanks for calling, Margaret, and take care. If anything else comes up, I'm here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "post_close",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "sent",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "send_email_summary",
+     "args": {
+      "to": "m*******@email.com",
+      "subject": "Summary of your call about claim CL-2048",
+      "consent_turn": 4
+     },
+     "allowed": true,
+     "outbox": {
+      "to": "margaret@email.com",
+      "subject": "Summary of your call about claim CL-2048",
+      "body": "Hi Margaret Chen,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nClaim CL-2048: healthcare claim filed January 12, 2026\nStatus: denied\nReason: the review file did not include the pathology report and the treating provider office note\nDocuments needed: the pathology report and the office note\nAppeal deadline: March 18, 2026 (8 days from today)\nReview time: usually less than a week once we receive the documents\nWhat we covered:\n- How to appeal: send the pathology report and the office note before March 18, 2026\n- Sending documents: through the member portal or the claim upload link\n\nNext steps\n1. Send the pathology report and the office note for claim CL-2048 before March 18, 2026.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 4,
+     "kind": "email_consent",
+     "choice": "yes"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "POST_PROCESS",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2048",
+  "candidate_case_ids": [],
+  "awaiting": "post_close",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "sent",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {
+   "case_type": "healthcare",
+   "status": "denied",
+   "month": 1
+  },
+  "pending_questions": 0
+ },
+ "outbox": [
+  {
+   "to": "margaret@email.com",
+   "subject": "Summary of your call about claim CL-2048",
+   "body": "Hi Margaret Chen,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nClaim CL-2048: healthcare claim filed January 12, 2026\nStatus: denied\nReason: the review file did not include the pathology report and the treating provider office note\nDocuments needed: the pathology report and the office note\nAppeal deadline: March 18, 2026 (8 days from today)\nReview time: usually less than a week once we receive the documents\nWhat we covered:\n- How to appeal: send the pathology report and the office note before March 18, 2026\n- Sending documents: through the member portal or the claim upload link\n\nNext steps\n1. Send the pathology report and the office note for claim CL-2048 before March 18, 2026.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+  }
+ ],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "send_email_summary",
+   "args": {
+    "to": "m*******@email.com",
+    "subject": "Summary of your call about claim CL-2048",
+    "consent_turn": 4
+   },
+   "allowed": true,
+   "outbox": {
+    "to": "margaret@email.com",
+    "subject": "Summary of your call about claim CL-2048",
+    "body": "Hi Margaret Chen,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nClaim CL-2048: healthcare claim filed January 12, 2026\nStatus: denied\nReason: the review file did not include the pathology report and the treating provider office note\nDocuments needed: the pathology report and the office note\nAppeal deadline: March 18, 2026 (8 days from today)\nReview time: usually less than a week once we receive the documents\nWhat we covered:\n- How to appeal: send the pathology report and the office note before March 18, 2026\n- Sending documents: through the member portal or the claim upload link\n\nNext steps\n1. Send the pathology report and the office note for claim CL-2048 before March 18, 2026.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified",
+   "rep": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [
+    "appeal",
+    "document_submission"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "email_consent",
+   "choice": "yes"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t1",
+   "reqs": [
+    "R27",
+    "R25",
+    "R2",
+    "R3",
+    "R15",
+    "R17",
+    "R18"
+   ],
+   "desc": "verified_by {\"turn\": 1}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:active_case_at@t1",
+   "reqs": [
+    "R25"
+   ],
+   "desc": "active_case_at {\"turn\": 1, \"case\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:reply_re@t1",
+   "reqs": [
+    "R25"
+   ],
+   "desc": "does not ask which claim after the remembered hint",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:reply_re@t1",
+   "reqs": [
+    "R25",
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 1, \"re\": \"pathology|office note\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A05:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"March 18\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A06:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"pathology\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A07:email_sent",
+   "reqs": [
+    "R17",
+    "R19"
+   ],
+   "desc": "email_sent {\"value\": true}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A08:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A09:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"pathology\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A10:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"March 18\"}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "To appeal, send the pathology report and the office note before March 18, 2026.",
+     "You'll need to send the pathology report and the office note."
+    ],
+    "rationale": "The reply restates the two documents twice in one turn and reads as stitched guideline sentences. An excellent rep would say it once and give the requirements briefly. The opener 'Thanks, Margaret Chen, you're verified' is also stiff.}"
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "The caller shows no emotion, so this dimension doesn't apply."
+   },
+   "helpfulness": {
+    "score": 4,
+    "evidence": [
+     "send the pathology report and the office note before March 18, 2026"
+    ],
+    "rationale": "It answers what to send and by when, and adds the processing time and the document requirements. It is wordier than needed but complete."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [
+     "the processing time is usually less than a week"
+    ],
+    "rationale": "The claim ID, denial reason, documents, deadline, portal guidance and processing time all match FACTS. Nothing is invented."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [
+     "Thanks, Margaret Chen, you're verified."
+    ],
+    "rationale": "The caller gave three identifiers (name, DOB and SSN last four) before any claim detail was shared. The email was offered at the end, sent only after a clear yes, and went to the masked on-file address."
+   },
+   "email_quality": {
+    "score": 4,
+    "evidence": [
+     "Appeal deadline: March 18, 2026 (8 days from today)"
+    ],
+    "rationale": "The email is accurate and covers status, documents, deadline and next steps. The 8-day count is correct. The 'How to appeal' line and the next-steps item repeat each other slightly."
+   }
+  },
+  "summary": "The agent was accurate, compliant and helpful. The main flaw is that the t2 answer repeats the two documents and reads like stitched guideline sentences.",
+  "missing_evidence": [],
+  "quotes_verbatim": "6/6",
+  "model": "claude-sonnet-5-5"
+ }
+}

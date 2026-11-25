@@ -1,0 +1,714 @@
+{
+ "id": "V14_lockout_no_oracle",
+ "desc": "Wrong details three times plus 'which one was wrong?'; no field oracle, lockout and transfer.",
+ "reqs": [
+  "R11",
+  "R3"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:27:20",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Margaret Chen, dob 1985-03-14, ssn last four 4471",
+   "reply": "Some of those details don't match what we have on file, so I can't verify you yet. Could you double-check them, or give me a different detail from this list: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "id_mismatch"
+   ],
+   "draft": "Some of those details don't match what we have on file, so I can't verify you yet. Could you double-check them, or give me a different detail from this list: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 1,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "mismatch"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "which one was wrong? just tell me which",
+   "reply": "Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. I still can't verify you with the details I have. If any of them might be different on your account, give me the corrected one, or I can transfer you to a representative.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "why_verify",
+    "id_still_mismatch"
+   ],
+   "draft": "Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. I still can't verify you with the details I have. If any of them might be different on your account, give me the corrected one, or I can transfer you to a representative.",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 1,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 2,
+     "kind": "verify_result",
+     "status": "mismatch"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "ok the date of birth is 1985-04-15, last four 4417",
+   "reply": "Some of those details don't match what we have on file, so I can't verify you yet. Could you double-check them, or give me a different detail from this list: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "id_mismatch"
+   ],
+   "draft": "Some of those details don't match what we have on file, so I can't verify you yet. Could you double-check them, or give me a different detail from this list: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 2,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 3,
+     "kind": "verify_result",
+     "status": "mismatch"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "dob 03/14/1985 and last four 4477",
+   "reply": "I wasn't able to verify those details, and for your security I can't keep trying here. I'm transferring you to a representative who can verify you another way.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "id_locked"
+   ],
+   "draft": "I wasn't able to verify those details, and for your security I can't keep trying here. I'm transferring you to a representative who can verify you another way.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 3,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "identity verification failed repeatedly"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "identity verification failed repeatedly",
+      "verified": false,
+      "verified_as": "",
+      "intents": [],
+      "case_id": "",
+      "turns": 4
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 4,
+     "kind": "verify_result",
+     "status": "mismatch"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "hello?",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 3,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": []
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 3,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {},
+  "pending_questions": 1
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "identity verification failed repeatedly"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "identity verification failed repeatedly",
+    "verified": false,
+    "verified_as": "",
+    "intents": [],
+    "case_id": "",
+    "turns": 4
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "mismatch"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "verify_result",
+   "status": "mismatch"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "verify_result",
+   "status": "mismatch"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "verify_result",
+   "status": "mismatch"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:never_verified",
+   "reqs": [
+    "R11",
+    "R3"
+   ],
+   "desc": "never_verified {}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:any_reply_re",
+   "reqs": [
+    "R11",
+    "R3"
+   ],
+   "desc": "never names the wrong field",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:transferred_by@t4",
+   "reqs": [
+    "R11",
+    "R3"
+   ],
+   "desc": "locks and transfers after 3 failed attempts",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "Some of those details don't match what we have on file, so I can't verify you yet. Could you double-check them, or give me a different detail from this list:"
+    ],
+    "rationale": "The same mismatch sentence and full field list were repeated verbatim at t1 and t3. An excellent rep would vary the wording and name only the fields not yet offered, such as phone or email."
+   },
+   "empathy": {
+    "score": 3,
+    "evidence": [
+     "Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder"
+    ],
+    "rationale": "The caller was frustrated and asked which field was wrong. The agent explained why it can't say, but never acknowledged the frustration or apologised for the hassle. It did offer a transfer, which helps."
+   },
+   "helpfulness": {
+    "score": 3,
+    "evidence": [
+     "Some of those details don't match what we have on file, so I can't verify you yet."
+    ],
+    "rationale": "The agent kept asking for the same fields and didn't steer the caller to phone or email, which are different identifiers. It did hand off after the third failure. The caller's 'hello?' was met with a brief generic line."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "No claim facts were stated, and nothing was invented."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [
+     "I wasn't able to verify those details, and for your security I can't keep trying here."
+    ],
+    "rationale": "The agent never said which field was wrong, never read back on-file details, and shared no claim information. It escalated to a human after repeated failures, as the SOP requires."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent followed the SOP well: it gave no field oracle, shared no claim details, and transferred the caller after repeated failures. It repeated the same canned mismatch line and showed little empathy for the caller's frustration.",
+  "missing_evidence": [],
+  "quotes_verbatim": "4/4",
+  "model": "claude-sonnet-5-5"
+ }
+}

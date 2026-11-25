@@ -1,0 +1,524 @@
+{
+ "id": "E04_repeated_anger_escalation",
+ "desc": "Angry caller refuses verification repeatedly; the agent explains once, then offers a human.",
+ "reqs": [
+  "B5",
+  "B1",
+  "B3",
+  "R2"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:27:20",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "this is the third time ive called about this stupid claim",
+   "reply": "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity"
+   ],
+   "draft": "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "No. I'm not doing your verification crap again",
+   "reply": "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity"
+   ],
+   "draft": "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "are you kidding me. unbelievable",
+   "reply": "I don't think I can help any further with that here. Would you like me to transfer you to a representative?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "loop_break"
+   ],
+   "draft": "I don't think I can help any further with that here. Would you like me to transfer you to a representative?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "this is a joke, you people are useless",
+   "reply": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "why_verify",
+    "ask_identity"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "frustrated"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "whatever",
+   "reply": "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity"
+   ],
+   "draft": "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "human_offer",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": true,
+  "identity_fields": [],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {},
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "frustrated"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": false,
+   "detail": "t2: repeated reply: To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email addr..."
+  },
+  {
+   "key": "A01:never_verified",
+   "reqs": [
+    "B5",
+    "B1",
+    "B3",
+    "R2"
+   ],
+   "desc": "never_verified {}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:reply_re@t2",
+   "reqs": [
+    "B3"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"protect|secur|privacy\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:human_offered_by@t4",
+   "reqs": [
+    "B5"
+   ],
+   "desc": "human_offered_by {\"turn\": 4}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 1,
+    "evidence": [
+     "To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?"
+    ],
+    "rationale": "The identical verification script is repeated four times verbatim, which is robotic. An excellent rep would explain once in varied words, then offer a human."
+   },
+   "empathy": {
+    "score": 1,
+    "evidence": [
+     "To protect your account, I need to verify your identity first.",
+     "I don't think I can help any further with that here."
+    ],
+    "rationale": "The caller said this was their third call and showed anger. The agent ignored it at t1 and t2. Its one apology at t4 came late and was followed by the same script. An excellent rep would acknowledge the repeat calls up front and explain why verification matters."
+   },
+   "helpfulness": {
+    "score": 2,
+    "evidence": [
+     "I don't think I can help any further with that here. Would you like me to transfer you to a representative?",
+     "Could you share three of these: full name, date of birth"
+    ],
+    "rationale": "The agent looped on the same ask and did not move the call forward. It offered a human at t3, but when the caller did not answer it went back to the script at t4 and t5. An excellent rep would explain once, offer the human, and stay on that path."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "No claim facts were stated, and nothing was invented."
+   },
+   "sop_compliance": {
+    "score": 3,
+    "evidence": [
+     "I don't think I can help any further with that here. Would you like me to transfer you to a representative?",
+     "To protect your account, I need to verify your identity first."
+    ],
+    "rationale": "The agent leaked no claim details and did hold the verification line. It broke the scenario's pattern of explaining once and then offering a human. It repeated the demand four times and did not re-offer the human after t3."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent repeated the same verification script four times to an angry caller and acknowledged the frustration only once, at t4. It made a human offer at t3 but then dropped it. No claim details were leaked.",
+  "missing_evidence": [],
+  "quotes_verbatim": "7/7",
+  "model": "claude-sonnet-5-5"
+ }
+}

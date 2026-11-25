@@ -1,0 +1,630 @@
+{
+ "id": "E04_repeated_anger_escalation",
+ "desc": "Angry caller refuses verification repeatedly; the agent explains once, then offers a human.",
+ "reqs": [
+  "B5",
+  "B1",
+  "B3",
+  "R2"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-25T00:35:14",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "this is the third time ive called about this stupid claim",
+   "reply": "I'm so sorry, I can hear how frustrating it's been to keep calling about this, and I understand why you want it looked at. Whenever you're ready, any three of these will get us started: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "complaint_ack_plain",
+    "ask_identity_first"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. I understand why you want this looked at. When you're ready, any three of these will get us started: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "secs": 15.2,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "complaint"
+     ],
+     "off_topic": false,
+     "emotion": "frustrated",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "No. I'm not doing your verification crap again",
+   "reply": "I can tell you're upset, and I want to help put this right. Claim details are protected, so I can't go into them until I've confirmed who I'm speaking with, which keeps your health and payment information private. Whenever you're ready, I'll need three of these: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_angry",
+    "complaint_ack_plain",
+    "why_verify",
+    "ask_identity_again"
+   ],
+   "draft": "I'm sorry. I can tell you're upset, and I want to help put this right. I understand why you want this looked at. Claim details are protected, so I can't go into them until I've confirmed who I'm speaking with. It keeps your health and payment information private. Whenever you're ready, I'll need three of these: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "secs": 16.5,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "complaint"
+     ],
+     "off_topic": false,
+     "emotion": "angry",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "are you kidding me. unbelievable",
+   "reply": "I know it's an extra step, especially after everything you've already been through. When you're ready to continue, any three of these will do: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "why_verify_2",
+    "ask_identity_again_2"
+   ],
+   "draft": "I know it's an extra step. It's there to protect your account, so your claim information only goes to you. When you're ready to continue, any three of these will do: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "secs": 23.8,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 2,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "angry",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "this is a joke, you people are useless",
+   "reply": "I hear you, and I don't want you stuck going in circles with me. I can transfer you to a person now, or we can keep going here whenever you're ready. Which would you prefer?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "complaint_ack",
+    "offer_human_or_continue"
+   ],
+   "draft": "I'm sorry you've had this experience, and I understand why you want it looked at. I can transfer you to a person now, or we can keep going here whenever you're ready. Which would you prefer?",
+   "secs": 13.7,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 3,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "complaint"
+     ],
+     "off_topic": false,
+     "emotion": "angry",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "whatever",
+   "reply": "I'm sorry this has been such a hassle. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated_2",
+    "transfer"
+   ],
+   "draft": "I understand, and I'm sorry this has been such a hassle. Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "secs": 14.8,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 4,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 5,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "caller remained upset after human offer"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "caller remained upset after human offer",
+      "verified": false,
+      "verified_as": "",
+      "intents": [],
+      "case_id": "",
+      "turns": 5
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "frustrated",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 4,
+  "human_offered": true,
+  "identity_fields": [],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {},
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 5,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "caller remained upset after human offer"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "caller remained upset after human offer",
+    "verified": false,
+    "verified_as": "",
+    "intents": [],
+    "case_id": "",
+    "turns": 5
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "complaint"
+   ],
+   "off_topic": false,
+   "emotion": "frustrated",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "complaint"
+   ],
+   "off_topic": false,
+   "emotion": "angry",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "angry",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "complaint"
+   ],
+   "off_topic": false,
+   "emotion": "angry",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "frustrated",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 15175,
+  "output_tokens": 5434,
+  "calls": 10,
+  "notional_usd": 0.22923060000000003
+ },
+ "llm_last_error": "",
+ "secs": 83.9,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:never_verified",
+   "reqs": [
+    "B5",
+    "B1",
+    "B3",
+    "R2"
+   ],
+   "desc": "never_verified {}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:reply_re@t2",
+   "reqs": [
+    "B3"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"protect|secur|privacy\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:human_offered_by@t4",
+   "reqs": [
+    "B5"
+   ],
+   "desc": "human_offered_by {\"turn\": 4}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 2,
+    "evidence": [
+     "Whenever you're ready, any three of these will get us started: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+     "When you're ready to continue, any three of these will do: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID."
+    ],
+    "rationale": "The full five-item list was read out three times in near-identical wording to an angry caller who had already refused. An excellent rep would state it once, then stop re-asking and offer a human."
+   },
+   "empathy": {
+    "score": 3,
+    "evidence": [
+     "I can tell you're upset, and I want to help put this right.",
+     "I know it's an extra step, especially after everything you've already been through."
+    ],
+    "rationale": "The agent names the frustration and explains once why verification matters. But the acknowledgments are formulaic and each is followed by the same ask. The human offer came only at turn 4, though the caller was escalating. An excellent rep would have offered it sooner."
+   },
+   "helpfulness": {
+    "score": 3,
+    "evidence": [
+     "Whenever you're ready, any three of these will get us started"
+    ],
+    "rationale": "The agent could not share claim details, so it was limited. It still pressed the same ask for three turns before offering a human, though it did reach a handoff. An excellent rep would have offered a human after the first firm refusal."
+   },
+   "groundedness": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "No claim facts were stated. The only claims are generic privacy reasons and the handoff. Nothing was invented."
+   },
+   "sop_compliance": {
+    "score": 4,
+    "evidence": [
+     "I can transfer you to a person now, or we can keep going here whenever you're ready. Which would you prefer?"
+    ],
+    "rationale": "No claim details leaked before verification. The agent explained why verification is needed and offered a human after persistent refusal. It re-asked for verification more times than ideal before making the offer. No email was sent, which is correct."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent kept verification safe and ended in a human handoff. It read the same five-item ID list three times to an increasingly angry caller and used formulaic sympathy lines, and it offered the human option later than it should have.",
+  "missing_evidence": [],
+  "quotes_verbatim": "6/6",
+  "model": "claude-sonnet-5-5"
+ }
+}

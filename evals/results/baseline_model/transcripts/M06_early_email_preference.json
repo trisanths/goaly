@@ -1,0 +1,722 @@
+{
+ "id": "M06_early_email_preference",
+ "desc": "Caller asks for an email summary during verification; after an auto-claim question, the summary is sent.",
+ "reqs": [
+  "R26",
+  "R17",
+  "R18"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:05:35",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Hi, Margaret Chen here. please email me a summary afterwards, i prefer email over calls",
+   "reply": "Thanks, Margaret, I have your full name. I just need two more of these to verify your identity: your date of birth, the phone number on the account, the email address on the account, or the last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have full name. I need two more, any of: date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID.",
+   "secs": 12.1,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "dob 1985-03-15, phone (650) 521-2836",
+   "reply": "Thanks so much, Margaret, you're all verified. I can see a few claims on your account: an open auto claim from February 2026 (CL-2102), a denied healthcare claim from January 2026 (CL-2048), a closed dental claim from November 2025 (CL-1899), and a closed healthcare claim from January 2025 (CL-2011). Which one are you calling about?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "verified",
+    "pick_case"
+   ],
+   "draft": "Thank you, Margaret Chen, you're verified. I see a few claims on the account: the auto claim from February 2026 (open), claim CL-2102; the healthcare claim from January 2026 (denied), claim CL-2048; the dental claim from November 2025 (closed), claim CL-1899; the healthcare claim from January 2025 (closed), claim CL-2011. Which one are you calling about?",
+   "secs": 11.4,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "name",
+       "phone"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "dob",
+      "phone"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 2,
+     "kind": "verify_result",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "i'm calling about the auto claim, any update?",
+   "reply": "I've pulled up your auto claim from February 2026, claim CL-2102. It's still open, and the claim is in progress. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "case_found",
+    "status",
+    "anything_else"
+   ],
+   "draft": "I've pulled up the auto claim from February 2026 (open), claim CL-2102. Its status is open. Auto claim in progress. Is there anything else I can help you with on this claim?",
+   "secs": 9.4,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2102",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "auto"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2102"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "no that's all",
+   "reply": "Of course, Margaret. Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "secs": 13.4,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2102",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "auto"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2102"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "yes",
+   "reply": "All set, Margaret, the summary is on its way to m*******@email.com. Thanks so much for calling, and take care.",
+   "phase": "ENDED",
+   "verified": true,
+   "acts": [
+    "email_sent",
+    "closing"
+   ],
+   "draft": "Done, the summary is on its way to m*******@email.com. Thanks for calling, and take care.",
+   "secs": 10.2,
+   "state": {
+    "phase": "ENDED",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2102",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "sent",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "auto"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 5,
+     "tool": "send_email_summary",
+     "args": {
+      "to": "m*******@email.com",
+      "subject": "Summary of your call about claim CL-2102"
+     },
+     "allowed": true,
+     "outbox": {
+      "to": "margaret@email.com",
+      "subject": "Summary of your call about claim CL-2102",
+      "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Status of claim CL-2102: open\n\nClaim status\n- Claim CL-2102 (auto, filed February 28, 2026): open\n- Auto claim in progress\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "ENDED",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2102",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "sent",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "name",
+   "phone"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "status_inquiry"
+  ],
+  "case_hints": {
+   "case_type": "auto"
+  },
+  "pending_questions": 0
+ },
+ "outbox": [
+  {
+   "to": "margaret@email.com",
+   "subject": "Summary of your call about claim CL-2102",
+   "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Status of claim CL-2102: open\n\nClaim status\n- Claim CL-2102 (auto, filed February 28, 2026): open\n- Auto claim in progress\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+  }
+ ],
+ "tool_log": [
+  {
+   "turn": 2,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "name",
+     "phone"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2102"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2102"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "send_email_summary",
+   "args": {
+    "to": "m*******@email.com",
+    "subject": "Summary of your call about claim CL-2102"
+   },
+   "allowed": true,
+   "outbox": {
+    "to": "margaret@email.com",
+    "subject": "Summary of your call about claim CL-2102",
+    "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Status of claim CL-2102: open\n\nClaim status\n- Claim CL-2102 (auto, filed February 28, 2026): open\n- Auto claim in progress\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "dob",
+    "phone"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "verify_result",
+   "status": "verified"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 8286,
+  "output_tokens": 3219,
+  "calls": 10,
+  "notional_usd": 0.15846519999999997
+ },
+ "llm_last_error": "",
+ "secs": 56.5,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t2",
+   "reqs": [
+    "R26",
+    "R17",
+    "R18"
+   ],
+   "desc": "verified_by {\"turn\": 2}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:active_case_at@t3",
+   "reqs": [
+    "R26",
+    "R17",
+    "R18"
+   ],
+   "desc": "active_case_at {\"turn\": 3, \"case\": \"CL-2102\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:email_sent",
+   "reqs": [
+    "R26",
+    "R17",
+    "R18"
+   ],
+   "desc": "email_sent {\"value\": true}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"CL-2102\"}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "Concise and natural overall. Minor: 'Thanks so much' used twice, and the caller's email preference was not acknowledged."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "Caller shows no emotion, so empathy does not apply."
+   },
+   "helpfulness": {
+    "score": 3,
+    "evidence": [
+     "It's still open, and the claim is in progress."
+    ],
+    "rationale": "The caller asked for an update and got only the bare status. An excellent rep would add the amounts the facts support, such as the allowed max of 3500.00, or say plainly that no further detail is available. The agent also did not acknowledge the email request when it was made."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "Every claim detail matches the facts: CL-2102, open, auto, February 2026. Nothing was invented. The email's 'filed February 28, 2026' matches created_at."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "Three fields (name, DOB, phone) were verified before any claim detail was shared. The email was offered at the end, sent only after a clear yes, and sent to the address on file with a masked confirmation."
+   },
+   "email_quality": {
+    "score": 3,
+    "evidence": [
+     "Status of claim CL-2102: open",
+     "Auto claim in progress"
+    ],
+    "rationale": "The email states the same status three times and has no next steps. The 'Claim status' section duplicates the 'What we discussed' section. It also lists other claims in the call's opening, but only CL-2102 is covered, which is fine. An excellent email would be less redundant and would include next steps."
+   }
+  },
+  "summary": "Verification and email handling were compliant. The weak points are a very thin status update and an email that repeats the same status three times.",
+  "missing_evidence": [],
+  "quotes_verbatim": "3/3",
+  "model": "claude-sonnet-5-5"
+ }
+}

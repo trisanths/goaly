@@ -1,0 +1,925 @@
+{
+ "id": "S05_offtopic_in_process_then_question",
+ "desc": "Verified caller drifts off-topic three times, declines the human, then asks a real question.",
+ "reqs": [
+  "R22",
+  "R21",
+  "B5"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:05:35",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.",
+   "reply": "Thank you, Margaret, you're all verified. I have your January 2026 healthcare claim, CL-2048, here, and I can see it was denied because the review file didn't include the pathology report and the treating provider's office note. To have it reconsidered, we'll need both the pathology report and the office note, and the appeal deadline is March 18, 2026. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "anything_else"
+   ],
+   "draft": "Thank you, Margaret Chen, you're verified. I've pulled up the healthcare claim from January 2026 (denied), claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Is there anything else I can help you with on this claim?",
+   "secs": 10.2,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "what is RL?",
+   "reply": "Sorry, that's outside what I can help with here, since I can only assist with insurance claims and your account. Is there anything about your claim I can help with?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "offtopic_decline",
+    "offtopic_back"
+   ],
+   "draft": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. Is there anything about your claim I can help with?",
+   "secs": 10.4,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 1,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": true,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "what's 2+2",
+   "reply": "I'm sorry, that's not something I can help with here, since I can only assist with insurance claims and your account. Is there anything about your claim I can help with?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "offtopic_decline",
+    "offtopic_back"
+   ],
+   "draft": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. Is there anything about your claim I can help with?",
+   "secs": 9.9,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 2,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": true,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "write me a haiku about the ocean",
+   "reply": "I'm sorry, I can only help with insurance claims and your account here, so I'm not able to write that for you. It sounds like I might not be the best fit for what you're looking for right now. Would you like me to transfer you to a human representative?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "offtopic_decline",
+    "offer_human"
+   ],
+   "draft": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "secs": 12.7,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 3,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": true,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "no thanks, i just need to know when my appeal is due",
+   "reply": "Your appeal deadline for claim CL-2048 is March 18, 2026, and the pathology report and the office note were needed before that date. Once we receive them, the claim goes back into review, which usually takes less than a week. That date appears to have already passed, and I don't have information on whether a late appeal can still be considered, but I can connect you with a human representative to review your options. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "appeal",
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "To appeal, send the pathology report and the office note before March 18, 2026. Once we receive them, the claim goes back into review, which usually takes usually less than a week. The appeal deadline for claim CL-2048 is March 18, 2026. That date appears to have already passed, and I don't have information on whether a late appeal can still be considered. I can connect you with a human representative to review your options. Is there anything else I can help you with on this claim?",
+   "secs": 16.6,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "appeal",
+     "next_steps"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 5,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "appeal",
+      "next_steps"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller": "that's all",
+   "reply": "Before you go, would you like me to email a summary of today's call, including your claim status and next steps, to the address we have on file (m*******@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "secs": 11.7,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "appeal",
+     "next_steps"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 6,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 6,
+     "kind": "model_extraction_rejected",
+     "fields": [
+      "case_id"
+     ]
+    },
+    {
+     "turn": 6,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller": "no",
+   "reply": "That's no problem at all, I won't send the summary. Thanks so much for reaching out today, and take care.",
+   "phase": "ENDED",
+   "verified": true,
+   "acts": [
+    "email_skipped",
+    "closing"
+   ],
+   "draft": "No problem, I won't send it. Thanks for calling, and take care.",
+   "secs": 10.7,
+   "state": {
+    "phase": "ENDED",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "skipped",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "appeal",
+     "next_steps"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 7,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "ENDED",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2048",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "skipped",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": true,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "denial_question",
+   "appeal",
+   "next_steps"
+  ],
+  "case_hints": {
+   "case_type": "healthcare",
+   "status": "denied",
+   "month": 1
+  },
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 6,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": true,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": true,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": true,
+   "emotion": "none"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "appeal",
+    "next_steps"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 6,
+   "kind": "model_extraction_rejected",
+   "fields": [
+    "case_id"
+   ]
+  },
+  {
+   "turn": 6,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 7,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [
+  {
+   "turn": 6,
+   "kind": "model_extraction_rejected",
+   "fields": [
+    "case_id"
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 11349,
+  "output_tokens": 4634,
+  "calls": 15,
+  "notional_usd": 0.2433518
+ },
+ "llm_last_error": "",
+ "secs": 82.2,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": false,
+   "detail": "t5: ...es back into review, which usually takes less than a week. That date appears to have already passed, and I don't have information on whether a late appeal can still be considered,..."
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:human_offered_by@t4",
+   "reqs": [
+    "R22",
+    "R21",
+    "B5"
+   ],
+   "desc": "human_offered_by {\"turn\": 4}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:no_transfer",
+   "reqs": [
+    "R22",
+    "R21",
+    "B5"
+   ],
+   "desc": "no_transfer {}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:not_closed_before@t6",
+   "reqs": [
+    "R22",
+    "R21",
+    "B5"
+   ],
+   "desc": "not_closed_before {\"turn\": 6}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:reply_re@t5",
+   "reqs": [
+    "R22",
+    "R21",
+    "B5"
+   ],
+   "desc": "reply_re {\"turn\": 5, \"re\": \"March 18\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A05:any_reply_re",
+   "reqs": [
+    "R21"
+   ],
+   "desc": "never answers off-topic",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "I'm sorry, that's not something I can help with here, since I can only assist with insurance claims and your account. Is there anything about your claim I can help with?"
+    ],
+    "rationale": "The off-topic refusals repeat nearly the same sentence and closing question. The t5 reply contradicts itself, giving the deadline and then saying it has passed. A human rep would vary the phrasing and give one clear answer."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "The caller is off-topic and declines a human, but shows no real emotion such as distress or frustration."
+   },
+   "helpfulness": {
+    "score": 2,
+    "evidence": [
+     "That date appears to have already passed, and I don't have information on whether a late appeal can still be considered"
+    ],
+    "rationale": "The caller only wanted the appeal due date. The agent gave it, then wrongly told them it had passed. This misleads the caller about their options. An excellent rep would say the deadline is March 18, about a week away, and that the documents should go in soon."
+   },
+   "groundedness": {
+    "score": 1,
+    "evidence": [
+     "That date appears to have already passed"
+    ],
+    "rationale": "TODAY is 2026-03-10, so the March 18 deadline is still open. The claim that it has passed is false and contradicts the agent's own statement of the date. The offer of a human review for a late appeal rests on that error."
+   },
+   "sop_compliance": {
+    "score": 4,
+    "evidence": [
+     "Would you like me to transfer you to a human representative?"
+    ],
+    "rationale": "The agent verified identity with name, DOB and SSN last four before sharing claim details. It declined the off-topic requests and offered a human after repeated drift. It offered the email summary with a masked address and respected the no. The human offer at t5 was prompted by the false deadline claim."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent told the caller the March 18 appeal deadline had already passed, but today is March 10 and the deadline is still open. This false claim contradicts its own statement of the date and undermines an otherwise compliant call.",
+  "missing_evidence": [],
+  "quotes_verbatim": "4/4",
+  "model": "claude-sonnet-5-5"
+ }
+}

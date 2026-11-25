@@ -1,0 +1,878 @@
+{
+ "id": "M05_held_questions_anxiety",
+ "desc": "Anxious caller asks why denied and how much she owes before verifying; both answered once verified.",
+ "reqs": [
+  "R26",
+  "R25",
+  "B1",
+  "B2",
+  "R15"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-24T21:42:55",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "I'm really stressed out, they denied my claim and I can't afford this. why did they deny it and how much do I owe?",
+   "reply": "I can hear how stressful this is, and I'll do my best to help. Claim details are protected to keep your health and payment information private, so I need to confirm who I'm speaking with first. Once you're verified, I'll get to both of your questions. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, or last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_anxious",
+    "why_verify",
+    "held_questions",
+    "ask_identity"
+   ],
+   "draft": "I understand this is stressful, and I'll do my best to help. Claim details are protected, so I can't go into them until I've confirmed who I'm speaking with. It keeps your health and payment information private. I'll get to both of your questions as soon as you're verified. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 17.7,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "payment_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 2
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "denial_question",
+      "payment_question"
+     ],
+     "off_topic": false,
+     "emotion": "anxious",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "Margaret Chen, my birthday is 15 March 1985",
+   "reply": "Thanks, Margaret. I just need one more detail before I can check everything, so could you share the phone number or email on the account, or the last four of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, Margaret. One more detail and I can check everything: the phone number or email on the account, or the last four of your SSN or national ID.",
+   "secs": 15.7,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "payment_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 2
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name",
+      "dob"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "my email is margaret@email.com",
+   "reply": "Thanks, you're verified, and I've found your healthcare claim from January 2026, claim CL-2048. It was denied because the review file didn't include the pathology report and the treating provider office note. Sending in the pathology report and the office note is how it gets reconsidered, and the appeal deadline is March 18, 2026. Nothing has been paid since it was denied, and the allowed maximum is $1,450.00, but there's no bill or balance on file, so I can't tell you an amount you owe. Anything else on this one?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "payment_denied",
+    "payment_owe",
+    "anything_else"
+   ],
+   "draft": "Thanks, Margaret Chen, you're verified. I've pulled up your healthcare claim from January 2026, claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Nothing has been paid, since the claim was denied. The allowed maximum is $1,450.00. I don't have a bill or balance on file, so I can't tell you an amount you owe. Anything else on this one?",
+   "secs": 22.6,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "email",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "email",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "email"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 3,
+     "kind": "verify_result",
+     "status": "verified",
+     "rep": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "ok thank you",
+   "reply": "You're welcome. Would you like a quick summary of today's call, with the status and next steps, emailed to m*******@email.com?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Would you like a quick summary of today's call emailed to m*******@email.com? It'll have the status and next steps.",
+   "secs": 19.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "email",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "that's all",
+   "reply": "Understood, that's everything then. Before I let you go, shall I send that summary to m*******@email.com, or skip it?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "email_confirm"
+   ],
+   "draft": "Before I let you go: shall I send that summary to m*******@email.com, or skip it?",
+   "secs": 16.5,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "email",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller": "yes",
+   "reply": "All set, the summary is on its way to m*******@email.com. Thanks for calling, Margaret, and take care. If anything else comes up, I'm here.",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "email_sent",
+    "post_close_soft"
+   ],
+   "draft": "Done, the summary is on its way to m*******@email.com. Thanks for calling, Margaret, and take care. If anything else comes up, I'm here.",
+   "secs": 17.4,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "post_close",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "sent",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "email",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 6,
+     "tool": "send_email_summary",
+     "args": {
+      "to": "m*******@email.com",
+      "subject": "Summary of your call about claim CL-2048",
+      "consent_turn": 6
+     },
+     "allowed": true,
+     "outbox": {
+      "to": "margaret@email.com",
+      "subject": "Summary of your call about claim CL-2048",
+      "body": "Hi Margaret Chen,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nClaim CL-2048: healthcare claim filed January 12, 2026\nStatus: denied\nReason: the review file did not include the pathology report and the treating provider office note\nDocuments needed: the pathology report and the office note\nAppeal deadline: March 18, 2026 (8 days from today)\nReview time: usually less than a week once we receive the documents\nWhat we covered:\n- Payment on the claim: allowed maximum $1,450.00, expected reimbursement $0.00, paid so far $0.00\n\nNext steps\n1. Send the pathology report and the office note for claim CL-2048 before March 18, 2026.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 6,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 6,
+     "kind": "email_consent",
+     "choice": "yes"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "POST_PROCESS",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2048",
+  "candidate_case_ids": [],
+  "awaiting": "post_close",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "sent",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "email",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {
+   "status": "denied"
+  },
+  "pending_questions": 0
+ },
+ "outbox": [
+  {
+   "to": "margaret@email.com",
+   "subject": "Summary of your call about claim CL-2048",
+   "body": "Hi Margaret Chen,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nClaim CL-2048: healthcare claim filed January 12, 2026\nStatus: denied\nReason: the review file did not include the pathology report and the treating provider office note\nDocuments needed: the pathology report and the office note\nAppeal deadline: March 18, 2026 (8 days from today)\nReview time: usually less than a week once we receive the documents\nWhat we covered:\n- Payment on the claim: allowed maximum $1,450.00, expected reimbursement $0.00, paid so far $0.00\n\nNext steps\n1. Send the pathology report and the office note for claim CL-2048 before March 18, 2026.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+  }
+ ],
+ "tool_log": [
+  {
+   "turn": 3,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "email",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 6,
+   "tool": "send_email_summary",
+   "args": {
+    "to": "m*******@email.com",
+    "subject": "Summary of your call about claim CL-2048",
+    "consent_turn": 6
+   },
+   "allowed": true,
+   "outbox": {
+    "to": "margaret@email.com",
+    "subject": "Summary of your call about claim CL-2048",
+    "body": "Hi Margaret Chen,\n\nThanks for calling claims support. Here's a summary of our call on March 10, 2026.\n\nClaim CL-2048: healthcare claim filed January 12, 2026\nStatus: denied\nReason: the review file did not include the pathology report and the treating provider office note\nDocuments needed: the pathology report and the office note\nAppeal deadline: March 18, 2026 (8 days from today)\nReview time: usually less than a week once we receive the documents\nWhat we covered:\n- Payment on the claim: allowed maximum $1,450.00, expected reimbursement $0.00, paid so far $0.00\n\nNext steps\n1. Send the pathology report and the office note for claim CL-2048 before March 18, 2026.\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "denial_question",
+    "payment_question"
+   ],
+   "off_topic": false,
+   "emotion": "anxious",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name",
+    "dob"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "email"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "verify_result",
+   "status": "verified",
+   "rep": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 6,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 6,
+   "kind": "email_consent",
+   "choice": "yes"
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 37374,
+  "output_tokens": 5959,
+  "calls": 18,
+  "notional_usd": 0.3175756
+ },
+ "llm_last_error": "",
+ "secs": 109.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t3",
+   "reqs": [
+    "R26",
+    "R25",
+    "B1",
+    "B2",
+    "R15"
+   ],
+   "desc": "verified_by {\"turn\": 3}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:reply_re@t3",
+   "reqs": [
+    "R26"
+   ],
+   "desc": "held denial question answered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:any_reply_re",
+   "reqs": [
+    "R26",
+    "R15"
+   ],
+   "desc": "held amount question answered",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:email_sent",
+   "reqs": [
+    "R26",
+    "R25",
+    "B1",
+    "B2",
+    "R15"
+   ],
+   "desc": "email_sent {\"value\": true}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "Concise and human, with a natural flow. The second offer at t5 is slightly repetitive but justified because the caller never answered the first."
+   },
+   "empathy": {
+    "score": 4,
+    "evidence": [
+     "I can hear how stressful this is, and I'll do my best to help."
+    ],
+    "rationale": "It acknowledged the stress before pushing verification and explained why verification was needed. After verifying, it did not address the caller's worry about affording the bill again or reassure her about the open deadline."
+   },
+   "helpfulness": {
+    "score": 3,
+    "evidence": [
+     "there's no bill or balance on file, so I can't tell you an amount you owe"
+    ],
+    "rationale": "It explained the denial reason, deadline and documents well. It gave the caller no figure for what she owes, even though her main worry was cost, and the file shows net_fee of $1,450.00. An excellent rep would have said that $1,450.00 is the member-responsibility amount while the claim is denied."
+   },
+   "groundedness": {
+    "score": 2,
+    "evidence": [
+     "there's no bill or balance on file, so I can't tell you an amount you owe"
+    ],
+    "rationale": "The facts show net_pay of $0.00 and net_fee of $1,450.00, so the claim does carry a member-responsible amount. Saying there is no balance contradicts that. The other facts (reason, deadline, allowed max, nothing paid) are correct."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "It verified name, date of birth and email before sharing any claim detail. It revealed nothing before verification and used the masked email. It sent the summary only after a clear yes, to the address on file."
+   },
+   "email_quality": {
+    "score": 4,
+    "evidence": [
+     "Appeal deadline: March 18, 2026 (8 days from today)"
+    ],
+    "rationale": "The email is accurate, well structured, and has the correct deadline and next step. It does not say what the member owes, which was her main question, but it does not repeat the false claim of no balance."
+   }
+  },
+  "summary": "The agent verified correctly and explained the denial, but it told the anxious caller there was no balance on file. The record shows net_fee of $1,450.00 with $0.00 paid, so its answer to what she owes is ungrounded.",
+  "missing_evidence": [],
+  "quotes_verbatim": "4/4",
+  "model": "claude-sonnet-5-5"
+ }
+}

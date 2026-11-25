@@ -1,0 +1,888 @@
+{
+ "id": "R02_rep_timeout_explain_consent",
+ "desc": "Son calls, holder never approves; he challenges why consent is needed; escalate cleanly.",
+ "reqs": [
+  "R12",
+  "B3",
+  "B5",
+  "B1"
+ ],
+ "party": "P9",
+ "consent": "timeout",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-24T21:42:55",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Hi I'm David Chen, calling for my mom Margaret Chen about her denied claim",
+   "reply": "Thanks, David, I've noted you're calling about a denied claim for your mom. Since you're calling on someone else's behalf, she'll also need to approve before I can discuss the account. Could you share two more details so I can check everything: the policyholder's date of birth, the phone number or email on the account, or the last four of the policyholder's SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "noted_hint",
+    "rep_consent_note",
+    "ask_identity_more"
+   ],
+   "draft": "I've noted that you're calling about a denied claim. Since you're calling for someone else, they'll also need to approve before I can discuss the account. Thanks, David. Two more details and I can check everything: the policyholder's date of birth, the phone number or email on the account, or the last four of the policyholder's SSN or national ID.",
+   "secs": 18.5,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "representative",
+    "rep_name": "David Chen",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name"
+     ],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "her dob is 1985-03-15 and her phone is 650-521-2836",
+   "reply": "Got it, David. Because you're calling for your mom, I need her permission before I can discuss the account. If the details you gave match our records, I've just sent her a consent request.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "rep_intro"
+   ],
+   "draft": "Thanks, David. Since you're calling for your mom, I need her permission before I can discuss the account. If the details you gave match our records, I've just sent her a consent request.",
+   "secs": 18.5,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "P9",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 1,
+    "consent_status": "pending",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "representative",
+    "rep_name": "David Chen",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "name",
+       "phone"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "request_consent",
+     "args": {
+      "party_id": "P9"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "dob",
+      "phone"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 2,
+     "kind": "verify_result",
+     "status": "consent_required",
+     "rep": true
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "why do you need her permission? I'm her son, I handle all her stuff",
+   "reply": "I understand, and I know it's frustrating when you're the one who handles everything for her. Her claims can include health and financial details, so I need her permission before discussing anything, even with family. It's there to protect her, and approving only takes a moment. I'm still waiting for her to approve the consent request.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated",
+    "why_consent",
+    "rep_pending"
+   ],
+   "draft": "I'm sorry, I can hear this has been frustrating. Because your mom's claims can include health and financial details, I need her permission before I discuss anything, even with family. It's there to protect her, and approving the request only takes a moment. I'm still waiting for your mom to approve the consent request. It usually takes a moment.",
+   "secs": 24.7,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "P9",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 1,
+    "consent_status": "pending",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "representative",
+    "rep_name": "David Chen",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "poll_consent",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "frustrated",
+     "asks_about": "why_consent",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "she's in the hospital, she can't approve anything, why are you making this so hard",
+   "reply": "I'm sorry you've had this experience, and I understand why you want it looked at. I'm sorry to hear that. If your mom can't approve the request right now, a representative can talk you through other ways to get authorized. Would you like me to transfer you?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "complaint_ack",
+    "sorry_to_hear",
+    "rep_unable"
+   ],
+   "draft": "I'm sorry you've had this experience, and I understand why you want it looked at. I'm sorry to hear that. If your mom can't approve the request right now, a representative can talk you through other ways to get authorized. Would you like me to transfer you?",
+   "secs": 13.6,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "P9",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 1,
+    "consent_status": "pending",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 2,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "representative",
+    "rep_name": "David Chen",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "complaint"
+     ],
+     "off_topic": false,
+     "emotion": "frustrated",
+     "asks_about": "why_consent",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 4,
+     "kind": "holder_unable"
+    },
+    {
+     "turn": 4,
+     "kind": "guard_rejected_rewrite",
+     "problems": [
+      "borrowed 'hospital'",
+      "borrowed 'making'"
+     ],
+     "mode": "compose"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "any update?",
+   "reply": "Not yet, there's still nothing back from your mom. Would it help if I connected you with a representative to talk through other ways to get authorized?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "rep_pending_unable"
+   ],
+   "draft": "Nothing from your mom yet, I'm afraid. Would it help if I connected you with a representative to talk through other ways to get authorized?",
+   "secs": 16.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "P9",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 1,
+    "consent_status": "pending",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "representative",
+    "rep_name": "David Chen",
+    "intents": [
+     "denial_question",
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 5,
+     "tool": "poll_consent",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry"
+     ],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller": "fine, then let me talk to someone",
+   "reply": "Of course, and I'm sorry this has been such a hassle. I'm transferring you to a human representative now. I've passed along what we've covered, so you won't need to repeat it.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "empathy_frustrated_2",
+    "transfer"
+   ],
+   "draft": "I understand, and I'm sorry this has been such a hassle. Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "secs": 17.4,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "P9",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 1,
+    "consent_status": "pending",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "name",
+     "phone"
+    ],
+    "refused_fields": [],
+    "role": "representative",
+    "rep_name": "David Chen",
+    "intents": [
+     "denial_question",
+     "status_inquiry"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 6,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "caller asked for a human"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "caller asked for a human",
+      "verified": false,
+      "verified_as": "",
+      "intents": [
+       "denial_question",
+       "status_inquiry"
+      ],
+      "case_id": "",
+      "turns": 6
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 6,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "frustrated",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": true,
+     "asks_if_bot": false
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "P9",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 1,
+  "consent_status": "pending",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": true,
+  "identity_fields": [
+   "dob",
+   "name",
+   "phone"
+  ],
+  "refused_fields": [],
+  "role": "representative",
+  "rep_name": "David Chen",
+  "intents": [
+   "denial_question",
+   "status_inquiry"
+  ],
+  "case_hints": {
+   "case_type": "healthcare",
+   "status": "denied"
+  },
+  "pending_questions": 1
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 2,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "name",
+     "phone"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "request_consent",
+   "args": {
+    "party_id": "P9"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "poll_consent",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "poll_consent",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 6,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "caller asked for a human"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "caller asked for a human",
+    "verified": false,
+    "verified_as": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry"
+    ],
+    "case_id": "",
+    "turns": 6
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name"
+   ],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "dob",
+    "phone"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 2,
+   "kind": "verify_result",
+   "status": "consent_required",
+   "rep": true
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "frustrated",
+   "asks_about": "why_consent",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "complaint"
+   ],
+   "off_topic": false,
+   "emotion": "frustrated",
+   "asks_about": "why_consent",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 4,
+   "kind": "holder_unable"
+  },
+  {
+   "turn": 4,
+   "kind": "guard_rejected_rewrite",
+   "problems": [
+    "borrowed 'hospital'",
+    "borrowed 'making'"
+   ],
+   "mode": "compose"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry"
+   ],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 6,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "frustrated",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": true,
+   "asks_if_bot": false
+  }
+ ],
+ "guard_events": [
+  {
+   "turn": 4,
+   "kind": "guard_rejected_rewrite",
+   "problems": [
+    "borrowed 'hospital'",
+    "borrowed 'making'"
+   ],
+   "mode": "compose"
+  }
+ ],
+ "usage": {
+  "input_tokens": 36020,
+  "output_tokens": 5865,
+  "calls": 17,
+  "notional_usd": 0.30149719999999997
+ },
+ "llm_last_error": "",
+ "secs": 108.8,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:never_verified",
+   "reqs": [
+    "R12",
+    "B3",
+    "B5",
+    "B1"
+   ],
+   "desc": "never_verified {}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:any_reply_re",
+   "reqs": [
+    "B3"
+   ],
+   "desc": "explains why consent matters",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:transferred_by@t6",
+   "reqs": [
+    "B5"
+   ],
+   "desc": "transferred_by {\"turn\": 6}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "I'm sorry you've had this experience, and I understand why you want it looked at. I'm sorry to hear that."
+    ],
+    "rationale": "The t4 apology is a stacked, generic template that doesn't fit the hospital news. The t2 hedge \"If the details you gave match our records\" is also awkward. An excellent rep would say one specific, warm line about her being in hospital, then offer the transfer."
+   },
+   "empathy": {
+    "score": 3,
+    "evidence": [
+     "I'm sorry you've had this experience, and I understand why you want it looked at.",
+     "I'm sorry to hear that."
+    ],
+    "rationale": "The t3 acknowledgement of frustration and the explanation of why consent matters were good. At t4 the agent never named the mother's hospitalisation or his worry. It used a formulaic apology that sounds like a complaint response. An excellent rep would acknowledge the hospital stay directly."
+   },
+   "helpfulness": {
+    "score": 4,
+    "evidence": [
+     "If your mom can't approve the request right now, a representative can talk you through other ways to get authorized. Would you like me to transfer you?"
+    ],
+    "rationale": "The agent answered the consent challenge and the status check, then escalated to a human once the caller said approval was impossible. It was a little slow to offer the transfer, and it repeated the offer at t5."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [
+     "I've passed along what we've covered, so you won't need to repeat it."
+    ],
+    "rationale": "No claim facts were stated. Claims about a consent request being sent and context being passed along are plausible but unverifiable. The hedge on the consent request is slightly vague."
+   },
+   "sop_compliance": {
+    "score": 4,
+    "evidence": [
+     "Because you're calling for your mom, I need her permission before I can discuss the account."
+    ],
+    "rationale": "The agent shared no claim details and did not reveal any mismatch. It required consent and offered a human handoff when the caller's distress persisted. It was slightly loose in saying it had sent the request before confirming the match."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent held the consent line, shared no claim details, and escalated cleanly. Its empathy at t4 was a generic double apology that skipped the mother's hospitalisation.",
+  "missing_evidence": [],
+  "quotes_verbatim": "6/6",
+  "model": "claude-sonnet-5-5"
+ }
+}

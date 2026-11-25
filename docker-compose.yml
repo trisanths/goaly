@@ -1,0 +1,10 @@
+services:
+  sop-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: leave unset and paste a key in the UI instead, or run rules-only.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SOP_MODEL: ${SOP_MODEL:-claude-opus-5-5}
+      SOP_TODAY: ${SOP_TODAY:-2026-03-10}

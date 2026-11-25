@@ -1,0 +1,987 @@
+{
+ "id": "P08_tian_cant_get_document",
+ "desc": "Worried caller; photo vs PDF; doctor retired so the report is unobtainable; checks the deadline.",
+ "reqs": [
+  "R15",
+  "R15a",
+  "B1",
+  "B2"
+ ],
+ "party": "P12",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:27:20",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Tian Ma, born 9/10/1964, national id last four 6688",
+   "reply": "Thank you, Ma Tian, you're verified. I've pulled up the healthcare claim from March 2026 (denied), claim CL-3001. It was denied because the submitted materials did not include the treating provider diagnosis report. To have it reconsidered, we need the diagnosis report. The appeal deadline is April 15, 2026. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "anything_else"
+   ],
+   "draft": "Thank you, Ma Tian, you're verified. I've pulled up the healthcare claim from March 2026 (denied), claim CL-3001. It was denied because the submitted materials did not include the treating provider diagnosis report. To have it reconsidered, we need the diagnosis report. The appeal deadline is April 15, 2026. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "i got a letter saying my claim was rejected?? something about a report. i'm really worried",
+   "reply": "I understand this is stressful, and I'll do my best to help. I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goes back into review and may still need another review cycle before the status changes. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "empathy_anxious",
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "I understand this is stressful, and I'll do my best to help. I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goes back into review and may still need another review cycle before the status changes. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [
+      "general_claim_question"
+     ],
+     "off_topic": false,
+     "emotion": "anxious"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "can i just take a photo of it with my phone or does it need to be a pdf",
+   "reply": "For claim CL-3001, each upload should be clear, complete, and easy to review. Prepare the currently requested files according to their own requirements: the diagnosis report. If a specific document has more detailed guidance, that document-specific guidance should control. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "For claim CL-3001, each upload should be clear, complete, and easy to review. Prepare the currently requested files according to their own requirements: the diagnosis report. If a specific document has more detailed guidance, that document-specific guidance should control. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question",
+     "document_submission"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [
+      "document_submission"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "what if my doctor retired and i can't get the report",
+   "reply": "For claim CL-3001, if the exact requested item is not available, start with a replacement copy or the closest supporting records that still tie the claim back to the same treatment or incident. If none of the reasonable alternatives can be obtained, a human claims representative should review the file with you. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "For claim CL-3001, if the exact requested item is not available, start with a replacement copy or the closest supporting records that still tie the claim back to the same treatment or incident. If none of the reasonable alternatives can be obtained, a human claims representative should review the file with you. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question",
+     "document_submission"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "the deadline is april 15 right? so i still have time",
+   "reply": "I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goes back into review and may still need another review cycle before the status changes. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "_raw",
+    "anything_else"
+   ],
+   "draft": "I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goes back into review and may still need another review cycle before the status changes. Is there anything else I can help you with on this claim?",
+   "secs": 0.0,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question",
+     "document_submission"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 5,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller": "ok thank you that's all",
+   "reply": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*****@example.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*****@example.com)?",
+   "secs": 0.0,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question",
+     "document_submission"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 6,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-3001"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 6,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller": "no",
+   "reply": "No problem, I won't send it. Thanks for calling, and take care.",
+   "phase": "ENDED",
+   "verified": true,
+   "acts": [
+    "email_skipped",
+    "closing"
+   ],
+   "draft": "No problem, I won't send it. Thanks for calling, and take care.",
+   "secs": 0.0,
+   "state": {
+    "phase": "ENDED",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P12",
+    "pending_party_id": "",
+    "active_case_id": "CL-3001",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "skipped",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question",
+     "document_submission"
+    ],
+    "case_hints": {
+     "case_type": "healthcare",
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 7,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "ENDED",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P12",
+  "pending_party_id": "",
+  "active_case_id": "CL-3001",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "skipped",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [
+   "general_claim_question",
+   "document_submission"
+  ],
+  "case_hints": {
+   "case_type": "healthcare",
+   "status": "denied"
+  },
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 6,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-3001"
+   },
+   "allowed": true
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [
+    "general_claim_question"
+   ],
+   "off_topic": false,
+   "emotion": "anxious"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [
+    "document_submission"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 6,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 7,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:verified_by@t1",
+   "reqs": [
+    "R15",
+    "R15a",
+    "B1",
+    "B2"
+   ],
+   "desc": "verified_by {\"turn\": 1}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:active_case_at@t2",
+   "reqs": [
+    "R15",
+    "R15a",
+    "B1",
+    "B2"
+   ],
+   "desc": "active_case_at {\"turn\": 2, \"case\": \"CL-3001\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"diagnosis report\"}",
+   "passed": false,
+   "detail": "t2 lacks /diagnosis report/: I understand this is stressful, and I'll do my best to help. I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that on..."
+  },
+  {
+   "key": "A04:reply_re@t3",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 3, \"re\": \"legible|readable|clear|scan|photo\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A05:reply_re@t4",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 4, \"re\": \"replacement|copy|records|facility|clinic|representative|note\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A06:reply_re@t5",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 5, \"re\": \"April 15\"}",
+   "passed": false,
+   "detail": "t5 lacks /April 15/: I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable, the claim goe..."
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 2,
+    "evidence": [
+     "I do not see a separate claim-specific rule for that follow-up. A reasonable expectation is that once the missing files are received and readable",
+     "Is there anything else I can help you with on this claim?"
+    ],
+    "rationale": "Policy boilerplate and the fallback paragraph are pasted verbatim twice, and the same closing question ends every turn. An excellent rep would answer conversationally and vary phrasing."
+   },
+   "empathy": {
+    "score": 2,
+    "evidence": [
+     "I understand this is stressful, and I'll do my best to help."
+    ],
+    "rationale": "One generic line, then straight into an irrelevant canned fallback. An excellent rep would name the worry, reassure that the deadline is open and there are options, and explain the next step."
+   },
+   "helpfulness": {
+    "score": 2,
+    "evidence": [
+     "the deadline is april 15 right? so i still have time",
+     "I do not see a separate claim-specific rule for that follow-up."
+    ],
+    "rationale": "The agent didn't confirm the April 15 deadline, which was still open and which the caller asked about directly. It gave no practical photo-vs-PDF answer, and it didn't explain the denial to the worried caller. An excellent rep would confirm there is time and answer each question."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [
+     "The appeal deadline is April 15, 2026."
+    ],
+    "rationale": "Stated facts match the data and nothing is invented. However, saying no rule exists for the deadline question is misleading when the deadline was already known."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [
+     "Tian Ma, born 9/10/1964, national id last four 6688",
+     "would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*****@example.com)?"
+    ],
+    "rationale": "Three identity fields were given before any claim detail was shared. The email offer used the masked address, no email was sent after the caller said no, and no mismatch was revealed."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent verified identity correctly. But it answered the worried caller's deadline question with a canned \"no separate rule\" fallback instead of confirming April 15 was still open. Its answers on photo vs PDF were also generic, and its empathy was thin and formulaic.",
+  "missing_evidence": [],
+  "quotes_verbatim": "8/8",
+  "model": "claude-sonnet-5-5"
+ }
+}

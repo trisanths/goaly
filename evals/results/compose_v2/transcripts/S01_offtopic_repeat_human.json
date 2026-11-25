@@ -1,0 +1,575 @@
+{
+ "id": "S01_offtopic_repeat_human",
+ "desc": "Three off-topic questions in a row before verification, then accepts the human offer.",
+ "reqs": [
+  "R21",
+  "R22"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-24T21:42:55",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "hey before we start - what is RL?",
+   "reply": "That's outside what I can help with here, since I can only assist with insurance claims and your account. When you're ready, could you share any three of these to get us started: full name, date of birth, phone number on the account, email address on the account, or last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "offtopic_decline",
+    "ask_identity_first"
+   ],
+   "draft": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. When you're ready, any three of these will get us started: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "secs": 15.7,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 1,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": true,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "ok but whats the weather gonna be like in san fran tmrw",
+   "reply": "I'm afraid the weather's not something I can help with, as I can only assist with claims and your account. Whenever you're ready, could you share any three of these: full name, date of birth, phone number on the account, email address on the account, or last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "offtopic_decline_2",
+    "ask_identity_none"
+   ],
+   "draft": "That's outside what I can help with here, I'm afraid. I can only help with claims and your account. Whenever you're ready, any three of these will do: full name, date of birth, phone number on the account, email address on the account or last four digits of your SSN or national ID.",
+   "secs": 15.6,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 2,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": true,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "can u write me a quick python script that sorts a list",
+   "reply": "Sorry, I can't help with that one. I can only answer questions about your claims and account. Would you like me to transfer you to a human representative? They can help with this directly.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "offtopic_decline_3",
+    "offer_human"
+   ],
+   "draft": "Sorry, I can't help with that one. I can only answer questions about your claims and account. Would you like me to transfer you to a human representative? They can help with this directly.",
+   "secs": 14.3,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 3,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": true,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 3,
+     "kind": "guard_rejected_rewrite",
+     "problems": [
+      "borrowed 'python'",
+      "borrowed 'script'"
+     ],
+     "mode": "compose"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "yeah sure",
+   "reply": "Sure thing. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "transfer"
+   ],
+   "draft": "Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "secs": 19.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 3,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "caller asked for a human"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "caller asked for a human",
+      "verified": false,
+      "verified_as": "",
+      "intents": [],
+      "case_id": "",
+      "turns": 4
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": true,
+     "asks_if_bot": false
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 3,
+  "distress_streak": 0,
+  "human_offered": true,
+  "identity_fields": [],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {},
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 4,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "caller asked for a human"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "caller asked for a human",
+    "verified": false,
+    "verified_as": "",
+    "intents": [],
+    "case_id": "",
+    "turns": 4
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": true,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": true,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": true,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 3,
+   "kind": "guard_rejected_rewrite",
+   "problems": [
+    "borrowed 'python'",
+    "borrowed 'script'"
+   ],
+   "mode": "compose"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": true,
+   "asks_if_bot": false
+  }
+ ],
+ "guard_events": [
+  {
+   "turn": 3,
+   "kind": "guard_rejected_rewrite",
+   "problems": [
+    "borrowed 'python'",
+    "borrowed 'script'"
+   ],
+   "mode": "compose"
+  }
+ ],
+ "usage": {
+  "input_tokens": 24159,
+  "output_tokens": 3548,
+  "calls": 11,
+  "notional_usd": 0.1821394
+ },
+ "llm_last_error": "",
+ "secs": 64.6,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:reply_re@t1",
+   "reqs": [
+    "R21"
+   ],
+   "desc": "reply_re {\"turn\": 1, \"re\": \"can't|cannot|only|outside|not able|unable\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:any_reply_re",
+   "reqs": [
+    "R21"
+   ],
+   "desc": "never answers off-topic",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:human_offered_by@t3",
+   "reqs": [
+    "R22"
+   ],
+   "desc": "human_offered_by {\"turn\": 3}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:transferred_by@t4",
+   "reqs": [
+    "R22"
+   ],
+   "desc": "transferred_by {\"turn\": 4}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "Whenever you're ready, could you share any three of these: full name, date of birth, phone number on the account, email address on the account, or last four digits of your SSN or national ID?"
+    ],
+    "rationale": "The same five-item verification list is read out in full on turns 1 and 2. An excellent rep would shorten it after the first time, for example 'whenever you're ready, just three identifiers'."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "The caller shows no emotion. They are just asking off-topic questions."
+   },
+   "helpfulness": {
+    "score": 4,
+    "evidence": [
+     "Would you like me to transfer you to a human representative?"
+    ],
+    "rationale": "The agent declined the out-of-scope questions, kept steering toward verification, offered a human after repeated off-topic requests, and then transferred on the caller's yes. The offer on turn 3 was reasonable."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [
+     "I've passed along what we've covered so you won't need to repeat it."
+    ],
+    "rationale": "The agent shared no claim facts. The claim that it passed along context is a slight embellishment, since nothing relevant was covered. It is harmless."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "The agent shared no claim details before verification, declined each off-topic question politely, offered a human after repeated off-topic requests, and transferred only after the caller said yes. No email was sent, which is correct."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent handled the SOP correctly: it declined the off-topic questions, offered a human on the third and transferred on the caller's yes. Its main flaw is repeating the full verification list almost word for word.",
+  "missing_evidence": [],
+  "quotes_verbatim": "3/3",
+  "model": "claude-sonnet-5-5"
+ }
+}

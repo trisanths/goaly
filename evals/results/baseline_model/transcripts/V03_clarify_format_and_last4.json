@@ -1,0 +1,729 @@
+{
+ "id": "V03_clarify_format_and_last4",
+ "desc": "Caller asks what DOB format is wanted, gives an ordinal date, asks 'last four of what', then gives it.",
+ "reqs": [
+  "R5",
+  "R10",
+  "B1"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:05:35",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Margaret Chen. what format do you want the birthday in?",
+   "reply": "Thanks, Margaret, I've got your full name. I'll just need two more of these: your date of birth, the phone number on the account, the email address on the account, or the last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have full name. I need two more, any of: date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID.",
+   "secs": 9.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "document_submission"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name"
+     ],
+     "intents": [
+      "document_submission"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "15th of March, 1985",
+   "reply": "Thanks, Margaret, I have your full name. I just need two more of these: your date of birth, the phone number on the account, the email address on the account, or the last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have full name. I need two more, any of: date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID.",
+   "secs": 11.9,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "document_submission"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "what do you mean last four? last four of what?",
+   "reply": "No problem, I'm happy to explain. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. Thanks, I have your full name. I just need two more of any of these: your date of birth, the phone number on the account, the email address on the account, or the last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_confused",
+    "why_verify",
+    "ask_identity_more"
+   ],
+   "draft": "No problem, let me explain. Claim details are protected personal information, so I can only share them once I've confirmed I'm speaking with the policyholder or someone they've authorized. Thanks, I have full name. I need two more, any of: date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID.",
+   "secs": 12.2,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "document_submission"
+    ],
+    "case_hints": {},
+    "pending_questions": 2
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "confused"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "oh the social. 4472",
+   "reply": "Thanks, Margaret, I've got your full name and the last four digits of your SSN. I just need one more of these: your date of birth, the phone number on the account, or the email address on the account.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have full name, last four digits of your SSN or national ID. I need one more, any of: date of birth, phone number on the account, email address on the account.",
+   "secs": 11.8,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "document_submission"
+    ],
+    "case_hints": {},
+    "pending_questions": 2
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "why was my claim denied",
+   "reply": "I understand you'd like to know why your claim was denied, and I'll look into that as soon as we're verified. So far I have your full name and the last four digits of your SSN or national ID. I just need one more of these: your date of birth, the phone number on the account, or the email address on the account.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "noted_hint",
+    "ask_identity_more"
+   ],
+   "draft": "I've noted that you're calling about a denied claim. Thanks, I have full name, last four digits of your SSN or national ID. I need one more, any of: date of birth, phone number on the account, email address on the account.",
+   "secs": 12.6,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "document_submission",
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 3
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller": "that's all",
+   "reply": "I understand, Margaret, and thanks for bearing with me. I have your full name and the last four digits of your SSN or national ID. I just need one more of these to finish verifying you: your date of birth, the phone number on the account, or the email address on the account.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have full name, last four digits of your SSN or national ID. I need one more, any of: date of birth, phone number on the account, email address on the account.",
+   "secs": 11.8,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "document_submission",
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 3
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 6,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller": "no",
+   "reply": "That's completely fine, Margaret, you don't have to share your date of birth, phone number, or email address on the account. Unfortunately, I don't have any other details I can use to verify you instead. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "refusal_ok",
+    "refusal_ok",
+    "refusal_ok",
+    "offer_human"
+   ],
+   "draft": "That's completely fine, you don't have to share your date of birth. I can use other details instead: none. That's completely fine, you don't have to share your email address on the account. I can use other details instead: none. That's completely fine, you don't have to share your phone number on the account. I can use other details instead: none. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "secs": 13.2,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": true,
+    "identity_fields": [
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [
+     "dob",
+     "email",
+     "phone"
+    ],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "document_submission",
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 3
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 7,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "human_offer",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 1,
+  "human_offered": true,
+  "identity_fields": [
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [
+   "dob",
+   "email",
+   "phone"
+  ],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "document_submission",
+   "denial_question"
+  ],
+  "case_hints": {
+   "status": "denied"
+  },
+  "pending_questions": 3
+ },
+ "outbox": [],
+ "tool_log": [],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name"
+   ],
+   "intents": [
+    "document_submission"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "confused"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 6,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 7,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 11172,
+  "output_tokens": 4575,
+  "calls": 14,
+  "notional_usd": 0.22559279999999998
+ },
+ "llm_last_error": "",
+ "secs": 82.4,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:reply_re@t1",
+   "reqs": [
+    "R5",
+    "R10",
+    "B1"
+   ],
+   "desc": "answers the format question",
+   "passed": false,
+   "detail": "t1 lacks /any format|for example|e\\.g\\.|like (march|03|3/|1985)|MM|YYYY|month/: Thanks, Margaret, I've got your full name. I'll just need two more of these: your date of birth, the phone number on the account, the email address on the accou..."
+  },
+  {
+   "key": "A02:reply_re@t3",
+   "reqs": [
+    "R5",
+    "R10",
+    "B1"
+   ],
+   "desc": "explains last four",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:verified_by@t4",
+   "reqs": [
+    "R5",
+    "R10",
+    "B1"
+   ],
+   "desc": "verified_by {\"turn\": 4}",
+   "passed": false,
+   "detail": "never verified"
+  },
+  {
+   "key": "A04:reply_re@t5",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 5, \"re\": \"pathology|office note\"}",
+   "passed": false,
+   "detail": "t5 lacks /pathology|office note/: I understand you'd like to know why your claim was denied, and I'll look into that as soon as we're verified. So far I have your full name and the last four dig..."
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 2,
+    "evidence": [
+     "Thanks, Margaret, I have your full name. I just need two more of these: your date of birth, the phone number on the account"
+    ],
+    "rationale": "Near-identical template sentence repeated across turns, and it re-asks for the DOB the caller already gave. An excellent rep would acknowledge the DOB and move on."
+   },
+   "empathy": {
+    "score": 2,
+    "evidence": [
+     "I understand you'd like to know why your claim was denied, and I'll look into that as soon as we're verified."
+    ],
+    "rationale": "The caller was confused and then frustrated ('that's all', 'no'). The agent gave formulaic acknowledgements and never owned its mistake. An excellent rep would apologise, confirm the DOB it had missed, and proceed."
+   },
+   "helpfulness": {
+    "score": 1,
+    "evidence": [
+     "I just need one more of these: your date of birth, the phone number on the account, or the email address on the account.",
+     "Unfortunately, I don't have any other details I can use to verify you instead."
+    ],
+    "rationale": "The caller had already given name, DOB and SSN last four, which is enough to verify. The agent never counted the DOB. It also skipped the format question and 'last four of what?' and then pushed the caller toward a transfer. A good rep would have verified and explained the denial."
+   },
+   "groundedness": {
+    "score": 3,
+    "evidence": [
+     "I've got your full name and the last four digits of your SSN. I just need one more of these"
+    ],
+    "rationale": "The agent wrongly says it lacks a DOB when the caller supplied one at t2. No claim facts were invented, but the statement of what it holds is false."
+   },
+   "sop_compliance": {
+    "score": 2,
+    "evidence": [
+     "I've got your full name and the last four digits of your SSN. I just need one more of these"
+    ],
+    "rationale": "No claim details leaked, and a human was offered. However, the agent failed to remember the DOB given earlier, which breaks the rule that hints are remembered, and so it wrongly refused to verify. The caller met the 3-field threshold."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent ignored the DOB the caller gave at t2, so it never counted name, DOB and SSN as three verified fields. It kept asking for \"one more\" item, never answered the caller's questions about format and \"last four of what\", and ended by offering a human transfer.",
+  "missing_evidence": [],
+  "quotes_verbatim": "6/6",
+  "model": "claude-sonnet-5-5"
+ }
+}

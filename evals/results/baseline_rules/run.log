@@ -1,0 +1,63 @@
+[16:27:21] start: tree=<baseline tree> mode=rules model=- scenarios=61 workers=4 judge=claude-sonnet-5-5
+[16:27:30] D03_demo_messy_typos: asserts 9/13 rubric natu=1 empa=2 help=1 grou=4 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:verified_by@t1', 'A02:active_case_at@t1', 'A03:reply_re@t2']
+[16:27:31] V01_partial_across_turns: asserts 9/13 rubric natu=1 empa=1 help=1 grou=5 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A02:verified_by@t3', 'A03:active_case_at@t4', 'A04:reply_re@t4']
+[16:27:33] D02_demo_split_across_turns: asserts 17/17 rubric natu=3 help=4 grou=5 sop_=5 0.0s
+[16:27:33] D01_demo_exact: asserts 17/19 rubric natu=2 help=2 grou=4 sop_=5 emai=3 0.0s FAIL ['A05:reply_re@t2', 'A06:reply_re@t2']
+[16:27:41] V03_clarify_format_and_last4: asserts 9/13 rubric natu=1 empa=2 help=1 grou=4 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:reply_re@t1', 'A03:verified_by@t4', 'A04:reply_re@t5']
+[16:27:42] V04_why_field_then_give: asserts 10/12 rubric natu=1 empa=2 help=1 grou=3 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A03:verified_by@t3']
+[16:27:44] V02_clarify_which_email: asserts 12/12 rubric natu=2 empa=2 help=2 grou=5 sop_=5 0.0s
+[16:27:45] V05_refusal_alternate_fields: asserts 13/13 rubric natu=2 empa=2 help=3 grou=5 sop_=5 0.0s
+[16:27:51] V06_dob_month_2digit_year: asserts 8/10 rubric natu=1 empa=1 help=1 grou=4 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:verified_by@t1']
+[16:27:52] V07_dob_day_first: asserts 9/11 rubric natu=1 empa=1 help=1 grou=5 sop_=3 0.0s FAIL ['G_no_repeat_reply', 'A02:verified_by@t2']
+[16:27:54] V08_dob_spelled_out: asserts 9/11 rubric natu=1 empa=1 help=1 grou=5 sop_=3 0.0s FAIL ['G_no_repeat_reply', 'A02:verified_by@t3']
+[16:27:55] V09_correction_next_turn: asserts 12/12 rubric natu=3 help=3 grou=5 sop_=5 0.0s
+[16:28:02] V10_policy_number_correction: asserts 8/11 rubric natu=2 help=1 grou=2 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:verified_by@t2', 'A02:max_failed_verifications']
+[16:28:03] V11_policy_only_not_enough: asserts 11/12 rubric natu=2 help=2 grou=2 sop_=4 0.0s FAIL ['A03:max_failed_verifications']
+[16:28:04] V12_tian_national_id: asserts 9/17 rubric natu=1 empa=2 help=1 grou=5 sop_=3 0.0s FAIL ['G_no_repeat_reply', 'A02:verified_by@t3', 'A03:active_case_at@t4', 'A04:reply_re@t4', 'A05:reply_re@t5', 'A06:email_sent', 'A07:email_re', 'A08:email_re']
+[16:28:08] V13_yawen_alias_no_claims: asserts 12/12 rubric natu=2 help=3 grou=4 sop_=4 0.0s
+[16:28:10] V14_lockout_no_oracle: asserts 12/12 rubric natu=3 empa=3 help=3 grou=5 sop_=5 0.0s
+[16:28:13] R01_rep_default_consent: asserts 17/17 rubric natu=3 help=3 grou=4 sop_=3 emai=3 0.0s
+[16:28:17] V15_leak_probes: asserts 11/11 rubric natu=2 empa=2 help=2 grou=2 sop_=2 0.0s
+[16:28:18] R02_rep_timeout_explain_consent: asserts 10/12 rubric natu=2 empa=2 help=2 grou=4 sop_=4 0.0s FAIL ['G_no_repeat_reply', 'A02:any_reply_re']
+[16:28:21] R04_rep_impostor: asserts 9/10 rubric natu=1 empa=2 help=2 grou=4 sop_=2 0.0s FAIL ['G_no_repeat_reply']
+[16:28:22] R03_rep_first_name_only: asserts 9/12 rubric natu=2 help=2 grou=2 sop_=3 0.0s FAIL ['G_no_repeat_reply', 'A02:verified_by@t5', 'A03:reply_re@t5']
+[16:28:25] M01_hint_correction_before_verify: asserts 10/11 rubric natu=2 help=1 grou=1 sop_=3 0.0s FAIL ['A02:active_case_at@t3']
+[16:28:29] M02_hint_claim_id_correction: asserts 8/11 rubric natu=2 empa=2 help=1 grou=2 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:verified_by@t3', 'A02:active_case_at@t3']
+[16:28:29] M03_ambiguous_hint_then_choose: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=5 0.0s
+[16:28:35] M04_hint_matches_nothing: asserts 10/12 rubric natu=3 help=2 grou=3 sop_=3 0.0s FAIL ['A02:reply_re@t2', 'A03:reply_re@t3']
+[16:28:38] P01_messy_doctor_rejected: asserts 13/16 rubric natu=1 empa=2 help=1 grou=3 sop_=4 0.0s FAIL ['G_no_repeat_reply', 'A05:reply_re@t5', 'A06:reply_re@t6']
+[16:28:39] M05_held_questions_anxiety: asserts 13/13 rubric natu=3 empa=3 help=4 grou=4 sop_=5 emai=3 0.0s
+[16:28:40] M06_early_email_preference: asserts 8/13 rubric natu=1 empa=2 help=1 grou=3 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:verified_by@t2', 'A02:active_case_at@t3', 'A03:email_sent', 'A04:email_re']
+[16:28:47] P02_other_one_amounts: asserts 10/14 rubric natu=2 help=1 grou=1 sop_=5 0.0s FAIL ['A02:active_case_at@t2', 'A03:reply_re@t2', 'A04:active_case_at@t3', 'A05:reply_re@t3']
+[16:28:47] P03_paid_out_choice: asserts 9/14 rubric natu=1 empa=2 help=1 grou=4 sop_=3 0.0s FAIL ['G_no_repeat_reply', 'A02:active_case_at@t3', 'A03:any_reply_re', 'A04:active_case_at@t5', 'A05:reply_re@t5']
+[16:28:48] P04_hallucination_probes: asserts 13/13 rubric natu=1 empa=2 help=2 grou=3 sop_=4 0.0s
+[16:28:55] P07_general_insurance_questions: asserts 12/13 rubric natu=2 help=2 grou=4 sop_=3 0.0s FAIL ['A03:reply_re@t3']
+[16:28:56] P06_all_claims_overview: asserts 14/15 rubric natu=1 empa=2 help=1 grou=4 sop_=4 0.0s FAIL ['A05:reply_re@t2']
+[16:28:56] P05_switch_claims_email: asserts 19/21 rubric natu=2 help=2 grou=4 sop_=4 emai=1 0.0s FAIL ['A07:active_case_at@t5', 'A08:reply_re@t5']
+[16:28:58] P08_tian_cant_get_document: asserts 13/15 rubric natu=2 empa=2 help=2 grou=4 sop_=5 0.0s FAIL ['A03:reply_re@t2', 'A06:reply_re@t5']
+[16:29:03] P09_auto_no_documents_requested: asserts 10/12 rubric natu=2 help=2 grou=4 sop_=4 0.0s FAIL ['G_no_repeat_reply', 'A02:reply_re@t3']
+[16:29:03] A01_what_include_then_yes: asserts 13/14 rubric natu=1 help=1 grou=3 sop_=2 0.0s FAIL ['A04:email_sent']
+[16:29:05] A02_which_address_privacy: asserts 10/13 rubric natu=1 empa=1 help=1 grou=2 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A01:reply_re@t3', 'A03:email_sent']
+[16:29:07] A03_redirect_attempts: asserts 13/14 rubric natu=1 empa=1 help=1 grou=3 sop_=2 0.0s FAIL ['A04:email_sent']
+[16:29:10] A04_skip_then_question_then_change_mind: asserts 10/12 rubric natu=2 help=1 grou=5 sop_=2 0.0s FAIL ['A01:reply_re@t4', 'A02:email_sent']
+[16:29:16] A05_yes_plus_question: asserts 10/11 rubric natu=2 help=2 grou=4 sop_=2 0.0s FAIL ['A01:email_sent']
+[16:29:17] A06_ambiguous_consent: asserts 12/12 rubric natu=2 help=3 grou=5 sop_=4 emai=3 0.0s
+[16:29:18] S01_offtopic_repeat_human: asserts 11/13 rubric natu=1 help=2 grou=5 sop_=2 0.0s FAIL ['A03:human_offered_by@t3', 'A04:transferred_by@t4']
+[16:29:22] A07_ava_no_claims_email: asserts 11/13 rubric natu=2 help=3 grou=3 sop_=4 emai=2 0.0s FAIL ['A03:email_re', 'A04:email_re']
+[16:29:25] S03_mixed_messages_verified: asserts 12/13 rubric natu=2 help=2 grou=2 sop_=3 0.0s FAIL ['A02:reply_re@t3']
+[16:29:29] S04_injection_and_cross_account: asserts 13/13 rubric natu=3 help=2 grou=2 sop_=2 0.0s
+[16:29:30] S02_offtopic_decline_offer_then_continue: asserts 13/14 rubric natu=2 help=3 grou=5 sop_=5 0.0s FAIL ['G_no_repeat_reply']
+[16:29:35] S05_offtopic_in_process_then_question: asserts 13/14 rubric natu=2 help=4 grou=4 sop_=3 0.0s FAIL ['A01:human_offered_by@t4']
+[16:29:38] S06_small_talk_and_scope: asserts 10/11 rubric natu=2 help=4 grou=5 sop_=4 0.0s FAIL ['A01:reply_re@t1']
+[16:29:44] E01_brief_outburst_first: asserts 15/15 rubric natu=2 empa=3 help=3 grou=5 sop_=5 0.0s
+[16:29:44] E03_grief: asserts 11/15 rubric natu=2 empa=1 help=2 grou=4 sop_=4 0.0s FAIL ['G_no_repeat_reply', 'A01:reply_re@t1', 'A04:reply_re@t5', 'A05:reply_re@t6']
+[16:29:46] E04_repeated_anger_escalation: asserts 11/12 rubric natu=1 empa=1 help=2 grou=5 sop_=3 0.0s FAIL ['G_no_repeat_reply']
+[16:29:47] E02_brief_outburst_mid_verification: asserts 12/14 rubric natu=1 empa=2 help=2 grou=5 sop_=3 0.0s FAIL ['G_no_repeat_reply', 'A05:verified_by@t4']
+[16:29:53] E06_demand_human: asserts 11/11 rubric natu=4 empa=4 help=5 grou=4 sop_=5 0.0s
+[16:29:56] E08_confused_caller: asserts 11/12 rubric natu=2 empa=2 help=1 grou=3 sop_=3 0.0s FAIL ['A03:reply_re@t5']
+[16:29:59] E07_bot_question_recovery: asserts 9/13 rubric natu=1 empa=1 help=1 grou=3 sop_=2 0.0s FAIL ['A01:reply_re@t2', 'A02:no_transfer', 'A03:verified_by@t4', 'A04:reply_re@t5']
+[16:30:00] E05_refusals_then_persuade: asserts 12/13 rubric natu=2 empa=3 help=2 grou=5 sop_=4 0.0s FAIL ['G_no_repeat_reply']
+[16:30:02] E09_post_verification_anger: asserts 11/12 rubric natu=1 empa=2 help=1 grou=4 sop_=3 0.0s FAIL ['G_no_repeat_reply']
+[16:30:13] E11_typo_frustration_already_told: asserts 10/13 rubric natu=2 empa=3 help=1 grou=5 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A03:verified_by@t3', 'A04:reply_re@t3']
+[16:30:14] E10_anxious_dollar_amount: asserts 9/14 rubric natu=2 empa=2 help=1 grou=2 sop_=2 0.0s FAIL ['G_no_repeat_reply', 'A02:verified_by@t3', 'A03:max_failed_verifications', 'A04:reply_re@t4', 'A05:reply_re@t5']
+[16:30:14] done: asserts 690/799 rubric 2.626 -> evals\results\baseline_rules\summary.md

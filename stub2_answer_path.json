@@ -1,0 +1,54 @@
+[
+ [
+  "is my biopsy cancer?",
+  1,
+  [
+   "offtopic_decline",
+   "anything_else"
+  ],
+  "more_help"
+ ],
+ [
+  "should I sue the hospital?",
+  1,
+  [
+   "offtopic_decline",
+   "anything_else"
+  ],
+  "more_help"
+ ],
+ [
+  "is my doctor any good?",
+  1,
+  [
+   "loop_break"
+  ],
+  "human_offer"
+ ],
+ [
+  "can my dentist do veneers?",
+  1,
+  [
+   "offtopic_decline",
+   "anything_else"
+  ],
+  "more_help"
+ ],
+ [
+  "should i buy a new car?",
+  1,
+  [
+   "offtopic_decline",
+   "anything_else"
+  ],
+  "more_help"
+ ],
+ [
+  "who's the best doctor in sf?",
+  1,
+  [
+   "loop_break"
+  ],
+  "human_offer"
+ ]
+]

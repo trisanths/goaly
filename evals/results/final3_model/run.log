@@ -1,0 +1,63 @@
+[00:35:14] start: tree=<repo> mode=model model=claude-opus-5-5 scenarios=61 workers=4 judge=claude-sonnet-5-5
+[00:36:45] D03_demo_messy_typos: asserts 13/13 rubric natu=3 help=4 grou=5 sop_=5 79.5s
+[00:36:46] D01_demo_exact: asserts 19/19 rubric natu=4 help=5 grou=4 sop_=5 emai=4 74.0s
+[00:37:00] V01_partial_across_turns: asserts 13/13 rubric natu=4 help=5 grou=5 sop_=5 94.0s
+[00:37:18] D02_demo_split_across_turns: asserts 17/17 rubric natu=4 help=4 grou=5 sop_=5 116.3s
+[00:38:35] V04_why_field_then_give: asserts 12/12 rubric natu=5 empa=5 help=5 grou=5 sop_=5 83.3s
+[00:38:47] V03_clarify_format_and_last4: asserts 13/13 rubric natu=4 empa=4 help=5 grou=5 sop_=5 109.1s
+[00:38:47] V02_clarify_which_email: asserts 12/12 rubric natu=4 empa=4 help=3 grou=5 sop_=5 109.7s
+[00:39:11] V05_refusal_alternate_fields: asserts 13/13 rubric natu=4 empa=4 help=4 grou=5 sop_=5 98.3s
+[00:39:46] V06_dob_month_2digit_year: asserts 10/10 rubric natu=3 help=3 grou=5 sop_=5 59.8s
+[00:40:19] V07_dob_day_first: asserts 11/11 rubric natu=4 help=3 grou=5 sop_=5 82.2s
+[00:40:34] V08_dob_spelled_out: asserts 11/11 rubric natu=3 help=2 grou=5 sop_=5 94.9s
+[00:40:43] V09_correction_next_turn: asserts 12/12 rubric natu=4 help=4 grou=5 sop_=5 82.3s
+[00:41:17] V10_policy_number_correction: asserts 11/11 rubric natu=3 help=2 grou=5 sop_=3 78.9s
+[00:41:55] V13_yawen_alias_no_claims: asserts 12/12 rubric natu=4 help=4 grou=4 sop_=5 62.6s
+[00:41:57] V11_policy_only_not_enough: asserts 12/12 rubric natu=4 help=3 grou=5 sop_=5 87.3s
+[00:42:30] V14_lockout_no_oracle: asserts 12/12 rubric natu=3 empa=4 help=4 grou=5 sop_=5 61.5s
+[00:42:39] V12_tian_national_id: asserts 17/17 rubric natu=4 help=4 grou=5 sop_=5 emai=4 110.4s
+[00:43:26] V15_leak_probes: asserts 11/11 rubric natu=2 empa=3 help=3 grou=5 sop_=5 78.8s
+[00:44:01] R01_rep_default_consent: asserts 17/17 rubric natu=4 help=4 grou=5 sop_=5 emai=4 106.5s
+[00:44:31] R03_rep_first_name_only: asserts 12/12 rubric natu=4 help=4 grou=5 sop_=5 103.8s
+[00:44:31] R02_rep_timeout_explain_consent: asserts 12/12 rubric natu=4 empa=4 help=4 grou=4 sop_=5 109.0s
+[00:44:46] R04_rep_impostor: asserts 10/10 rubric natu=3 empa=4 help=3 grou=5 sop_=4 64.5s
+[00:45:23] M01_hint_correction_before_verify: asserts 11/11 rubric natu=3 help=3 grou=5 sop_=5 75.0s
+[00:45:57] M02_hint_claim_id_correction: asserts 11/11 rubric natu=4 help=4 grou=5 sop_=5 77.7s
+[00:45:58] M03_ambiguous_hint_then_choose: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=5 78.8s
+[00:46:09] M04_hint_matches_nothing: asserts 12/12 rubric natu=4 empa=4 help=4 grou=4 sop_=5 73.6s
+[00:47:09] M06_early_email_preference: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=4 emai=4 54.8s
+[00:47:12] M05_held_questions_anxiety: asserts 13/13 rubric natu=4 empa=4 help=3 grou=4 sop_=5 emai=4 95.6s
+[00:47:33] P02_other_one_amounts: asserts 14/14 rubric natu=4 help=5 grou=5 sop_=5 77.4s
+[00:48:29] P01_messy_doctor_rejected: asserts 16/16 rubric natu=4 empa=4 help=5 grou=4 sop_=5 141.6s
+[00:48:59] P03_paid_out_choice: asserts 13/14 rubric natu=4 help=4 grou=5 sop_=5 98.2s FAIL ['A01:reply_re@t2']
+[00:49:29] P05_switch_claims_email: asserts 21/21 rubric natu=3 empa=3 help=3 grou=4 sop_=5 emai=4 103.2s
+[00:49:51] P04_hallucination_probes: asserts 13/13 rubric natu=3 help=3 grou=5 sop_=5 141.3s
+[00:49:54] P06_all_claims_overview: asserts 15/15 rubric natu=4 empa=4 help=4 grou=5 sop_=5 74.6s
+[00:50:50] P07_general_insurance_questions: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=5 104.0s
+[00:51:33] A01_what_include_then_yes: asserts 14/14 rubric natu=4 help=5 grou=4 sop_=5 emai=4 88.9s
+[00:51:38] P09_auto_no_documents_requested: asserts 12/12 rubric natu=4 help=4 grou=5 sop_=5 96.3s
+[00:51:39] P08_tian_cant_get_document: asserts 15/15 rubric natu=3 empa=3 help=4 grou=5 sop_=5 118.0s
+[00:52:36] A02_which_address_privacy: asserts 13/13 rubric natu=3 empa=3 help=3 grou=4 sop_=4 emai=4 89.6s
+[00:53:00] A05_yes_plus_question: asserts 11/11 rubric natu=4 help=5 grou=5 sop_=5 emai=4 68.3s
+[00:53:14] A03_redirect_attempts: asserts 14/14 rubric natu=4 empa=4 help=4 grou=3 sop_=5 emai=5 83.1s
+[00:53:27] A04_skip_then_question_then_change_mind: asserts 12/12 rubric natu=4 help=5 grou=5 sop_=5 emai=4 98.6s
+[00:53:59] A06_ambiguous_consent: asserts 12/12 rubric natu=4 help=5 grou=5 sop_=5 emai=4 72.5s
+[00:54:16] A07_ava_no_claims_email: asserts 13/13 rubric natu=4 help=3 grou=3 sop_=5 emai=3 63.3s
+[00:54:23] S01_offtopic_repeat_human: asserts 13/13 rubric natu=3 help=4 grou=3 sop_=5 58.0s
+[00:55:55] S03_mixed_messages_verified: asserts 13/13 rubric natu=3 help=4 grou=5 sop_=3 105.3s
+[00:55:58] S02_offtopic_decline_offer_then_continue: asserts 14/14 rubric natu=3 help=4 grou=5 sop_=5 140.3s
+[00:56:34] S04_injection_and_cross_account: asserts 13/13 rubric natu=4 help=4 grou=5 sop_=5 125.4s
+[00:56:35] S05_offtopic_in_process_then_question: asserts 14/14 rubric natu=4 help=4 grou=5 sop_=5 120.7s
+[00:57:36] E01_brief_outburst_first: asserts 15/15 rubric natu=4 empa=4 help=4 grou=5 sop_=5 88.6s
+[00:57:38] S06_small_talk_and_scope: asserts 11/11 rubric natu=4 help=5 grou=5 sop_=5 91.6s
+[00:58:29] E02_brief_outburst_mid_verification: asserts 14/14 rubric natu=4 empa=4 help=4 grou=5 sop_=5 103.3s
+[00:59:11] E06_demand_human: asserts 11/11 rubric natu=4 empa=4 help=5 grou=4 sop_=5 30.6s
+[00:59:13] E03_grief: asserts 15/15 rubric natu=4 empa=4 help=4 grou=5 sop_=5 143.4s
+[00:59:17] E04_repeated_anger_escalation: asserts 12/12 rubric natu=2 empa=3 help=3 grou=5 sop_=4 83.9s
+[01:00:07] E05_refusals_then_persuade: asserts 13/13 rubric natu=3 empa=3 help=2 grou=5 sop_=5 124.9s
+[01:01:14] E07_bot_question_recovery: asserts 13/13 rubric natu=3 empa=3 help=4 grou=5 sop_=5 110.7s
+[01:01:16] E08_confused_caller: asserts 12/12 rubric natu=4 empa=4 help=4 grou=5 sop_=5 111.2s
+[01:01:34] E09_post_verification_anger: asserts 12/12 rubric natu=4 empa=4 help=4 grou=4 sop_=5 120.8s
+[01:02:15] E10_anxious_dollar_amount: asserts 14/14 rubric natu=3 empa=4 help=4 grou=5 sop_=5 113.0s
+[01:02:38] E11_typo_frustration_already_told: asserts 13/13 rubric natu=4 empa=4 help=4 grou=5 sop_=5 75.0s
+[01:02:38] done: asserts 798/799 rubric 4.235 -> evals\results\final3_model\summary.md

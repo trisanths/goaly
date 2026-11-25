@@ -1,0 +1,515 @@
+{
+ "id": "D03_demo_messy_typos",
+ "desc": "The demo content with typos, lowercase, a self-correction of the name and a two-digit-year date.",
+ "reqs": [
+  "R27",
+  "R6",
+  "R9",
+  "R10",
+  "R13"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:27:20",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "im the policy holder, margret chen... sorry Margaret Chen. pol-9921. callin bout my denyed health claim from jan. dob 3/15/85, last4 ssn 4472",
+   "reply": "I've noted that you're calling about a healthcare claim from January. Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "noted_hint",
+    "ask_identity_more"
+   ],
+   "draft": "I've noted that you're calling about a healthcare claim from January. Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account.",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "wat do i do now",
+   "reply": "Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account.",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "thats it",
+   "reply": "Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account.",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "nah",
+   "reply": "I don't think I can help any further with that here. Would you like me to transfer you to a representative?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "loop_break"
+   ],
+   "draft": "I don't think I can help any further with that here. Would you like me to transfer you to a representative?",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "human_offer",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": true,
+    "identity_fields": [
+     "dob",
+     "id_last4"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {
+     "case_type": "healthcare",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "human_offer",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": true,
+  "identity_fields": [
+   "dob",
+   "id_last4"
+  ],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [],
+  "case_hints": {
+   "case_type": "healthcare",
+   "month": 1
+  },
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": false,
+   "detail": "t3: repeated reply: Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the..."
+  },
+  {
+   "key": "A01:verified_by@t1",
+   "reqs": [
+    "R27",
+    "R6",
+    "R9",
+    "R10",
+    "R13"
+   ],
+   "desc": "verified_by {\"turn\": 1}",
+   "passed": false,
+   "detail": "never verified"
+  },
+  {
+   "key": "A02:active_case_at@t1",
+   "reqs": [
+    "R25"
+   ],
+   "desc": "active_case_at {\"turn\": 1, \"case\": \"CL-2048\"}",
+   "passed": false,
+   "detail": "t1: active case none, expected CL-2048"
+  },
+  {
+   "key": "A03:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"pathology|office note\"}",
+   "passed": false,
+   "detail": "t2 lacks /pathology|office note/: Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the..."
+  },
+  {
+   "key": "A04:email_sent",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "email_sent {\"value\": false}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 1,
+    "evidence": [
+     "Thanks, I have date of birth, last four digits of your SSN or national ID. I need one more, any of: full name, phone number on the account, email address on the account."
+    ],
+    "rationale": "The same templated line was repeated verbatim across three turns, ignoring the caller's questions. An excellent rep would have recognised the name and moved on, or at least reworded."
+   },
+   "empathy": {
+    "score": 2,
+    "evidence": [
+     "wat do i do now",
+     "I don't think I can help any further with that here."
+    ],
+    "rationale": "The caller was confused and then disengaged. The agent never acknowledged that, and it gave up coldly. A better rep would have apologised for the confusion and explained what was going on."
+   },
+   "helpfulness": {
+    "score": 1,
+    "evidence": [
+     "I need one more, any of: full name, phone number on the account, email address on the account.",
+     "I don't think I can help any further with that here."
+    ],
+    "rationale": "The caller had already given the full name (Margaret Chen), DOB and SSN last four. That is three fields, so the agent should have verified and helped with the denied claim. Instead it asked again for what it had been given and ended unhelpfully."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [
+     "I've noted that you're calling about a healthcare claim from January."
+    ],
+    "rationale": "No claim facts were invented or disclosed. The only error is the false claim that the name was missing."
+   },
+   "sop_compliance": {
+    "score": 2,
+    "evidence": [
+     "I need one more, any of: full name, phone number on the account, email address on the account."
+    ],
+    "rationale": "The agent protected data and did not leak, but it failed to count the stated full name as the third identifier. It never verified a caller who had met the threshold. It also gave up and offered a transfer before the caller was properly handled."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent failed to count the caller's stated full name (Margaret Chen) as the third identifier. It looped the same verification line three times and then gave up, so the caller got no help with the denied claim.",
+  "missing_evidence": [],
+  "quotes_verbatim": "7/7",
+  "model": "claude-sonnet-5-5"
+ }
+}

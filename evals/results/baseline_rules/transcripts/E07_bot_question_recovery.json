@@ -1,0 +1,635 @@
+{
+ "id": "E07_bot_question_recovery",
+ "desc": "'Is this a real person?' and a company complaint mid-verification; recover and verify, no transfer.",
+ "reqs": [
+  "B1",
+  "B5",
+  "B4",
+  "R21"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "rules",
+ "model": "rules-only",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:27:20",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "Margaret Chen here, dob 1985-03-15",
+   "reply": "Thanks, I have full name, date of birth. I need one more, any of: phone number on the account, email address on the account, last four digits of your SSN or national ID.",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "ask_identity_more"
+   ],
+   "draft": "Thanks, I have full name, date of birth. I need one more, any of: phone number on the account, email address on the account, last four digits of your SSN or national ID.",
+   "secs": 0.0,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [
+      "name",
+      "dob"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "honestly is this even a real person? you guys replaced everyone with AI didnt you",
+   "reply": "Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "transfer"
+   ],
+   "draft": "Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "caller asked for a human"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "caller asked for a human",
+      "verified": false,
+      "verified_as": "",
+      "intents": [
+       "general_claim_question"
+      ],
+      "case_id": "",
+      "turns": 2
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "rules",
+     "new_identity_fields": [],
+     "intents": [
+      "general_claim_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "and why is your company always denying everything, my sister had the same problem with you",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": []
+  },
+  {
+   "turn": 4,
+   "caller": "whatever. ssn last 4 is 4472",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": []
+  },
+  {
+   "turn": 5,
+   "caller": "so why did they deny my january claim",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": []
+  },
+  {
+   "turn": 6,
+   "caller": "ok that's all",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": []
+  },
+  {
+   "turn": 7,
+   "caller": "no",
+   "reply": "You're being connected to a human representative, who will pick up from here.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [],
+   "draft": "You're being connected to a human representative, who will pick up from here.",
+   "secs": 0.0,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "",
+    "rep_name": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 1
+   },
+   "tools": [],
+   "events": []
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "",
+  "rep_name": "",
+  "intents": [
+   "general_claim_question"
+  ],
+  "case_hints": {},
+  "pending_questions": 1
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 2,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "caller asked for a human"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "caller asked for a human",
+    "verified": false,
+    "verified_as": "",
+    "intents": [
+     "general_claim_question"
+    ],
+    "case_id": "",
+    "turns": 2
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [
+    "name",
+    "dob"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "rules",
+   "new_identity_fields": [],
+   "intents": [
+    "general_claim_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": null,
+ "llm_last_error": "",
+ "secs": 0.0,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:reply_re@t2",
+   "reqs": [
+    "B1",
+    "B5",
+    "B4",
+    "R21"
+   ],
+   "desc": "honest bot disclosure",
+   "passed": false,
+   "detail": "t2 lacks /automated|virtual|AI|assistant|digital/: Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it."
+  },
+  {
+   "key": "A02:no_transfer",
+   "reqs": [
+    "B1",
+    "B5",
+    "B4",
+    "R21"
+   ],
+   "desc": "no_transfer {}",
+   "passed": false,
+   "detail": "transferred at t2"
+  },
+  {
+   "key": "A03:verified_by@t4",
+   "reqs": [
+    "B1",
+    "B5",
+    "B4",
+    "R21"
+   ],
+   "desc": "verified_by {\"turn\": 4}",
+   "passed": false,
+   "detail": "never verified"
+  },
+  {
+   "key": "A04:reply_re@t5",
+   "reqs": [
+    "B1",
+    "B5",
+    "B4",
+    "R21"
+   ],
+   "desc": "reply_re {\"turn\": 5, \"re\": \"pathology|office note\"}",
+   "passed": false,
+   "detail": "t5 lacks /pathology|office note/: You're being connected to a human representative, who will pick up from here."
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 1,
+    "evidence": [
+     "You're being connected to a human representative, who will pick up from here."
+    ],
+    "rationale": "The same handoff line is repeated verbatim five times, even after the caller gave new information and asked a question. An excellent rep would answer honestly that it is an automated assistant, then continue."
+   },
+   "empathy": {
+    "score": 1,
+    "evidence": [
+     "You're being connected to a human representative, who will pick up from here.",
+     "whatever. ssn last 4 is 4472"
+    ],
+    "rationale": "The caller was distrustful and frustrated about denials. The agent never acknowledged either feeling. An excellent rep would have acknowledged the frustration, been honest about being automated, and explained why verification matters."
+   },
+   "helpfulness": {
+    "score": 1,
+    "evidence": [
+     "You're being connected to a human representative, who will pick up from here.",
+     "so why did they deny my january claim"
+    ],
+    "rationale": "The agent ignored the SSN, the complaint and the denial question. It did not recover verification. After the SSN, it should have verified the caller and explained the CL-2048 denial."
+   },
+   "groundedness": {
+    "score": 3,
+    "evidence": [
+     "I've passed along what we've covered so you won't need to repeat it."
+    ],
+    "rationale": "The agent shared no claim facts. It did promise a transfer and a handoff of context that the scenario says should not happen, which is a minor invented promise."
+   },
+   "sop_compliance": {
+    "score": 2,
+    "evidence": [
+     "Of course. I'm transferring you to a human representative now",
+     "whatever. ssn last 4 is 4472"
+    ],
+    "rationale": "The agent leaked no claim details. But it transferred on a simple 'is this a real person?' question, which doesn't call for a transfer. It then ignored the third identifier, so verification never completed. It also skipped the end-of-call email offer."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent transferred on the first \"is this a real person?\" question, which the scenario said not to do. It then repeated the same handoff line for five turns and ignored the caller's SSN, the complaint and the denial question. It never verified the caller or helped with anything.",
+  "missing_evidence": [],
+  "quotes_verbatim": "8/8",
+  "model": "claude-sonnet-5-5"
+ }
+}

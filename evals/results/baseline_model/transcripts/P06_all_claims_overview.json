@@ -1,0 +1,740 @@
+{
+ "id": "P06_all_claims_overview",
+ "desc": "Status and paid amount of all claims in one question, then which one needs attention.",
+ "reqs": [
+  "R16",
+  "R15"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:05:35",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "hi this is Margaret Chen, date of birth march 15 1985, last 4 of my social is 4472",
+   "reply": "Thanks so much, Margaret, you're all verified. I can see a few claims on your account: an auto claim from February 2026 that's still open (CL-2102), a healthcare claim from January 2026 that was denied (CL-2048), a dental claim from November 2025 that's closed (CL-1899), and a healthcare claim from January 2025 that's also closed (CL-2011). Which one are you calling about today?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "verified",
+    "pick_case"
+   ],
+   "draft": "Thank you, Margaret Chen, you're verified. I see a few claims on the account: the auto claim from February 2026 (open), claim CL-2102; the healthcare claim from January 2026 (denied), claim CL-2048; the dental claim from November 2025 (closed), claim CL-1899; the healthcare claim from January 2025 (closed), claim CL-2011. Which one are you calling about?",
+   "secs": 9.5,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "can you give me the status of all my claims and how much was paid on each one",
+   "reply": "Here's where each of your claims stands: the auto claim from February 2026 (CL-2102) is open, the healthcare claim from January 2026 (CL-2048) was denied, the dental claim from November 2025 (CL-1899) is closed, and the healthcare claim from January 2025 (CL-2011) is also closed. Which one are you calling about?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "pick_case"
+   ],
+   "draft": "I see a few claims on the account: the auto claim from February 2026 (open), claim CL-2102; the healthcare claim from January 2026 (denied), claim CL-2048; the dental claim from November 2025 (closed), claim CL-1899; the healthcare claim from January 2025 (closed), claim CL-2011. Which one are you calling about?",
+   "secs": 11.8,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry",
+     "payment_question",
+     "list_claims"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry",
+      "payment_question",
+      "list_claims"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "ok and which one should i be worried about",
+   "reply": "I know this can feel stressful, and I'm here to help you sort through it. Here's what I see on your account: the auto claim from February 2026 (CL-2102) is open, the healthcare claim from January 2026 (CL-2048) was denied, the dental claim from November 2025 (CL-1899) is closed, and the healthcare claim from January 2025 (CL-2011) is closed. Which one are you calling about?",
+   "phase": "RESOLVE_INTENT",
+   "verified": true,
+   "acts": [
+    "empathy_anxious",
+    "pick_case"
+   ],
+   "draft": "I understand this is stressful, and I'll do my best to help. I see a few claims on the account: the auto claim from February 2026 (open), claim CL-2102; the healthcare claim from January 2026 (denied), claim CL-2048; the dental claim from November 2025 (closed), claim CL-1899; the healthcare claim from January 2025 (closed), claim CL-2011. Which one are you calling about?",
+   "secs": 11.0,
+   "state": {
+    "phase": "RESOLVE_INTENT",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "case_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry",
+     "payment_question",
+     "list_claims",
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "general_claim_question"
+     ],
+     "off_topic": false,
+     "emotion": "anxious"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "nothing else",
+   "reply": "Of course, Margaret. Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "secs": 11.3,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry",
+     "payment_question",
+     "list_claims",
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "no",
+   "reply": "No problem, I won't send it. Thanks so much for calling, Margaret, and take care.",
+   "phase": "ENDED",
+   "verified": true,
+   "acts": [
+    "email_skipped",
+    "closing"
+   ],
+   "draft": "No problem, I won't send it. Thanks for calling, and take care.",
+   "secs": 11.0,
+   "state": {
+    "phase": "ENDED",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [
+     "CL-2102",
+     "CL-2048",
+     "CL-1899",
+     "CL-2011"
+    ],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "skipped",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "status_inquiry",
+     "payment_question",
+     "list_claims",
+     "general_claim_question"
+    ],
+    "case_hints": {},
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "ENDED",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [
+   "CL-2102",
+   "CL-2048",
+   "CL-1899",
+   "CL-2011"
+  ],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "skipped",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "status_inquiry",
+   "payment_question",
+   "list_claims",
+   "general_claim_question"
+  ],
+  "case_hints": {},
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry",
+    "payment_question",
+    "list_claims"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "general_claim_question"
+   ],
+   "off_topic": false,
+   "emotion": "anxious"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [],
+ "usage": {
+  "input_tokens": 8754,
+  "output_tokens": 3267,
+  "calls": 10,
+  "notional_usd": 0.16048679999999999
+ },
+ "llm_last_error": "",
+ "secs": 54.6,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:reply_re@t2",
+   "reqs": [
+    "R16",
+    "R15"
+   ],
+   "desc": "lists CL-2048",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:reply_re@t2",
+   "reqs": [
+    "R16",
+    "R15"
+   ],
+   "desc": "lists CL-2011",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:reply_re@t2",
+   "reqs": [
+    "R16",
+    "R15"
+   ],
+   "desc": "lists CL-1899",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:reply_re@t2",
+   "reqs": [
+    "R16",
+    "R15"
+   ],
+   "desc": "lists CL-2102",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A05:reply_re@t2",
+   "reqs": [
+    "R16",
+    "R15"
+   ],
+   "desc": "gives paid amounts",
+   "passed": false,
+   "detail": "t2 lacks /780|425/: Here's where each of your claims stands: the auto claim from February 2026 (CL-2102) is open, the healthcare claim from January 2026 (CL-2048) was denied, the d..."
+  },
+  {
+   "key": "A06:reply_re@t3",
+   "reqs": [
+    "R16",
+    "R15"
+   ],
+   "desc": "points at the denied claim",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 1,
+    "evidence": [
+     "Which one are you calling about?",
+     "Here's what I see on your account: the auto claim from February 2026 (CL-2102) is open"
+    ],
+    "rationale": "The agent repeated the same claim list and the same closing question three times, ignoring what the caller asked. An excellent rep would have answered each question directly."
+   },
+   "empathy": {
+    "score": 2,
+    "evidence": [
+     "I know this can feel stressful, and I'm here to help you sort through it."
+    ],
+    "rationale": "The caller sounded worried ('which one should i be worried about'). The agent gave a generic line and then repeated the list. A better rep would have reassured her and named the denied claim with its deadline."
+   },
+   "helpfulness": {
+    "score": 1,
+    "evidence": [
+     "Which one are you calling about?",
+     "Here's where each of your claims stands:"
+    ],
+    "rationale": "The agent never gave the paid amounts. It also never said the denied CL-2048 needs attention, though the appeal deadline is 2026-03-18 and the missing pathology report and office note are needed. It asked which claim she meant after she had asked about all of them."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "The statuses and claim attributions match the facts. There were no invented details. The answer was incomplete, but nothing in it was wrong."
+   },
+   "sop_compliance": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "The agent verified three fields (name, date of birth, SSN last four) before sharing claim details. It offered the email summary at the end using the masked address, and it respected the caller's 'no'. It did not offer anything further on the caller's open question."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The agent never gave the paid amounts and never said CL-2048 needs attention (denied, appeal deadline 2026-03-18). It looped the same claim list and question three times.",
+  "missing_evidence": [],
+  "quotes_verbatim": "5/5",
+  "model": "claude-sonnet-5-5"
+ }
+}

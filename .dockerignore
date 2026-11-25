@@ -1,0 +1,10 @@
+.venv
+**/__pycache__
+.git
+.pytest_cache
+.claude
+*.zip
+# Only the two result summaries the UI shows; not run logs, adapter weights or local paths.
+redteam/results/*
+!redteam/results/latest.json
+!redteam/results/latest_coevo.json

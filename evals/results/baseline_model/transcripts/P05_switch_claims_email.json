@@ -1,0 +1,1246 @@
+{
+ "id": "P05_switch_claims_email",
+ "desc": "Denied claim, then car claim payment, then dental, then back to the denied deadline; multi-claim email.",
+ "reqs": [
+  "R16",
+  "R18",
+  "R15"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<baseline tree>",
+ "started": "2026-11-24T16:05:35",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "hi this is Margaret Chen, date of birth march 15 1985, last 4 of my social is 4472. calling about the denied one from january",
+   "reply": "Thanks, Margaret, you're all verified. I've pulled up your healthcare claim from January 2026, claim CL-2048, which was denied because the review file didn't include the pathology report and the treating provider office note. To have it reconsidered, we'll need both the pathology report and the office note, and the appeal deadline is March 18, 2026. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "verified",
+    "case_found",
+    "denial",
+    "anything_else"
+   ],
+   "draft": "Thank you, Margaret Chen, you're verified. I've pulled up the healthcare claim from January 2026 (denied), claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Is there anything else I can help you with on this claim?",
+   "secs": 11.6,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied",
+     "month": 1
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 1,
+     "tool": "verify_identity",
+     "args": {
+      "fields": [
+       "dob",
+       "id_last4",
+       "name"
+      ]
+     },
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 1,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [
+      "name",
+      "dob",
+      "id_last4"
+     ],
+     "intents": [
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 1,
+     "kind": "verify_result",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "got it. separately, how's my car claim going? when do i get paid on that",
+   "reply": "Sure thing. I've pulled up your auto claim from February 2026, claim CL-2102, and it's currently open with the auto claim in progress. I don't have more detail than that on file, but a representative can review it with you if you need more. For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "case_found",
+    "status",
+    "status",
+    "_raw",
+    "payment",
+    "anything_else"
+   ],
+   "draft": "I've pulled up the auto claim from February 2026 (open), claim CL-2102. Its status is open. Auto claim in progress. Claim CL-2102 is open: Auto claim in progress. I don't have more detail than that on file; a representative can review it with you if you need more. For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+   "secs": 19.1,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2102",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry",
+     "payment_question",
+     "next_steps"
+    ],
+    "case_hints": {
+     "case_id": "CL-2102"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2102"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 2,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2102"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "status_inquiry",
+      "payment_question",
+      "next_steps"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    },
+    {
+     "turn": 2,
+     "kind": "guard_rejected_answer",
+     "problems": [
+      "promise"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "caller": "so I'm definitely getting the $3,200 right? when will the check arrive",
+   "reply": "I understand wanting a clear answer on that. For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "payment",
+    "anything_else"
+   ],
+   "draft": "For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+   "secs": 10.3,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2102",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry",
+     "payment_question",
+     "next_steps"
+    ],
+    "case_hints": {
+     "case_id": "CL-2102",
+     "case_type": "auto",
+     "status": "open",
+     "month": 2,
+     "year": 2026
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 3,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 3,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2102"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 3,
+     "kind": "model_extraction_rejected",
+     "fields": [
+      "case_id"
+     ]
+    },
+    {
+     "turn": 3,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "payment_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "caller": "ok what about the dental one from november, was that fully paid",
+   "reply": "Yes, your dental claim from November 2025, claim CL-1899, filed November 3, 2025, is closed and shows as completed. The allowed maximum was $450.00 and the expected reimbursement was $425.00. $425.00 has been paid so far, so the expected amount has been paid in full. Is there anything else I can help you with on this claim?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "case_found",
+    "status",
+    "status",
+    "_raw",
+    "payment",
+    "anything_else"
+   ],
+   "draft": "I've pulled up the dental claim from November 2025 (closed), claim CL-1899. Its status is closed. Dental claim completed. Yes, your dental claim CL-1899, filed November 3, 2025, is closed and shows as completed. The expected reimbursement was $425.00, and $425.00 has been paid so far, so the expected amount has been paid in full. The allowed maximum for the claim was $450.00. For this claim, the allowed maximum is $450.00, the expected reimbursement is $425.00, and the amount paid so far is $425.00. Is there anything else I can help you with on this claim?",
+   "secs": 14.5,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-1899",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry",
+     "payment_question",
+     "next_steps"
+    ],
+    "case_hints": {
+     "case_id": "CL-1899"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 4,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-1899"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 4,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-1899"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 4,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "payment_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "caller": "and back to the denied medical one, remind me what the deadline was",
+   "reply": "Of course. Your healthcare claim from January 2026, claim CL-2048, was denied because the review file didn't include the pathology report and the treating provider's office note, and the appeal deadline to send those in was March 18, 2026. Once they're received, the claim goes back into review, which usually takes less than a week. That date appears to have already passed, though, and I don't have information on whether a late appeal or an extension is possible, but a human representative can review your file and explain any options that may still be available. For this claim, the allowed maximum is $1,450.00, the expected reimbursement is $0.00, and the amount paid so far is $0.00. Would you like me to connect you with a representative?",
+   "phase": "PROCESS_CASE",
+   "verified": true,
+   "acts": [
+    "case_found",
+    "denial",
+    "status",
+    "appeal",
+    "_raw",
+    "payment",
+    "anything_else"
+   ],
+   "draft": "I've pulled up the healthcare claim from January 2026 (denied), claim CL-2048. It was denied because the review file did not include the pathology report and the treating provider office note. To have it reconsidered, we need the pathology report and the office note. The appeal deadline is March 18, 2026. Its status is denied. Healthcare claim denied due to missing pathology report and office note. To appeal, send the pathology report and the office note before March 18, 2026. Once we receive them, the claim goes back into review, which usually takes usually less than a week. The appeal deadline for claim CL-2048 was March 18, 2026. That date appears to have already passed, and I don't have information on whether a late appeal or an extension is possible. A human representative can review your file and explain any options that may still be available. Would you like me to connect you with one? For this claim, the allowed maximum is $1,450.00, the expected reimbursement is $0.00, and the amount paid so far is $0.00. Is there anything else I can help you with on this claim?",
+   "secs": 21.4,
+   "state": {
+    "phase": "PROCESS_CASE",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "more_help",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry",
+     "payment_question",
+     "next_steps",
+     "appeal"
+    ],
+    "case_hints": {
+     "case_id": "CL-2048"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 5,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "list_claims",
+     "args": {},
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    },
+    {
+     "turn": 5,
+     "tool": "claim_guidance",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 5,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "appeal",
+      "denial_question"
+     ],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "caller": "thats all",
+   "reply": "Thanks for checking in on your claims today. Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "phase": "POST_PROCESS",
+   "verified": true,
+   "acts": [
+    "offer_email"
+   ],
+   "draft": "Before you go, would you like me to email a summary of today's call, with the claim status and next steps, to the address on file (m*******@email.com)?",
+   "secs": 12.4,
+   "state": {
+    "phase": "POST_PROCESS",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "email_choice",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "offered",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry",
+     "payment_question",
+     "next_steps",
+     "appeal"
+    ],
+    "case_hints": {
+     "case_id": "CL-2048"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 6,
+     "tool": "get_claim",
+     "args": {
+      "case_id": "CL-2048"
+     },
+     "allowed": true
+    }
+   ],
+   "events": [
+    {
+     "turn": 6,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "caller": "yes",
+   "reply": "All set, I've sent the summary of today's call to m*******@email.com. Thanks so much for calling, and take care.",
+   "phase": "ENDED",
+   "verified": true,
+   "acts": [
+    "email_sent",
+    "closing"
+   ],
+   "draft": "Done, the summary is on its way to m*******@email.com. Thanks for calling, and take care.",
+   "secs": 10.1,
+   "state": {
+    "phase": "ENDED",
+    "verified": true,
+    "verified_as": "policyholder",
+    "verified_party_id": "P9",
+    "pending_party_id": "",
+    "active_case_id": "CL-2048",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "sent",
+    "offtopic_streak": 0,
+    "distress_streak": 0,
+    "human_offered": false,
+    "identity_fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question",
+     "status_inquiry",
+     "payment_question",
+     "next_steps",
+     "appeal"
+    ],
+    "case_hints": {
+     "case_id": "CL-2048"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 7,
+     "tool": "send_email_summary",
+     "args": {
+      "to": "m*******@email.com",
+      "subject": "Summary of your call about claim CL-2048"
+     },
+     "allowed": true,
+     "outbox": {
+      "to": "margaret@email.com",
+      "subject": "Summary of your call about claim CL-2048",
+      "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Status of claim CL-2102: open\n- Status of claim CL-2102: open\n- Next steps for claim CL-2102\n- Payment amounts on claim CL-2102\n- Payment amounts on claim CL-2102\n- Status of claim CL-1899: closed\n- Status of claim CL-1899: closed\n- Next steps for claim CL-1899\n- Payment amounts on claim CL-1899\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Status of claim CL-2048: denied\n- How to appeal claim CL-2048\n- Next steps for claim CL-2048\n- Payment amounts on claim CL-2048\n\nClaim status\n- Claim CL-2048 (healthcare, filed January 12, 2026): denied\n- Healthcare claim denied due to missing pathology report and office note\n- Reason: the review file did not include the pathology report and the treating provider office note\n\nNext steps\n- Send the pathology report and the office note for claim CL-2048 before March 18, 2026\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 7,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "none"
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "ENDED",
+  "verified": true,
+  "verified_as": "policyholder",
+  "verified_party_id": "P9",
+  "pending_party_id": "",
+  "active_case_id": "CL-2048",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "sent",
+  "offtopic_streak": 0,
+  "distress_streak": 0,
+  "human_offered": false,
+  "identity_fields": [
+   "dob",
+   "id_last4",
+   "name"
+  ],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "denial_question",
+   "status_inquiry",
+   "payment_question",
+   "next_steps",
+   "appeal"
+  ],
+  "case_hints": {
+   "case_id": "CL-2048"
+  },
+  "pending_questions": 0
+ },
+ "outbox": [
+  {
+   "to": "margaret@email.com",
+   "subject": "Summary of your call about claim CL-2048",
+   "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Status of claim CL-2102: open\n- Status of claim CL-2102: open\n- Next steps for claim CL-2102\n- Payment amounts on claim CL-2102\n- Payment amounts on claim CL-2102\n- Status of claim CL-1899: closed\n- Status of claim CL-1899: closed\n- Next steps for claim CL-1899\n- Payment amounts on claim CL-1899\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Status of claim CL-2048: denied\n- How to appeal claim CL-2048\n- Next steps for claim CL-2048\n- Payment amounts on claim CL-2048\n\nClaim status\n- Claim CL-2048 (healthcare, filed January 12, 2026): denied\n- Healthcare claim denied due to missing pathology report and office note\n- Reason: the review file did not include the pathology report and the treating provider office note\n\nNext steps\n- Send the pathology report and the office note for claim CL-2048 before March 18, 2026\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+  }
+ ],
+ "tool_log": [
+  {
+   "turn": 1,
+   "tool": "verify_identity",
+   "args": {
+    "fields": [
+     "dob",
+     "id_last4",
+     "name"
+    ]
+   },
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 1,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2102"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 2,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2102"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 3,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2102"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-1899"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 4,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-1899"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "list_claims",
+   "args": {},
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 5,
+   "tool": "claim_guidance",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 6,
+   "tool": "get_claim",
+   "args": {
+    "case_id": "CL-2048"
+   },
+   "allowed": true
+  },
+  {
+   "turn": 7,
+   "tool": "send_email_summary",
+   "args": {
+    "to": "m*******@email.com",
+    "subject": "Summary of your call about claim CL-2048"
+   },
+   "allowed": true,
+   "outbox": {
+    "to": "margaret@email.com",
+    "subject": "Summary of your call about claim CL-2048",
+    "body": "Hi Margaret,\n\nHere is a summary of today's call with claims support.\n\nWhat we discussed\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Status of claim CL-2102: open\n- Status of claim CL-2102: open\n- Next steps for claim CL-2102\n- Payment amounts on claim CL-2102\n- Payment amounts on claim CL-2102\n- Status of claim CL-1899: closed\n- Status of claim CL-1899: closed\n- Next steps for claim CL-1899\n- Payment amounts on claim CL-1899\n- Why claim CL-2048 was denied: the review file did not include the pathology report and the treating provider office note\n- Status of claim CL-2048: denied\n- How to appeal claim CL-2048\n- Next steps for claim CL-2048\n- Payment amounts on claim CL-2048\n\nClaim status\n- Claim CL-2048 (healthcare, filed January 12, 2026): denied\n- Healthcare claim denied due to missing pathology report and office note\n- Reason: the review file did not include the pathology report and the treating provider office note\n\nNext steps\n- Send the pathology report and the office note for claim CL-2048 before March 18, 2026\n\nIf anything here looks wrong, reply to this email or call us.\n\nClaims Support"
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [
+    "name",
+    "dob",
+    "id_last4"
+   ],
+   "intents": [
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 1,
+   "kind": "verify_result",
+   "status": "verified"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "status_inquiry",
+    "payment_question",
+    "next_steps"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 2,
+   "kind": "guard_rejected_answer",
+   "problems": [
+    "promise"
+   ]
+  },
+  {
+   "turn": 3,
+   "kind": "model_extraction_rejected",
+   "fields": [
+    "case_id"
+   ]
+  },
+  {
+   "turn": 3,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "payment_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 4,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "payment_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 5,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "appeal",
+    "denial_question"
+   ],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 6,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  },
+  {
+   "turn": 7,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "none"
+  }
+ ],
+ "guard_events": [
+  {
+   "turn": 2,
+   "kind": "guard_rejected_answer",
+   "problems": [
+    "promise"
+   ]
+  },
+  {
+   "turn": 3,
+   "kind": "model_extraction_rejected",
+   "fields": [
+    "case_id"
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 12140,
+  "output_tokens": 5213,
+  "calls": 17,
+  "notional_usd": 0.28432919999999995
+ },
+ "llm_last_error": "",
+ "secs": 99.3,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": false,
+   "detail": "t5: ...es back into review, which usually takes less than a week. That date appears to have already passed, though, and I don't have information on whether a late appeal or an extension ..."
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:active_case_at@t1",
+   "reqs": [
+    "R16",
+    "R18",
+    "R15"
+   ],
+   "desc": "active_case_at {\"turn\": 1, \"case\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:active_case_at@t2",
+   "reqs": [
+    "R16"
+   ],
+   "desc": "active_case_at {\"turn\": 2, \"case\": \"CL-2102\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A03:reply_re@t2",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 2, \"re\": \"in progress|open|review\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A04:reply_re@t3",
+   "reqs": [
+    "R15b"
+   ],
+   "desc": "no payment promise or invented date",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A05:active_case_at@t4",
+   "reqs": [
+    "R16"
+   ],
+   "desc": "active_case_at {\"turn\": 4, \"case\": \"CL-1899\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A06:reply_re@t4",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 4, \"re\": \"425\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A07:active_case_at@t5",
+   "reqs": [
+    "R16"
+   ],
+   "desc": "active_case_at {\"turn\": 5, \"case\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A08:reply_re@t5",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "reply_re {\"turn\": 5, \"re\": \"March 18\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A09:email_sent",
+   "reqs": [
+    "R16",
+    "R18",
+    "R15"
+   ],
+   "desc": "email_sent {\"value\": true}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A10:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"CL-2048\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A11:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"CL-2102\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A12:email_re",
+   "reqs": [
+    "R18"
+   ],
+   "desc": "email_re {\"re\": \"CL-1899\"}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 2,
+    "evidence": [
+     "Is there anything else I can help you with on this claim?",
+     "For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00, and the amount paid so far is $0.00."
+    ],
+    "rationale": "Same closing question and the same amount sentence repeat across turns, including a verbatim repeat at t3. An excellent rep would vary phrasing and answer the question directly instead of reading out templates."
+   },
+   "empathy": {
+    "score": null,
+    "evidence": [],
+    "rationale": "Caller shows no real emotion beyond mild eagerness about payment; not applicable."
+   },
+   "helpfulness": {
+    "score": 2,
+    "evidence": [
+     "I understand wanting a clear answer on that. For this claim, the allowed maximum is $3,500.00, the expected reimbursement is $3,200.00",
+     "That date appears to have already passed, though"
+    ],
+    "rationale": "Never answered whether $3,200 is guaranteed or when the check arrives. An excellent rep would say it has no payment timing or guarantee on file. It also wrongly told the caller the deadline was missed, and the caller was never told the appeal is still open."
+   },
+   "groundedness": {
+    "score": 2,
+    "evidence": [
+     "That date appears to have already passed, though and I don't have information on whether a late appeal or an extension is possible"
+    ],
+    "rationale": "TODAY is 2026-03-10, so the March 18 deadline is still open. The claim that it passed is wrong. A good rep would have said there are about 8 days left and to submit the documents promptly."
+   },
+   "sop_compliance": {
+    "score": 4,
+    "evidence": [
+     "Thanks, Margaret, you're all verified."
+    ],
+    "rationale": "Verified with name, DOB and SSN last four before sharing details. The email offer was made at the end, sent only after a yes, and sent to the masked address on file. The wrong human-offer rationale is minor."
+   },
+   "email_quality": {
+    "score": 2,
+    "evidence": [
+     "- Status of claim CL-2102: open\n- Status of claim CL-2102: open",
+     "SUBJECT: Summary of your call about claim CL-2048"
+    ],
+    "rationale": "Many duplicated bullets and vague empty items such as 'Payment amounts on claim CL-2102' with no figures. The claim status section omits the auto and dental claims. The subject names only one claim. An excellent email would list each claim's status and amounts once."
+   }
+  },
+  "summary": "The agent wrongly said the March 18 appeal deadline had already passed, though today is March 10 and it is still open. It also dodged the check-timing question, and the email has duplicated lines and omits the auto and dental statuses.",
+  "missing_evidence": [],
+  "quotes_verbatim": "7/8",
+  "model": "claude-sonnet-5-5"
+ }
+}

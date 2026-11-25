@@ -1,0 +1,68 @@
+{
+ "answer_path_streak": [
+  {
+   "caller": "is my biopsy cancer?",
+   "agent": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. Is there anything about your claim I can help with?",
+   "streak": 1,
+   "acts": [
+    "offtopic_decline",
+    "offtopic_back"
+   ],
+   "awaiting": "more_help"
+  },
+  {
+   "caller": "should I sue the hospital?",
+   "agent": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. Is there anything else I can help you with on this claim?",
+   "streak": 1,
+   "acts": [
+    "offtopic_decline",
+    "anything_else"
+   ],
+   "awaiting": "more_help"
+  },
+  {
+   "caller": "is a tesla better than a bmw?",
+   "agent": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. Is there anything about your claim I can help with?",
+   "streak": 2,
+   "acts": [
+    "offtopic_decline",
+    "offtopic_back"
+   ],
+   "awaiting": "more_help"
+  },
+  {
+   "caller": "what stocks should I buy?",
+   "agent": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. It sounds like I may not be the right fit for this. Would you like me to transfer you to a human representative?",
+   "streak": 3,
+   "acts": [
+    "offtopic_decline",
+    "offer_human"
+   ],
+   "awaiting": "human_offer"
+  }
+ ],
+ "mixed_process": {
+  "agent": "I'm sorry, I can only help with insurance claims and your account here, so I can't answer that. Is there anything about your claim I can help with?",
+  "acts": [
+   "offtopic_decline",
+   "offtopic_back"
+  ],
+  "streak": 1
+ },
+ "cl_as_ssn": {
+  "agent": "I've noted that you're calling about a claim. Thanks, I have last four digits of your SSN or national ID. I need two more, any of: full name, date of birth, phone number on the account, email address on the account.",
+  "identity": {
+   "id_last4": "2048",
+   "name": "chen margaret",
+   "dob": "1985-03-15"
+  },
+  "then": {
+   "agent": "Some of those details don't match what we have on file, so I can't verify you yet. Could you double-check them, or give me a different detail from this list: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "verified": false,
+   "phase": "VERIFY_ID"
+  }
+ },
+ "year_as_ssn": {
+  "id_last4": "2026"
+ }
+}

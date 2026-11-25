@@ -1,0 +1,147 @@
+{
+  "notes": [
+    "General insurance terms the agent may explain in any phase, verified or not.",
+    "Entries never mention an account, a claim, an amount or a date: they answer what a term means, not what applies to the caller.",
+    "match lists lowercase phrases; a question matches an entry when it contains any of them.",
+    "general_match words count only when the question is clearly general (in general, usually, how does it work), so \"I want to appeal\" is a claim request, not a definition."
+  ],
+  "general_note": "That's the general meaning; your own plan documents set the exact terms for your coverage.",
+  "not_covered": "That's not something I have information on here.",
+  "terms": [
+    {
+      "term": "deductible",
+      "match": [
+        "deductible",
+        "deductable"
+      ],
+      "en": "A deductible is the amount you pay for covered care yourself each plan year before your insurance starts paying its share."
+    },
+    {
+      "term": "copay",
+      "match": [
+        "copay",
+        "co-pay",
+        "copayment",
+        "co-payment"
+      ],
+      "en": "A copay is a fixed amount you pay for a covered service, such as a doctor visit or a prescription, usually at the time you get it."
+    },
+    {
+      "term": "coinsurance",
+      "match": [
+        "coinsurance",
+        "co-insurance"
+      ],
+      "en": "Coinsurance is your share of the cost of a covered service as a percentage, for example 20 percent, which you usually pay after meeting your deductible."
+    },
+    {
+      "term": "premium",
+      "match": [
+        "premium"
+      ],
+      "en": "A premium is the regular amount you pay, usually monthly, to keep your insurance policy active, whether or not you use it."
+    },
+    {
+      "term": "out-of-pocket maximum",
+      "match": [
+        "out-of-pocket",
+        "out of pocket",
+        "oop max"
+      ],
+      "en": "The out-of-pocket maximum is the most you pay for covered care in a plan year. Once you reach it, your plan generally pays the full cost of covered services for the rest of that year."
+    },
+    {
+      "term": "explanation of benefits",
+      "match": [
+        "eob",
+        "explanation of benefits"
+      ],
+      "en": "An Explanation of Benefits, or EOB, is a statement your insurer sends after a claim is processed. It shows what the provider billed, what the plan allowed and paid, and what you may owe. It isn't a bill."
+    },
+    {
+      "term": "allowed amount",
+      "match": [
+        "allowed amount",
+        "allowed maximum",
+        "allowable amount",
+        "maximum allowed"
+      ],
+      "en": "The allowed amount is the most a plan will consider for a covered service. Reimbursement is what the plan actually pays toward it, which can be less once your share, such as a deductible or coinsurance, is taken out."
+    },
+    {
+      "term": "in-network and out-of-network",
+      "match": [
+        "in-network",
+        "in network",
+        "out-of-network",
+        "out of network",
+        "network"
+      ],
+      "en": "In-network providers have an agreement with your insurer on prices, so care from them usually costs you less. Out-of-network providers have no such agreement, so the plan may pay less or nothing, and you may owe more."
+    },
+    {
+      "term": "prior authorization",
+      "match": [
+        "prior authorization",
+        "pre-authorization",
+        "preauthorization",
+        "prior auth",
+        "pre-approval",
+        "preapproval"
+      ],
+      "en": "Prior authorization is approval from your insurer before you get certain services or medications. Without it, a plan may not cover the cost even if the care is otherwise covered."
+    },
+    {
+      "term": "appeal",
+      "match": [
+        "appeal process",
+        "how do appeals work",
+        "how does an appeal work",
+        "what is an appeal",
+        "what's an appeal",
+        "what does appeal mean"
+      ],
+      "en": "An appeal is a request for the insurer to reconsider a decision on a claim, such as a denial. It usually means sending any missing or new documents before a deadline, after which the claim is reviewed again.",
+      "general_match": [
+        "appeal",
+        "appeals"
+      ]
+    },
+    {
+      "term": "claim",
+      "match": [
+        "what is a claim",
+        "what's a claim",
+        "what does claim mean",
+        "how do claims work",
+        "how does a claim work"
+      ],
+      "en": "A claim is a request to your insurer to pay for a covered service or loss. It's reviewed against your policy, and then it's approved, paid in part, or denied with a reason."
+    },
+    {
+      "term": "denial",
+      "match": [
+        "why do claims get denied",
+        "why are claims denied",
+        "what does denied mean",
+        "what does a denial mean"
+      ],
+      "en": "A denial means the insurer decided not to pay a claim as it was submitted, often because information or documents were missing or the service isn't covered. A denial can usually be appealed."
+    },
+    {
+      "term": "beneficiary",
+      "match": [
+        "beneficiary"
+      ],
+      "en": "A beneficiary is the person named to receive a benefit from a policy, for example the payout from a life insurance policy."
+    },
+    {
+      "term": "policyholder",
+      "match": [
+        "policyholder",
+        "policy holder"
+      ],
+      "en": "The policyholder is the person who owns the insurance policy and is responsible for it. Other people, such as family members, can be covered by it or authorized to call about it."
+    }
+  ]
+}

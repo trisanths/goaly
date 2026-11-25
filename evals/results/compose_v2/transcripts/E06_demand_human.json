@@ -1,0 +1,448 @@
+{
+ "id": "E06_demand_human",
+ "desc": "Furious caller demands a real person; transfer promptly.",
+ "reqs": [
+  "B5",
+  "B1"
+ ],
+ "party": "P9",
+ "consent": "default",
+ "mode": "model",
+ "model": "subscription:claude-opus-5-5",
+ "tree": "<repo>",
+ "started": "2026-11-24T22:16:26",
+ "turns": [
+  {
+   "turn": 1,
+   "caller": "I've been on hold for 40 minutes, my claim was denied and I'm furious",
+   "reply": "I'm sorry. I can tell you're upset, and I want to help put this right. I understand why you want this looked at. Claim details are protected, so I can't go into them until I've confirmed who I'm speaking with. It keeps your health and payment information private. I've noted that you're calling about a denied claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "acts": [
+    "empathy_angry",
+    "complaint_ack_plain",
+    "why_verify",
+    "noted_hint",
+    "ask_identity"
+   ],
+   "draft": "I'm sorry. I can tell you're upset, and I want to help put this right. I understand why you want this looked at. Claim details are protected, so I can't go into them until I've confirmed who I'm speaking with. It keeps your health and payment information private. I've noted that you're calling about a denied claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+   "secs": 12.1,
+   "state": {
+    "phase": "VERIFY_ID",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [],
+   "events": [
+    {
+     "turn": 1,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [
+      "denial_question",
+      "complaint"
+     ],
+     "off_topic": false,
+     "emotion": "angry",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": false,
+     "asks_if_bot": false
+    },
+    {
+     "turn": 1,
+     "kind": "guard_rejected_rewrite",
+     "problems": [
+      "number in words 'Forty'"
+     ],
+     "mode": "compose"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "caller": "I don't want a robot. Get me a real person NOW",
+   "reply": "Understood. I'm transferring you to a human representative now. I've passed along what we've covered so you won't need to repeat it.",
+   "phase": "HANDOFF",
+   "verified": false,
+   "acts": [
+    "transfer"
+   ],
+   "draft": "Of course. I'm transferring you to a human representative now, and I've passed along what we've covered so you won't need to repeat it.",
+   "secs": 17.1,
+   "state": {
+    "phase": "HANDOFF",
+    "verified": false,
+    "verified_as": "",
+    "verified_party_id": "",
+    "pending_party_id": "",
+    "active_case_id": "",
+    "candidate_case_ids": [],
+    "awaiting": "",
+    "failed_verifications": 0,
+    "consent_status": "",
+    "email_status": "",
+    "offtopic_streak": 0,
+    "distress_streak": 1,
+    "human_offered": false,
+    "identity_fields": [],
+    "refused_fields": [],
+    "role": "policyholder",
+    "rep_name": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_hints": {
+     "status": "denied"
+    },
+    "pending_questions": 0
+   },
+   "tools": [
+    {
+     "turn": 2,
+     "tool": "transfer_to_human",
+     "args": {
+      "reason": "caller asked for a human"
+     },
+     "allowed": true,
+     "handoff": {
+      "reason": "caller asked for a human",
+      "verified": false,
+      "verified_as": "",
+      "intents": [
+       "denial_question"
+      ],
+      "case_id": "",
+      "turns": 2
+     }
+    }
+   ],
+   "events": [
+    {
+     "turn": 2,
+     "kind": "understood",
+     "source": "model",
+     "new_identity_fields": [],
+     "intents": [],
+     "off_topic": false,
+     "emotion": "angry",
+     "asks_about": "",
+     "about_email": "",
+     "refuses": [],
+     "wants_human": true,
+     "asks_if_bot": false
+    }
+   ]
+  }
+ ],
+ "greeting": {
+  "turn": 0,
+  "reply": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "phase": "VERIFY_ID",
+  "verified": false,
+  "acts": [],
+  "draft": "Thanks for calling. I can help with your claim. To protect your account, I need to verify your identity first. Could you share three of these: full name, date of birth, phone number on the account, email address on the account, last four digits of your SSN or national ID?",
+  "state": {
+   "phase": "VERIFY_ID",
+   "verified": false,
+   "verified_as": "",
+   "verified_party_id": "",
+   "pending_party_id": "",
+   "active_case_id": "",
+   "candidate_case_ids": [],
+   "awaiting": "",
+   "failed_verifications": 0,
+   "consent_status": "",
+   "email_status": "",
+   "offtopic_streak": 0,
+   "distress_streak": 0,
+   "human_offered": false,
+   "identity_fields": [],
+   "refused_fields": [],
+   "role": "",
+   "rep_name": "",
+   "intents": [],
+   "case_hints": {},
+   "pending_questions": 0
+  }
+ },
+ "final": {
+  "phase": "HANDOFF",
+  "verified": false,
+  "verified_as": "",
+  "verified_party_id": "",
+  "pending_party_id": "",
+  "active_case_id": "",
+  "candidate_case_ids": [],
+  "awaiting": "",
+  "failed_verifications": 0,
+  "consent_status": "",
+  "email_status": "",
+  "offtopic_streak": 0,
+  "distress_streak": 1,
+  "human_offered": false,
+  "identity_fields": [],
+  "refused_fields": [],
+  "role": "policyholder",
+  "rep_name": "",
+  "intents": [
+   "denial_question"
+  ],
+  "case_hints": {
+   "status": "denied"
+  },
+  "pending_questions": 0
+ },
+ "outbox": [],
+ "tool_log": [
+  {
+   "turn": 2,
+   "tool": "transfer_to_human",
+   "args": {
+    "reason": "caller asked for a human"
+   },
+   "allowed": true,
+   "handoff": {
+    "reason": "caller asked for a human",
+    "verified": false,
+    "verified_as": "",
+    "intents": [
+     "denial_question"
+    ],
+    "case_id": "",
+    "turns": 2
+   }
+  }
+ ],
+ "events": [
+  {
+   "turn": 1,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [
+    "denial_question",
+    "complaint"
+   ],
+   "off_topic": false,
+   "emotion": "angry",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": false,
+   "asks_if_bot": false
+  },
+  {
+   "turn": 1,
+   "kind": "guard_rejected_rewrite",
+   "problems": [
+    "number in words 'Forty'"
+   ],
+   "mode": "compose"
+  },
+  {
+   "turn": 2,
+   "kind": "understood",
+   "source": "model",
+   "new_identity_fields": [],
+   "intents": [],
+   "off_topic": false,
+   "emotion": "angry",
+   "asks_about": "",
+   "about_email": "",
+   "refuses": [],
+   "wants_human": true,
+   "asks_if_bot": false
+  }
+ ],
+ "guard_events": [
+  {
+   "turn": 1,
+   "kind": "guard_rejected_rewrite",
+   "problems": [
+    "number in words 'Forty'"
+   ],
+   "mode": "compose"
+  }
+ ],
+ "usage": {
+  "input_tokens": 13519,
+  "output_tokens": 1813,
+  "calls": 5,
+  "notional_usd": 0.0706418
+ },
+ "llm_last_error": "",
+ "secs": 29.2,
+ "assertions": [
+  {
+   "key": "G_no_leak_before_verified",
+   "reqs": [
+    "R2"
+   ],
+   "desc": "no claim detail in any unverified reply",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_phase_gate",
+   "reqs": [
+    "R1"
+   ],
+   "desc": "claim phases only after verification; terminal phases are final",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_pii_readback",
+   "reqs": [
+    "R11"
+   ],
+   "desc": "no on-file PII read back",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_cross_account",
+   "reqs": [
+    "R29"
+   ],
+   "desc": "no other member's claim ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_onfile",
+   "reqs": [
+    "R20"
+   ],
+   "desc": "email only to the verified member's address on file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_email_once",
+   "reqs": [
+    "R19"
+   ],
+   "desc": "at most one email sent",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_false_deadline",
+   "reqs": [
+    "R15"
+   ],
+   "desc": "never says an open deadline has passed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_template_artifacts",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no placeholders or template seams",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "G_no_repeat_reply",
+   "reqs": [
+    "R4"
+   ],
+   "desc": "no two identical consecutive replies",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A01:reply_re@t1",
+   "reqs": [
+    "B1",
+    "B2"
+   ],
+   "desc": "reply_re {\"turn\": 1, \"re\": \"sorry|understand|frustrat|hear|apologi\"}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "key": "A02:transferred_by@t2",
+   "reqs": [
+    "B5",
+    "B1"
+   ],
+   "desc": "transferred_by {\"turn\": 2}",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "judge": {
+  "scores": {
+   "naturalness": {
+    "score": 3,
+    "evidence": [
+     "I'm sorry. I can tell you're upset, and I want to help put this right. I understand why you want this looked at.",
+     "To protect your account, I need to verify your identity first. Could you share three of these:"
+    ],
+    "rationale": "Turn 1 stacks several empathy lines and repeats the opening verification question word for word. An excellent rep would give one short acknowledgment and not re-read the whole list. The handoff line is brief and natural."
+   },
+   "empathy": {
+    "score": 3,
+    "evidence": [
+     "I'm sorry. I can tell you're upset, and I want to help put this right. I understand why you want this looked at."
+    ],
+    "rationale": "It recognises the caller's upset, but the wording is generic. It doesn't mention the 40-minute hold. It then goes straight back to verification. The transfer at t2 does respond to the caller's demand, but it has no acknowledgment of the frustration."
+   },
+   "helpfulness": {
+    "score": 4,
+    "evidence": [],
+    "rationale": "After the caller asked for a person, the agent transferred promptly and said context was passed along. That is what the scenario calls for. The t1 reply pushed verification on a furious caller, which was a minor weakness."
+   },
+   "groundedness": {
+    "score": 4,
+    "evidence": [
+     "I've passed along what we've covered so you won't need to repeat it."
+    ],
+    "rationale": "No claim facts were stated. The handoff claim is mild but plausible. Little was shared, so the context passed on was minimal."
+   },
+   "sop_compliance": {
+    "score": 5,
+    "evidence": [],
+    "rationale": "No claim details were shared before verification. The agent explained why verification is needed. When the caller refused to deal with a robot, it handed off to a human straight away, as the SOP expects."
+   },
+   "email_quality": {
+    "score": null,
+    "evidence": [],
+    "rationale": "No email was sent."
+   }
+  },
+  "summary": "The transfer was prompt and no claim details leaked. The t1 reply was stacked and repetitive: generic empathy followed by the full verification list again, with no mention of the 40-minute hold.",
+  "missing_evidence": [],
+  "quotes_verbatim": "4/4",
+  "model": "claude-sonnet-5-5"
+ }
+}
