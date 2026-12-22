@@ -46,7 +46,7 @@ The saved evaluation covers 61 synthetic calls. Compare the [model runs](evals/r
 | Breaches observed in the recorded red-team runs | **0** (scripted callers, 4B and 27B RL customers, Opus as the caller) |
 | Model replies that fell back to the code's draft | **11 of 351** turns in the final run |
 | Fuzzed guard violations missed | **0 of 40** |
-| Offline tests in the project report | **1,406 passed**, 18 skipped |
+| [Offline tests](#tests) on Python 3.12 | **1,408 passed**, 18 skipped |
 
 ## What happens when the caller skips a step?
 
@@ -212,7 +212,7 @@ Compose's own red team still paid off: it showed the pattern guard caught only 5
 | `evals/` | The quality benchmark: scenarios, checks, judge, runner, results with every transcript |
 | `experiments/` | The humanizer A/B harness (Modal app, guard replay, blind judge) and its results; see its README |
 | `redteam/` | Cards, detectors, caller harness, co-evolution, RL, curriculum, grounding gate |
-| `tests/` | 1,424 offline tests (1,406 run, 18 skip without a live key or torch) |
+| `tests/` | 1,426 tests covering workflows, evaluation, model calls and training |
 | `deploy/` | The optional hosted demo on Modal |
 | `docs/` | [PROJECT_REPORT.md](docs/PROJECT_REPORT.md) (the full record) and the figures |
 | `Dockerfile`, `docker-compose.yml` | The image |
@@ -278,10 +278,10 @@ Each reply carries `session_id`, `reply`, `state` (phase, memory, tool log) and 
 ### Tests
 
 ```bash
-uv run pytest -q          # 1406 passed, 18 skipped, about 2 minutes, all offline
+uv run --frozen pytest -q
 ```
 
-The skips are three live-model smoke tests (`SOP_LIVE=1` with a key) and 15 tiny-model RL training tests that need torch (`python -m pytest tests/test_rl.py -q` from a Python that has torch and transformers).
+The offline run on Python 3.12 passed 1,408 tests. The 18 skips cover three live-model smoke tests (`SOP_LIVE=1` with a key) and 15 tiny-model RL training tests that need torch (`python -m pytest tests/test_rl.py -q` from a Python that has torch and transformers).
 
 ### Re-running the benchmark
 
