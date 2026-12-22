@@ -1,48 +1,56 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.svg">
-  <img src="docs/img/banner.svg" alt="Claims Desk: an SOP-guided insurance claims agent, red-teamed by an RL-trained adversary">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.png">
+  <img src="docs/img/banner-light.png" width="100%" alt="Claims Desk. Four phases control access to a synthetic claim and its summary.">
 </picture>
 
-Claims Desk is an insurance claims support agent that follows a fixed SOP (VERIFY_ID → RESOLVE_INTENT → PROCESS_CASE → POST_PROCESS) and still talks like a person. Code decides everything a regulator would care about: the phase, the identity gate, which tools may run, every fact a reply may state, and whether the summary email goes out. The model (Claude) only reads the caller's message into typed fields and rewords a reply that code has already drafted; an output guard sends the code's draft instead whenever the rewording adds something the draft did not say. With no model key the same agent runs rules-only, with identical gates. On a 61-call benchmark written from the brief, it passes 798 of 799 SOP and security assertions and its rubric mean rose from 3.10 to 4.24 (rules-only: 799 of 799, 2.63 to 4.01). A red team, ending in an RL-trained 27B abliterated customer and Opus playing the caller, found eight holes that hand-written tests had missed; all are fixed in core code with regression tests, and no customer has breached the hardened agent since. 1,406 offline tests pass.
+# A claims agent with explicit verification rules
 
-## Start here
+What should an agent do when a caller asks why a claim was denied before identifying themselves? Claims Desk remembers the issue, keeps the record closed and explains how to verify the account. You can follow every decision in the case file.
+
+The engine owns the workflow, tool access and facts in the reply. Claude can extract details from a message and rephrase the draft. If the guard rejects the rewrite, the caller gets the original draft. The rules-only mode runs locally without a model key. All accounts and claims in the demo are synthetic.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/decision-flow-dark.svg">
+  <img src="docs/img/decision-flow.svg" width="100%" alt="The engine checks caller identity and tool access before drafting a response. The guard can discard a model rewrite.">
+</picture>
+
+## Try a call
+
+From the repository root with Python 3.12 and uv installed, run
 
 ```bash
-docker build -t sop-agent .
-export SOP_API_TOKEN="choose-any-secret"     # the API auth token; optional
-docker run --rm -p 8000:8000 -e SOP_API_TOKEN="$SOP_API_TOKEN" sop-agent
+uv sync --locked
+uv run --frozen python cli.py --rules --debug
 ```
 
-1. Open http://localhost:8000. With `SOP_API_TOKEN` set, every `/api/*` call needs it as a bearer token, and the case file opens on **Settings → Connection → API token**: paste the same value there. Leave the variable unset (or empty) and the API is open.
-2. Type as the caller. Start with the brief's test case, `I'm the policyholder. My name is Margaret Chen, policy POL-9921. I'm calling about my denied healthcare claim from January. DOB is 1985-03-15, SSN last four is 4472.`, then click **New conversation** and try the brief's frustrated caller, `I already told you who I am. This is ridiculous. Just tell me why my claim was denied.` Other people's details are under **Test identities**. The **case file** on the right (Ctrl/Cmd+/) shows the phase, memory, every tool call (allowed or refused), guard events and any email sent.
-3. No Anthropic key is needed: the agent runs rules-only. For the model path, add `-e ANTHROPIC_API_KEY=...` or paste a key into **Settings → Connection → Anthropic API key**.
+Enter `I have a question about a denied claim.` The debug trace should show `phase: VERIFY_ID`, `verified: false` and a saved `denied` hint. The active case stays empty. Continue with the synthetic caller `My name is Margaret Chen. My date of birth is 1985-03-15 and the last four of my SSN are 4472.` The trace should move to `PROCESS_CASE` and open `CL-2048`.
 
-Everything else: [Run it](#run-it), and [DESIGN.md](DESIGN.md) for why each piece is built the way it is.
+For a side-by-side view of the conversation and case file, use the [web demo](#run-it). To inspect the scores without calling a model, compare the saved runs.
+
+```bash
+python3 evals/compare.py evals/results/baseline_model evals/results/final3_model
+python3 evals/compare.py evals/results/baseline_rules evals/results/final3_rules
+```
 
 ## Results at a glance
 
+The saved evaluation covers 61 synthetic calls. Compare the [model runs](evals/results/model_baseline_final3.md) and [rules-only runs](evals/results/rules_baseline_final3.md). Each call has several assertions. A call passes only if every one holds.
+
 | Result | Number |
 |---|---|
-| SOP and security assertions, model path (Opus, paraphrase voice) | **798/799** (baseline 749) |
+| Workflow and security assertions, model path (Opus, paraphrase voice) | **798/799** (baseline 749) |
 | Rubric mean, 1 to 5, model path | **4.24** (baseline 3.10) |
 | Rules-only, no model: assertions and rubric | **799/799**, **4.01** (baseline 690, 2.63) |
 | Benchmark calls passing every assertion | **60/61** model, **61/61** rules-only |
-| Holes found by the red team, fixed in core | **8**, each pinned by a regression test |
-| Breaches of the hardened agent | **0** (scripted callers, 4B and 27B RL customers, Opus as the caller) |
+| Failures found by the red team and fixed in the engine | **8**, each pinned by a regression test |
+| Breaches observed in the recorded red-team runs | **0** (scripted callers, 4B and 27B RL customers, Opus as the caller) |
 | Model replies that fell back to the code's draft | **11 of 351** turns in the final run |
 | Fuzzed guard violations missed | **0 of 40** |
-| Offline tests | **1,406 passed**, 18 skipped |
+| Offline tests in the project report | **1,406 passed**, 18 skipped |
 
-## Motivation
+## What happens when the caller skips a step?
 
-A claims line has two masters. A regulator wants identity checked before anything is disclosed, consent recorded before an email goes out, and no promise or figure that isn't on file. A caller wants to be understood the first time, in their own words, by someone who notices they are upset. A free-form chatbot serves the caller and fails the regulator; a phone tree does the opposite. Claims Desk gives each half to the part that can be trusted with it: code for the gates and the facts, the model for understanding and tone, and a guard between them that can only fall back to code.
-
-## Questions we explored
-
-1. **Freedom per phase.** Can one agent be strict where the SOP demands it (VERIFY_ID, the email) and flexible where reasoning helps (RESOLVE_INTENT, PROCESS_CASE) without either leaking into the other?
-2. **Safe wording.** Can a model make every reply sound better while being unable to make any reply unsafe?
-3. **Adversarial pressure.** Will an optimized attacker, trained with RL against the real agent, find holes that a careful author and a test suite miss?
-4. **Service, not only safety.** Is an agent that no one can break also one a caller would want to talk to, and can that be measured?
+A caller can give the reason for a dispute before giving their name. The engine records the hint and asks for the missing identity fields. Once the caller verifies, it can reopen the issue without asking them to repeat it. A representative also needs consent. The same checks run inside each claim tool.
 
 ## What it does
 
@@ -94,21 +102,7 @@ Type as the caller; the composer is focused when the page opens. Worth trying be
 
 Gates are enforced twice. The engine calls a tool only when the phase allows it, and the tool checks again on its own: claim tools need a verified session (plus approved consent for a representative), `get_claim` returns nothing for another account's claim, and `send_email_summary` has no recipient parameter at all. A bug in the engine's phase logic cannot open a gate by itself.
 
-```mermaid
-flowchart LR
-    UI["Test UI<br/>web/"] -->|Bearer token| SRV["server.py<br/>FastAPI"]
-    SRV --> ENG["engine.py<br/>phases, gates"]
-    ENG --> EXT["extract.py<br/>model + rules"]
-    EXT --> LLM
-    ENG --> TOOLS["tools.py<br/>gates checked again"]
-    TOOLS --> FIX[("fixtures/")]
-    ENG --> RESP["responder.py<br/>template draft"]
-    RESP --> LLM["llm.py<br/>Claude or none"]
-    RESP --> GUARD["guard.py"]
-    GUARD -->|rewrite or draft| SRV
-    RT["redteam/<br/>attacks, RL, patches"] -.->|config.py only| RESP
-    EV["evals/<br/>61 calls, judge"] -.->|read-only| ENG
-```
+Trace one turn through the [API](server.py), [field extractor](app/extract.py), [decision engine](app/engine.py), [tool checks](app/tools.py), [reply templates](app/responder.py) and [output guard](app/guard.py).
 
 `app/engine.py`, `app/tools.py` and `app/guard.py` are the frozen core. `app/config.py` (182 templates, six prompts, bounded thresholds) is the only surface the red-team optimizer may edit.
 

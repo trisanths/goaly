@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 285" width="1200" height="285" role="img"><title>Claims Desk, from verified state to a checked response</title>
+<rect x="0.5" y="0.5" width="1199" height="284" fill="#ffffff" stroke="#e6e6e6" rx="14" />
+<text x="39" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">1   Parse</text>
+<text x="39" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">Caller message</text>
+<text x="39" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Extract typed fields</text>
+<path d="M261 151H307m-9 -6l9 6 -9 6" stroke="#656565" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="39" y="94" width="207" height="40" fill="#ffffff" stroke="#e6e6e6" rx="8" />
+<text x="142.5" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#1a1a1a" text-anchor="middle">Intent</text>
+<rect x="39" y="141" width="207" height="40" fill="#ffffff" stroke="#e6e6e6" rx="8" />
+<text x="142.5" y="167" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#1a1a1a" text-anchor="middle">Identity fields</text>
+<rect x="39" y="188" width="207" height="40" fill="#eaf2ff" stroke="#166df3" rx="8" />
+<text x="142.5" y="214" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#166df3" text-anchor="middle">Consent</text>
+<text x="334" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">2   Authorize</text>
+<text x="334" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">State machine</text>
+<text x="334" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Check phase and owner</text>
+<path d="M556 151H602m-9 -6l9 6 -9 6" stroke="#656565" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="334" y="100" width="206" height="46" fill="#eaf2ff" stroke="none" rx="8" />
+<text x="352" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1a1a1a" text-anchor="start">Session</text>
+<path d="M503 122l7 7 13 -15" stroke="#166df3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="334" y="163" width="206" height="46" fill="#eaf2ff" stroke="none" rx="8" />
+<text x="352" y="193" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#1a1a1a" text-anchor="start">Tool access</text>
+<path d="M503 185l7 7 13 -15" stroke="#166df3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="629" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">3   Compose</text>
+<text x="629" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">Grounded reply</text>
+<text x="629" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Model wording is optional</text>
+<path d="M851 151H897m-9 -6l9 6 -9 6" stroke="#656565" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="629" y="100" width="207" height="40" fill="#eaf2ff" stroke="#166df3" rx="8" />
+<text x="732.5" y="126" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#166df3" text-anchor="middle">Template draft</text>
+<path d="M732 140v33m-6 -7 6 7 6 -7" stroke="#166df3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="629" y="180" width="207" height="40" fill="#ffffff" stroke="#e6e6e6" rx="8" />
+<text x="732.5" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#1a1a1a" text-anchor="middle">Proposed rewrite</text>
+<text x="924" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#656565" text-anchor="start">4   Validate</text>
+<text x="924" y="67" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="650" fill="#1a1a1a" text-anchor="start">Output guard</text>
+<text x="924" y="257" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Fallback retains the draft</text>
+<text x="924" y="111" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Rewrite passes</text>
+<rect x="924" y="119" width="207" height="40" fill="#eaf2ff" stroke="#166df3" rx="8" />
+<text x="1027.5" y="145" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#166df3" text-anchor="middle">Use rewrite</text>
+<text x="924" y="187" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#656565" text-anchor="start">Otherwise</text>
+<rect x="924" y="195" width="207" height="40" fill="#ffffff" stroke="#e6e6e6" rx="8" />
+<text x="1027.5" y="221" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="550" fill="#1a1a1a" text-anchor="middle">Use draft</text>
+</svg>
